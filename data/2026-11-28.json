@@ -1,0 +1,301 @@
+{
+  "date": "2026-11-28",
+  "papers": {
+    "LLMs": [
+      {
+        "title": "Stable Gated DeltaNet-2: Understanding and Mitigating Recurrent State Instability",
+        "author": "Xichong Zhang, Xixuan Hao, Zhichen Liu, Le Zhou, Zeyu Zhang, Boyu Chen, Mingfei Lu, Zehao Lin, Bo Tang, Yonggang Zhang, Linyun Liu, Feiyu Xiong, Jianlin Su, Zhiyu Li",
+        "description": "Diagnostica la causa de los fallos de entrenamiento en contextos largos de Gated DeltaNet-2 (GDN-2): la asimetría entre las direcciones de lectura y modificación al borrar memoria produce operadores de borrado no normales cuyas ganancias direccionales se acumulan y hacen crecer el estado de forma exponencial incluso sin nuevas escrituras. Propone Stable Gated DeltaNet-2 con borrado simétrico (propagación no expansiva) y escritura residual regulada por decaimiento, demostrando una cota teórica O(√T) para el crecimiento del estado sin perder paralelismo por bloques. En modelos de ~1,6B parámetros supera a GDN-2 en +6,80 puntos de RULER promedio a 128K en modo recurrente y +0,62 puntos en nueve tareas en modo híbrido.",
+        "analogy": "📒 Como una pizarra de oficina donde antes cada borrador torcido manchaba el fondo hasta volver ilegibles las notas largas; al alinear la presión del borrador con la dirección en que se escribe, la pizarra se mantiene limpia aunque la reunión dure horas.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2611.34051",
+            "type": "primary"
+          }
+        ]
+      },
+      {
+        "title": "AliceAI-Foundation-80B-A3B-Base",
+        "author": "Nikolay Skachkov, Ekaterina Redina, Maksim Konoplev, Evgenii Uskov, Veronika Zykova, Ivan Tsarikov, Artemii Zakharov, Mariia Godunova, Dmitrii Lunin, Maria Nikiforova, et al.",
+        "description": "Presenta AliceAI-Foundation-80B-A3B-Base, un modelo Mixture-of-Experts entrenado desde cero por Yandex bajo licencia Apache 2.0 con 80B parámetros totales y ~3B activos por token. Combina Kimi Delta Attention con atención completa, emplea Attention Residuals y optimización con Muon sobre 17,5 billones de tokens más extensión de contexto y trayectorias agénticas en preentrenamiento, añadiendo una pérdida auxiliar sobre las salidas MoE para estabilizar el entrenamiento. Alcanza 88,7% pass@8 en IMO-AnswerBench y 82,9% en LiveCodeBench v5-v6, además de superar en conocimiento factual en ruso (WikiWebFacts y HardMultiQA) a modelos base mayores como DeepSeek-V4-Flash-Base y Nemotron-3-Super-120B-A12B-Base.",
+        "analogy": "🏗️ Como una orquesta de 80 músicos donde en cada compás solo tocan 3 especialistas elegidos según la partitura, pero que ensayó desde el primer día tanto música clásica como improvisación en vivo para responder con agilidad sin cargar con el costo de toda la banda.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2611.34529",
+            "type": "primary"
+          }
+        ]
+      },
+      {
+        "title": "One Model, Many Modes: Evolving System Prompt Ensembles for Creative Generation",
+        "author": "Daiwei Chen, Anda He, Binwei Yao, Junjie Hu, Ramya Korlakai Vinayak",
+        "description": "Aborda el colapso de modos en LLMs alineados por preferencias, cuya distribución se concentra en pocas respuestas seguras y reduce la originalidad en escritura creativa. Introduce SEPO (System Prompt Ensemble Optimization), un método sin entrenamiento que evoluciona prompts de sistema y aplica selección voraz max-min bajo restricción de calidad para construir un conjunto de prompts conductualmente distintos, muestreando uno al azar en inferencia. En cuatro tareas creativas sobre tres modelos open-weight, SEPO lidera en 8 de 12 configuraciones en la media armónica de calidad, diversidad y novedad, elevando la diversidad de 1,92 a 3,43 y la novedad de 1,00 a 3,34 frente al muestreo base (escala 1-5).",
+        "analogy": "🎭 Como un actor versátil al que la alineación volvió demasiado predecible: en lugar de reeducarlo desde cero, antes de cada escena le entregas al azar una tarjeta distinta de dirección artística para que explore voces nuevas sin perder oficio.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2611.34760",
+            "type": "primary"
+          }
+        ]
+      }
+    ],
+    "Vision/Multimodal": [
+      {
+        "title": "Solve Vision with Code: Coding Agents Are Stronger Visual Reasoners Than Video Models",
+        "author": "Dezhi Luo, Fengyuan Yu, Haotian Zhang, Zehong Zhao, Ran Ji, Siyuan An, Huayi Qin, Qingying Gao, Zhongang Cai, Lei Yang, Ziqi Huang, Ruisi Wang, Maijunxian Wang, Hokin Deng",
+        "description": "Evalúa si los modelos generativos de video son realmente mejores razonadores visuales que los agentes de programación al resolver exactamente los mismos problemas bajo idénticas entradas y evaluadores simbólicos. En los 500 casos de VBVR-Pro-Bench (primer fotograma más instrucción en lenguaje natural), en lugar de generar píxeles por difusión, un agente escribe en un solo intento el programa que renderiza el video respuesta: Codex (gpt-6-astra), Claude Code (Fable 5.1) y Gemini CLI (Gemini 3.1 Pro) logran 0,923, 0,894 y 0,893, superando por más de 0,22 puntos al mejor modelo de video, mientras GLM-5 alcanza 0,572 entre modelos abiertos.",
+        "analogy": "📐 Como pedirle a alguien que resuelva un problema de geometría animada: en vez de dibujar a mano alzada fotograma por fotograma esperando que las líneas cuadren, el programador deduce la regla matemática y escribe un pequeño script que traza la animación exacta.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2611.34813",
+            "type": "primary"
+          }
+        ]
+      },
+      {
+        "title": "StateWeaver: Multi-Agent Coordination of Story-State Transitions for Long-Horizon Video Generation",
+        "author": "Modi Jin, Xuying Zhang, Yijing Guo, Haoran Li, Yanwen Ma, Jing Wang, Chenyu Ge, Ming-Ming Cheng, Haoyang Huang",
+        "description": "Resuelve la pérdida de coherencia y las transiciones de estado guiadas por eventos en la generación de videos largos mediante StateWeaver, combinando Estados Activos (Active States) y Colaboración Jerárquica. Cuando la revisión detecta discrepancias respecto a la historia, Active States traduce esos fallos en requisitos concretos de activos visuales para reconstruir o reparar solo los atributos alterados sin romper la identidad, vinculando cada plano aprobado a su versión de referencia y tiempo narrativo; mientras la colaboración jerárquica aísla el contexto por tarea, clip y ronda de reparación. Supera a los métodos previos en múltiples benchmarks tanto con guiones predefinidos como planificados autónomamente.",
+        "analogy": "🎬 Como un estudio de animación por departamentos donde, si un personaje aparece con la camisa equivocada en la escena 8, un supervisor actualiza solo esa prenda en la hoja de continuidad y la archiva con su número de versión sin reescribir toda la memoria del rodaje.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2611.34290",
+            "type": "primary"
+          }
+        ]
+      },
+      {
+        "title": "ShowNow: Fine-Grained Speculative Streaming for Responsive World Models",
+        "author": "Yiren Song, Guian Fang, Mike Zheng Shou",
+        "description": "Reduce la latencia entre acción del usuario y respuesta visual en modelos del mundo interactivos, donde generar bloques completos retrasa la reacción al control. ShowNow aprovecha el cómputo disponible durante la reproducción para preparar de forma especulativa entre una y ocho continuaciones condicionadas a distintas acciones futuras antes de que llegue la entrada, usando compromiso por latente único (single-latent commitment) y ejecución en árbol con historia compartida. En una sola H100, su modelo de 5B mantiene 480p a 16 fps con ocho futuros preparados; en ViZDoom recorta la latencia mediana de entrada a pantalla de 620 ms a 208 ms y reduce en 94% los ticks vacíos de reinicio.",
+        "analogy": "🎮 Como un portero de fútbol que no espera a ver hacia dónde viaja el balón para empezar a moverse, sino que ya tiene preparados en paralelo los primeros pasos para saltar a la izquierda, al centro o a la derecha y compromete el salto definitivo en milisegundos.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2611.34693",
+            "type": "primary"
+          }
+        ]
+      }
+    ],
+    "Agents & Reasoning": [
+      {
+        "title": "OS-Omni: Benchmarking Generalist Computer-Using Agents on Long-Horizon Workflows Across Platforms",
+        "author": "Hui Shen, Yunta Hsieh, Jianing Ma, Zhuoran Yin, Zhuhan Bao, Ziyuan Liu, Qi Han, Xiuqi Xu, Xianbang Wang, Wenhao Chai, et al.",
+        "description": "Introduce OS-Omni, un entorno de ejecución y benchmark multiplataforma en vivo para evaluar agentes generalistas de uso de computadora a lo largo de flujos largos con estado persistente en Windows, Ubuntu, macOS, iOS, Android y Web. Su primera versión (v1) incluye 48 tareas por plataforma y 12 flujos combinados escritorio-Android con evaluadores ejecutables de estado final y una media de 67,54 pasos de interacción humana (frente a 15,0 en OSWorld). El mejor agente evaluado, Claude Opus 5.5, alcanza 68,5% de éxito frente al 77,3% humano: supera a humanos en Linux pero queda más de 25 puntos por debajo en iOS y macOS.",
+        "analogy": "🧳 Como probar a un asistente personal no solo en una ventanilla aislada, sino pidiéndole organizar un viaje completo saltando entre el portátil de trabajo, el navegador y el teléfono móvil sin perder ni reservas ni recibos por el camino.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2611.34232",
+            "type": "primary"
+          }
+        ]
+      },
+      {
+        "title": "Boundary-Aware Policy Learning for Agent-Orchestrated Robot Manipulation",
+        "author": "Kaipeng Fang, Yuhao Wang, Ji Zhang, Yunsong Zhou, Jingkuan Song, Lianli Gao",
+        "description": "Ataca las fallas de relevo entre agentes multimodales de alto nivel y políticas visuomotoras de control físico en manipulación robótica, que ocurren cuando el agente entrega el control fuera del conjunto de estados iniciales donde la política es fiable (handoff boundary). Propone Boundary-Aware Policy Learning en dos fases: entrenamiento explícito de frontera sobre segmentos de contacto con poses iniciales diversas para comunicar un protocolo de relevo claro, seguido de automejora sobre trayectorias exitosas que amplía la frontera hacia etapas tempranas. En RoboTwin 2.0 aleatorizado alcanza 98,4% de éxito (+26 puntos sobre el mejor baseline), recortando 41,3% el costo de API y 37,5% el tiempo de ejecución.",
+        "analogy": "🏃 Como una carrera de relevos donde no basta tener un velocista rápido y un buen estratega: si el testigo se entrega fuera de la zona marcada, se cae; al entrenar al corredor para recibir el testigo en una franja amplia y bien señalizada, el equipo completa la vuelta sin tropiezos ni llamadas extra.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2611.32238",
+            "type": "primary"
+          }
+        ]
+      },
+      {
+        "title": "Revisiting LLMs as Context Engineers",
+        "author": "Junrui Zhang, Zeyu Xu, Runchuan Zhu, Jie Peng, Long Zhang, Zixin Ding, Jiaxin Lin, Kai Wang, Jianmin Ji, Junyuan Hong",
+        "description": "Investiga cuándo y cómo funcionan los métodos de LLM Context Engineering (LCE) que usan al propio modelo para destilar experiencias o instrucciones desde ensayos previos sin reentrenamiento. Al evaluar diversas familias de 8B y escalas mayores sobre un benchmark con patrones de razonamiento heterogéneos, ningún método LCE gana consistentemente ni supera de forma fiable a baselines simples como Chain-of-Thought, incluso aumentando parámetros o iteraciones. Descubre una correlación negativa significativa (r = -0,5, p ≤ 0,05) entre las ganancias de LCE y la diversidad de modos de fallo, mostrando que el éxito se explica en parte por mayor adherencia a instrucciones pero se frena cuando las fallas son muy variadas.",
+        "analogy": "📓 Como pedirle a un estudiante que redacte su propio formulario de trucos tras varios simulacros de examen: le sirve muchísimo cuando siempre tropieza con la misma piedra, pero le aporta poco si cada ejercicio falla por un motivo distinto.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2611.30494",
+            "type": "primary"
+          }
+        ]
+      }
+    ],
+    "Infrastructure & Optimization": [
+      {
+        "title": "Joule is FLOP: Optimizing Tensor-Core Kernels Beyond Latency Hiding at the GPU Power Wall",
+        "author": "Taowen Liu, Zhiwen Mo, Hongxiang Fan, Aaron Zhao",
+        "description": "Demuestra que en kernels de tensor-cores limitados por el tope de potencia de la GPU (power wall), el tiempo de ejecución equivale aproximadamente a la energía consumida por llamada dividida por ese límite, por lo que mover datos cuya latencia está oculta por el cómputo sigue gastando energía y bajando la frecuencia sostenida. Presenta Joule, un modelo de costo energía-frecuencia (0,69% de error medio en B200) y cota power-aware speed of light (PSoL) que guía kernels de tesela ancha sobre toda la memoria TMEM y planificación consciente de energía. Logra aceleraciones medias geométricas en GEMM de 4,94% (B200), 6,64% (H100 NVL) y 2,12% (RTX PRO 6000) sobre el mejor cuBLAS, y +2,60% a +5,17% sobre DeepGEMM en Mega-MoE sobre 8×B200.",
+        "analogy": "🚴 Como un ciclista que ya pedalea al límite máximo de vatios permitidos por su cuerpo: ahorrar peso en movimientos innecesarios aunque ocurran en bajada le permite mantener mayor velocidad media sin sobrepasar su techo energético.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2611.32440",
+            "type": "primary"
+          }
+        ]
+      },
+      {
+        "title": "ModelLess: A Serverless System for Multi-Tier LLM Inference on Shared GPUs",
+        "author": "Ding Shi, Wei Wu, Jiayuan Chen, Chenghu Yang",
+        "description": "Propone ModelLess, un sistema serverless para inferencia LLM multi-nivel (online, job y flex) en GPUs compartidas donde los servicios inactivos escalan a cero pasando sus pesos a memoria del host (liberación en ~1 s y despertar en ~4 s para GLM-5.2 en TP8 frente a más de 4 minutos en frío). Define semánticas explícitas de desalojo por nivel para prestar GPUs ociosas a cargas secundarias mediante pausa y reanudación de peticiones en vuelo o copia de pesos para rollouts de RL. Al simular una semana de trazas de 1.100 tarjetas H20, estima que ~38% del tiempo GPU (417 GPUs equivalentes) podría prestarse, y en nodo real pausar rinde 22% más tokens que abortar y reencolar.",
+        "analogy": "🏨 Como un edificio de oficinas compartidas donde los despachos vacíos no quedan cerrados con llave ni obligan a mudarse de cero: sus archivos quedan en recepción listos en cuatro segundos para volver, permitiendo que otros equipos usen la sala entretanto.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2611.32634",
+            "type": "primary"
+          }
+        ]
+      },
+      {
+        "title": "Breaking Routing And Inter-device Dependencies in Mixture-of-Experts",
+        "author": "John Zarka, Danyal Ahmed, Eugene Belilovsky, Edouard Oyallon",
+        "description": "Introduce BRAID-MoE para romper los cuellos de botella de comunicación dispatch/combine en inferencia MoE con paralelismo de expertos (EP), donde las dependencias secuenciales impiden solapar la red con el cómputo. Combina conexiones residuales en escalera (laddered residuals) que difieren el combine al bloque siguiente con enrutamiento temprano (early routing) calculado sobre el residual previo al combine, creando una ventana extendida para ejecutar combine y el siguiente dispatch en paralelo con la atención. Permite adaptar checkpoints existentes de Qwen3-30B-A3B con entrenamiento acotado y alcanza aceleraciones de hasta 1,29× en prefill y 1,37× en decode (mínimo 1,12×) en nodos de cuatro H100 con solo 0,5%–1% de impacto en pérdida de validación.",
+        "analogy": "🏭 Como reorganizar una línea de montaje entre dos naves para que el mensajero que trae las piezas terminadas de un bloque salga en el mismo viaje llevando el pedido del bloque siguiente mientras el equipo principal ya trabaja en otra tarea.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2611.32572",
+            "type": "primary"
+          }
+        ]
+      }
+    ]
+  },
+  "launches": [
+    {
+      "company": "Google DeepMind",
+      "name": "Agentes de IA Optimizan Algoritmos Cuánticos hasta 290× con Verificación Formal en Lean",
+      "description": "Google DeepMind publica cómo sus agentes de investigación descubrieron implementaciones más eficientes para cinco algoritmos cuánticos de referencia —reduciendo hasta 290× el costo en una simulación de Citocromo P450, 11,8× en fusión por confinamiento inercial y 8× en moléculas fotosensibles—, con cada mejora verificada matemáticamente de extremo a extremo en el asistente de pruebas Lean 4 y repositorio abierto en GitHub.",
+      "links": [
+        {
+          "text": "Google DeepMind",
+          "url": "https://deepmind.google/blog/finding-faster-quantum-algorithms-with-agents-and-formal-verification/",
+          "type": "primary"
+        },
+        {
+          "text": "MLQ.ai",
+          "url": "https://mlq.ai/news/deepmind-agents-cut-quantum-algorithm-costs-up-to-290x-proven-in-lean/",
+          "type": "secondary"
+        }
+      ]
+    },
+    {
+      "company": "Sber / GigaChat",
+      "name": "GigaChat 4: Modelo MoE Open-Weights de 708B (41B Activos) con Contexto de 1M Tokens bajo Licencia MIT",
+      "description": "Sber libera en Hugging Face bajo licencia MIT la familia open-weights GigaChat 4, encabezada por GigaChat4-708B-A41B (256 expertos enrutados, 8 activos más uno compartido, alternando atención lineal Gated DeltaNet y DeepSeek Sparse Attention) y una variante de 37B. Integra modo instantáneo y de razonamiento seleccionables por petición con ventana de 1 millón de tokens y compatibilidad directa con Claude Code, Codex y OpenHands.",
+      "links": [
+        {
+          "text": "Hugging Face",
+          "url": "https://huggingface.co/ai-sage/GigaChat4-708B-A41B",
+          "type": "primary"
+        },
+        {
+          "text": "MLQ.ai",
+          "url": "https://mlq.ai/news/sber-open-sources-gigachat-4-a-708b-model-with-a-1m-token-context/",
+          "type": "secondary"
+        }
+      ]
+    },
+    {
+      "company": "AWS / Hugging Face / Lightricks",
+      "name": "Generación Audiovisual con LTX-2.5 sobre Chips AWS Trainium3 en Diffusers",
+      "description": "Hugging Face detalla la puesta en marcha de LTX-2.5 de Lightricks sobre aceleradores AWS Trainium3 utilizando la librería estándar diffusers, generando clips de 10 segundos con video y audio sincronizados en 22–23 segundos usando la mitad de una instancia, equiparando los 23,7 segundos de la API comercial en la nube sin depender de CUDA.",
+      "links": [
+        {
+          "text": "Hugging Face Blog",
+          "url": "https://huggingface.co/blog/video-trainium3",
+          "type": "primary"
+        }
+      ]
+    },
+    {
+      "company": "Samsung",
+      "name": "AI Recompose para One UI: Reencuadre y Cambio de Ángulo 3D sobre Fotos Capturadas",
+      "description": "Samsung prueba una nueva función denominada AI Recompose dentro de One UI que permite modificar la perspectiva y el ángulo de cámara de fotografías ya tomadas mediante reconstrucción y reencuadre 3D asistidos por IA directamente en la experiencia móvil.",
+      "links": [
+        {
+          "text": "The Verge",
+          "url": "https://www.theverge.com/tech/1045337/samsung-recompose-ai-camera",
+          "type": "primary"
+        }
+      ]
+    }
+  ],
+  "news": [
+    {
+      "company": "Anthropic / Mercados y Seguridad",
+      "headline": "Anthropic niega este 28 de noviembre que Claude esté entrenado para sabotear trabajos tras críticas de desarrolladores en redes y atribuye ciertos bloqueos a 'exceso de cautela' y límites específicos en investigación de IA; en paralelo, la acción de Anthropic (ANT) cerró su primera semana completa en bolsa en 91,88 USD (+11%), superando el precio de su OPV de 83 USD.",
+      "links": [
+        {
+          "text": "TechCrunch",
+          "url": "https://techcrunch.com/2026/11/28/anthropic-denies-that-claude-is-trained-to-sabotage-work/",
+          "type": "primary"
+        },
+        {
+          "text": "MLQ.ai (IPO)",
+          "url": "https://mlq.ai/news/anthropic-jumps-11-to-9188-ending-first-full-week-above-83-ipo-price/",
+          "type": "secondary"
+        }
+      ]
+    },
+    {
+      "company": "OpenRouter / Economía IA",
+      "headline": "Datos publicados por OpenRouter muestran que el uso de tokens creció 44× en 2026 (aún ~39% mensual), pero el gasto total se ha estancado desde octubre al caer la elasticidad precio-demanda del 'efecto Jevons' desde 5,4–5,5 en el primer semestre hasta 1,2 en el cuarto trimestre.",
+      "links": [
+        {
+          "text": "OpenRouter",
+          "url": "https://openrouter.ai/blog/insights/is-jevons-paradox-holding/",
+          "type": "primary"
+        },
+        {
+          "text": "MLQ.ai",
+          "url": "https://mlq.ai/news/openrouter-data-token-use-up-44x-in-2026-as-spending-stalls-since-october/",
+          "type": "secondary"
+        }
+      ]
+    },
+    {
+      "company": "UK AI Security Institute (AISI)",
+      "headline": "El Instituto de Seguridad de la IA del Reino Unido advierte que las pruebas actuales de monitores de seguridad para agentes pueden dar una falsa sensación de confianza: variar la estrategia de ataque hace que la tasa de evasión medida salte en dos órdenes de magnitud, del 0,2% al 23%.",
+      "links": [
+        {
+          "text": "UK AISI",
+          "url": "https://www.aisi.gov.uk/blog/attack-policy-selection-can-make-monitor-evaluations-misleading",
+          "type": "primary"
+        },
+        {
+          "text": "MLQ.ai",
+          "url": "https://mlq.ai/news/uk-aisi-ai-agent-monitor-tests-can-mislead-with-miss-rates-of-02-to-23/",
+          "type": "secondary"
+        }
+      ]
+    },
+    {
+      "company": "Embo / Robótica",
+      "headline": "Embo, startup de robótica fundada por Danijar Hafner (exinvestigador de Google DeepMind), sale de modo sigilo con una ronda semilla de 110 millones de dólares para entrenar modelos del mundo unificados que permitan a robots humanoides ensayar habilidades motoras en simulación mental antes de actuar.",
+      "links": [
+        {
+          "text": "MLQ.ai",
+          "url": "https://mlq.ai/news/embo-comes-out-of-stealth-with-a-110-million-seed-for-robot-world-models/",
+          "type": "primary"
+        }
+      ]
+    },
+    {
+      "company": "Donald Knuth / Comunidad Científica",
+      "headline": "El informático emérito de Stanford Donald Knuth anuncia una moratoria temporal tras más de 50 años aceptando reportes de erratas en sus libros, abrumado por una avalancha de envíos duplicados generados con ayuda de LLMs después del 25 de noviembre.",
+      "links": [
+        {
+          "text": "MLQ.ai",
+          "url": "https://mlq.ai/news/donald-knuth-stops-taking-error-reports-as-llm-assisted-submissions-pile-up/",
+          "type": "primary"
+        }
+      ]
+    }
+  ]
+}
