@@ -1,0 +1,317 @@
+{
+  "date": "2026-11-29",
+  "papers": {
+    "LLMs": [
+      {
+        "title": "What Is a Theory Worth to an LLM Solver? Measuring, Inducing, and Merging Theories in Context",
+        "author": "Jun Gao, Shuchao Bi",
+        "description": "Cuantifica cuánto vale explicitar una teoría matemática en el contexto de un LLM frente a ejemplos resueltos de igual longitud, y si el modelo puede inducir esa teoría por sí mismo. En problemas de tiempo de espera sobre patrones con Qwen3-14B, añadir la teoría correcta eleva pass@1 de 0,37 a 0,83 y recorta los tokens medianos de soluciones correctas de 10,2k a 6,3k, mientras los ejemplos resueltos no ayudan. Al plantar teoremas inéditos en familias probabilísticas propias para aislar inducción de memorización, un modelo abierto que explora problemas con código antes de redactar recupera 60% y 48% de la ganancia en dos familias (casi nada en una tercera por omitir una condición de computabilidad), y fusionar varias notas inducidas alcanza 61% de la ganancia frente a 47% de la mejor nota aislada.",
+        "analogy": "📐 Como entregarle a un ingeniero la fórmula exacta que explica un fenómeno en lugar de darle cinco ejercicios resueltos de la misma longitud: acierta más del doble de veces y ahorra casi un 40% de cálculos intermedios, aunque al intentar deducir la teoría solo suele hallar las piezas sueltas antes de lograr ensamblar todas sus condiciones.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2611.34751",
+            "type": "primary"
+          }
+        ]
+      },
+      {
+        "title": "Letting Models Manage Their Own Context: Where We Stand",
+        "author": "Alessio Devoto, Avinash Vem, Tara Safavi, Sanjay Kariyappa, Yu-Hsuan Tseng, Paul Furgale, Ricardo Silveira Cabral",
+        "description": "Evalúa la gestión de contexto dirigida por el propio modelo frente a la compactación automática del harness usando una API de contexto dentro de nooa (harness open-source de NVIDIA) en presupuestos de 8K a 512K tokens sobre investigación documental e ingeniería de ML. Cuando los modelos gestionan su historial eficazmente alcanzan mayor precisión con menos tokens de entrada: GPT 6.1 casi triplica su puntuación con presupuesto de 32K en OfficeQA Pro v2 (21% → 56%) y Kimi mejora usando hasta 41% menos tokens de entrada. Además, muestra que los motores de inferencia pueden reutilizar la caché KV del sufijo intacto tras una edición de contexto, reduciendo el cómputo de prefill hasta un 15% por petición sin pérdida de precisión.",
+        "analogy": "🗂️ Como pasar de tener un asistente que te archiva los papeles automáticamente cuando se llena el escritorio a dejar que el propio investigador decida qué carpetas resumir o guardar, manteniendo intactas las páginas posteriores sin volver a leerlas desde cero.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2611.34147",
+            "type": "primary"
+          }
+        ]
+      },
+      {
+        "title": "FlyingStart: Learned Cross-Token Warm Starts for Fixed-Point Decoding in Recurrent-Depth Language Models",
+        "author": "Runguo Li, Dezhen Lu, Zixiang Ni",
+        "description": "Aborda el costo de decodificación en modelos de lenguaje de profundidad recurrente, que iteran un bloque compartido hasta converger pero arrancan cada token desde ruido aleatorio. Demuestra que el punto fijo de un token es predecible a partir del estado final del token anterior mediante un cambio de coordenadas lineal ajustado en forma cerrada (FlyingStart), con un costo inferior al 5% de un bucle y sin alterar la regla de parada ni el error certificado. En Huginn-0125 iguala la precisión del mejor baseline sin entrenamiento con 14%–19% menos capas de decodificación, eleva el throughput en lote en 16%–18% y suma un 10%–14% adicional sobre decodificación auto-especulativa.",
+        "analogy": "🏃 Como un corredor de vallas que, en vez de arrancar cada tramo desde cero en cuclillas, aprovecha el impulso exacto con el que cruzó el obstáculo anterior para alcanzar la meta en menos pasos y sin perder precisión.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2611.34492",
+            "type": "primary"
+          }
+        ]
+      }
+    ],
+    "Vision/Multimodal": [
+      {
+        "title": "Generation as Reverse Encoding",
+        "author": "Cheng Shi, Sibei Yang, Hanzhong Guo, Yipeng Qin, Pietro Lio, Yizhou Yu",
+        "description": "Introduce RevFlow bajo el principio de generación como codificación inversa: en lugar de aprender por separado el salto desde representaciones abstractas a píxeles, reutiliza las representaciones intermedias de un codificador visual congelado como objetivos generativos sucesivos —generando primero semántica profunda, luego rasgos superficiales con detalle espacial y apariencia, y finalmente decodificando a píxeles— mediante HyC-DiT, un DiT compartido con inyección condicional por etapa. En ImageNet 256×256 alcanza 1,96 FID (690M) y 1,74 FID (1,55B) en apenas 5 épocas de entrenamiento, 30,25 dB PSNR con un decodificador de 89M y 2,85 FID en RevFlow-XL con un solo paso de muestreo por etapa.",
+        "analogy": "🎨 Como un artista que reconstruye una fotografía recorriendo el camino inverso de quien la describió: primero bosqueja el concepto general, luego recupera la textura y los contornos finos que el observador resumió al principio, y por último plasma los píxeles exactos.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2611.34782",
+            "type": "primary"
+          }
+        ]
+      },
+      {
+        "title": "ProxyGenBench: Benchmarking Proxy-Guided Video Generation",
+        "author": "Zhenchen Tang, Haolin Lu, Songlin Yang, Xiaotong Zhao, Ran Zhang, Bo Peng, Shuai Li, Haotian Fan, Haobin Zhong, Yanni Zhang, Songlian Li, Ning Zhang, Xun Gao, Alan Zhao, Jing Dong",
+        "description": "Presenta ProxyGenBench, un benchmark con 312 casos de evaluación en 60 escenas para generación de video guiada por proxies estructurales (como bloqueos 3D animados) con variaciones controladas en fidelidad del proxy, detalle textual y entradas multimodales. Evalúa cinco generadores de video mediante listas de verificación verificadas sobre tres ejes: preservar la estructura prevista, completar detalles ausentes corrigiendo artefactos del proxy y vincular correctamente texto, imagen y audio a cada entidad. Muestra que los proxies mejoran el control espaciotemporal, pero un proxy más detallado puede empeorar el completado y una alta fidelidad estructural no garantiza el enlace multimodal correcto.",
+        "analogy": "🎬 Como dirigir una escena usando muñecos articulados de madera como referencia de cámara y bloqueo: aunque guían el movimiento, si el muñeco es demasiado rígido o tosco, al equipo de efectos le cuesta rellenar los detalles reales o asociar bien cada voz al personaje correcto.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2611.34457",
+            "type": "primary"
+          }
+        ]
+      },
+      {
+        "title": "Reading, Not Adapting: Unlocking Frozen Visual Knowledge for AI-Generated Image Detection",
+        "author": "Yuncheng Guo, Ying Dong, Xiaodong Gu",
+        "description": "Plantea sustituir el ajuste fino del backbone visual —que suele degradar la generalización hacia generadores de imágenes no vistos— por una lectura estructurada del conocimiento ya codificado en modelos fundacionales congelados. Propone ReMoT, un marco inspirado en Mixture-of-Transformers que lee pistas complementarias de vistas RGB y wavelet alineadas espacialmente dentro de un modelo visual totalmente congelado mediante atención conjunta por etapas y consultas de fusión aprendibles sin retroescritura. Logra 91,2% de precisión media en ocho grupos de benchmarks de detección con solo 3.074 parámetros entrenables.",
+        "analogy": "🔍 Como un perito forense que no reentrena su lupa ni altera la lente, sino que lee la misma fotografía con dos filtros simultáneos (luz normal y frecuencia de ondas) mediante un pequeño visor acoplado de apenas 3.074 ajustes.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2611.34719",
+            "type": "primary"
+          }
+        ]
+      }
+    ],
+    "Agents & Reasoning": [
+      {
+        "title": "When Every Rollout Fails: Splicing Learner-Conditioned Options into Long-Horizon Agent RL",
+        "author": "Haowen Hou, Yicheng Liu, Zhen Huang, Jiaqi Wang",
+        "description": "Resuelve el bloqueo de gradiente en aprendizaje por refuerzo grupal con recompensas verificables (GRPO) cuando todos los rollouts de un agente en tareas largas fallan con recompensa cero. Introduce SPLICE, que elige en línea un punto de empalme dentro de una trayectoria fallida de la política actual, pide a un modelo propuesta opciones acotadas desde ese punto, estima su valor con continuaciones repetidas de la propia política aprendiendo y ajusta objetivos locales ponderados por retorno. En SWE-bench Verified y BrowseComp-Plus sobre dos familias de modelos supera a GRPO y a la guía de trayectoria completa en los cuatro escenarios (+2,8 a +9,8 puntos porcentuales sobre GRPO) y eleva en 10,8 puntos la tasa de resolución de tareas SWE inicialmente fallidas.",
+        "analogy": "🧗 Como un escalador que falla al llegar a la cima: en lugar de pedirle a un guía que le muestre toda la ruta desde la base, un instructor interviene justo en el tramo donde resbaló, le propone dos o tres agarres cortos y deja que el propio escalador termine de probar cuál funciona.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2611.34777",
+            "type": "primary"
+          }
+        ]
+      },
+      {
+        "title": "Attack Policy Selection can Mislead Monitor Evaluators",
+        "author": "Charlie Griffin, Oliver Makins, Asa Cooper Stickland, Alessandro Abate, Yarin Gal, Abby D'Cruz, Xander Davies",
+        "description": "Estudia la fragilidad de las evaluaciones de monitores de seguridad para agentes de IA usando como caso un monitor ex-producción de OpenAI (con ataques transferidos desde monitores proxy hacia el monitor objetivo GPT-5.4). Demuestra que la tasa de falsos negativos varía drásticamente según el método de ataque y su optimización: del 0,5% al 20,8% al escalar RL en un mismo método, y del 6,4% al 23,0% entre prompting optimizado y edición de transcripciones. Advierte que ataques básicos generan falsa confianza y que los proxies introducen artefactos visibles —como razonamiento sobre tareas secundarias—, exigiendo argumentos explícitos de legitimidad para extrapolar al despliegue real.",
+        "analogy": "🚨 Como probar la alarma de un museo contratando solo a ladrones principiantes con linterna: que suene el 99,5% de las veces no garantiza nada si un intruso que ensaya en serio o edita su coartada logra burlarla en casi uno de cada cuatro intentos.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2611.34934",
+            "type": "primary"
+          }
+        ]
+      },
+      {
+        "title": "μ-Bench: Benchmarking Multi-User Task Completion in Shared Interaction Voice Agents",
+        "author": "Qihao Lin, Guanxu Chen, Shuhang Zheng, Xiaoya Lu, Jingyi Yang, Terumi Chiba, Wenyi Yu, Chao Zhang, Zhuan Shi, Jing Shao",
+        "description": "Presenta μ-Bench, un benchmark de bucle cerrado y dúplex completo para evaluar agentes de voz en interacciones compartidas con múltiples usuarios que poseen perfiles aislados de objetivos, conocimiento y permisos. Comprende 800 casos (408 con herramientas y 392 sin herramientas) distribuidos en 20 dominios y 100 escenarios que varían tamaño de grupo, acústica y seguimientos, midiendo Joint Task Success (JTS) junto a diagnósticos de atribución, seguimiento de hilos y coordinación (ATC). Entre 13 agentes evaluados, los sistemas propietarios alcanzan un máximo de 62,24% (sin herramientas) y 65,44% (con herramientas), mientras los modelos open-weight quedan por debajo del 20% por fallos en atribución multi-turno e hilos.",
+        "analogy": "🎙️ Como un recepcionista en una sala llena donde tres clientes hablan a la vez con permisos distintos: no basta con entender cada frase suelta, hay que recordar quién pidió qué, no filtrar datos privados de uno a otro y coordinar las tareas sin mezclar hilos.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2611.34920",
+            "type": "primary"
+          }
+        ]
+      }
+    ],
+    "Infrastructure & Optimization": [
+      {
+        "title": "Any-Rate: Half-Bit Multi-Precision LLM Quantization with Coded Bit-Planes",
+        "author": "Hoonki Lee, Haechan Shin, Hyuntaek Jung, Yeonu Choi, Sangyeob Kim",
+        "description": "Propone Any-Rate, un esquema de cuantización multiprecisión anidada que sirve modelos de 2 a 8 bits desde un único checkpoint permitiendo pasos de medio bit en el rango de 2 a 4 bits. Para lograr saltos de 0,5 bits por peso restringe ciertos planos de bits a palabras código de Hamming extendido en bloques de 8 pesos, comparte una tabla LUT por fila entre precisiones y codifica conjuntamente todas las precisiones con objetivos separados. En cuatro LLMs conserva el 69% de la precisión FP16 a 2 bits, se mantiene a menos de un punto del mejor método a 4 bits y estima hasta un 27% menos de energía en memoria LPDDR a igualdad de precisión.",
+        "analogy": "📦 Como empacar archivos con capas progresivas codificadas: en lugar de saltar obligatoriamente de cajas de 2 kilos a 3 kilos, puedes extraer exactamente 2,5 o 3,5 kilos de información desde el mismo paquete maestro según la batería y memoria disponibles.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2611.34402",
+            "type": "primary"
+          }
+        ]
+      },
+      {
+        "title": "Scalable Placement for Disaggregated LLM Serving on Heterogeneous Edge Fleets",
+        "author": "Truong-Thanh Le, Hoang-Loc La, Amir Taherkordi, Frank Eliassen, Phuong Hoai Ha",
+        "description": "Presenta Spade, un planificador de ubicación en tiempo de ejecución para inferencia LLM desagregada (prefill y decode) con replicación por pipeline sobre flotas edge heterogéneas. Combina poda por dominancia —descartando réplicas inferiores y cualquier grupo mayor que las contenga—, particionado de capas por water-filling y una formulación de mochila multidimensional acotada orientada a minimizar congestión. En una flota de 30 dispositivos de cinco clases de hardware halla la ubicación óptima en 441 ms (frente a ~2 horas de búsqueda genética con programación dinámica, que además rinde 19,7% peor en congestión) y elimina el 99,6% de candidatos en diez tipos de dispositivos con idéntico resultado a la enumeración exhaustiva.",
+        "analogy": "🧩 Como repartir los turnos de una cocina entre treinta electrodomésticos distintos (unos rápidos para picar, otros para hornear): en vez de probar combinaciones durante dos horas, descartas al instante los equipos claramente inferiores y asignas la línea óptima en menos de medio segundo.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2611.32881",
+            "type": "primary"
+          }
+        ]
+      },
+      {
+        "title": "Estimating GPU Roofline Arithmetic Intensity with Off-the-Shelf LLMs and Compiler Artifacts",
+        "author": "Gregory Bolet, Giorgis Georgakoudis, Konstantinos Parasyris, Harshitha Menon, Niranjan Hasabnis, Kirk W. Cameron, Gal Oren",
+        "description": "Investiga si LLMs estándar (deepseek-v4-flash, gemini-3.7-flash y gpt-5.6-sol) pueden estimar la intensidad aritmética Roofline (FLOPs por byte de memoria de dispositivo) de kernels GPU sin ejecutarlos en hardware objetivo, evaluando 179 combinaciones de cinco familias de kernels, cuatro GPUs NVIDIA/AMD y cuatro runtimes (CUDA, HIP, OpenMP y OpenCL). Incorporar artefactos del compilador eleva del 8%–14% al 26%–32% las estimaciones dentro de un margen de 1,20× respecto al perfilado real y logra un 78%–92% de acierto al clasificar si un kernel está limitado por cómputo o ancho de banda; las estimaciones de FLOPs aciertan en 59%–88%, señalando al tráfico de memoria dependiente de caché (36%–40%) como el principal cuello de botella.",
+        "analogy": "🛠️ Como calcular si un taller va a atascarse por falta de tornos o por pasillos estrechos leyendo solo los planos de obra y las listas de despiece del compilador, sin encender todavía la fábrica real.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2611.32975",
+            "type": "primary"
+          }
+        ]
+      }
+    ]
+  },
+  "launches": [
+    {
+      "company": "UBTech Robotics",
+      "name": "Walker S3: Humanoide Industrial con Cómputo de 2.070 TOPS y Turnos de 8 Horas",
+      "description": "UBTech Robotics presentó este 29 de noviembre su humanoide industrial de nueva generación Walker S3 (174 cm, 59,3 kg —un 14,29% más ligero— y 51 grados de libertad), con un aumento del 500% en cómputo embarcado hasta 2.070 TOPS y un modelo visión-lenguaje-acción (VLA) que mejora en más de un 50% la adaptación a nuevas tareas. Incorpora arreglo panorámico de nueve cámaras, manos diestras modulares y baterías duales intercambiables en caliente en 30 segundos para jornadas de hasta ocho horas en líneas de fabricación.",
+      "links": [
+        {
+          "text": "MLQ.ai",
+          "url": "https://mlq.ai/news/ubtech-unveils-walker-s3-humanoid-with-8-hour-shifts-and-2070-tops/",
+          "type": "primary"
+        }
+      ]
+    },
+    {
+      "company": "China Telecom (XingChen-AGI)",
+      "name": "Xing4.1-Preview: Modelo MoE Open-Weight de 285B Entrenado en 8.192 Chips Huawei Ascend 910C",
+      "description": "China Telecom liberó bajo licencia Apache 2.0 los pesos de Xing4.1-Preview (285B parámetros totales, ~17B activos por token, 45 capas y contexto nativo de 1 millón de tokens), co-diseñado desde la arquitectura para entrenarse íntegramente en 8.192 chips Huawei Ascend 910C con MindSpore sin hardware NVIDIA. Combina atención latente multicabeza con DeepSeek Sparse Attention para programación y agentes, reportando 74,5 en SWE-Bench Pro V2 (Hard51), 80,8 en Terminal-Bench 2.1 y 92 en AIME 2026.",
+      "links": [
+        {
+          "text": "Hugging Face",
+          "url": "https://huggingface.co/XingChen-AGI/Xing4.1-Preview",
+          "type": "primary"
+        },
+        {
+          "text": "MLQ.ai",
+          "url": "https://mlq.ai/news/china-telecom-open-sources-a-285b-ai-model-trained-on-8192-huawei-chips/",
+          "type": "secondary"
+        }
+      ]
+    },
+    {
+      "company": "NVIDIA",
+      "name": "Auto Ontology v1.3.0 Supera las 17.000 Estrellas en GitHub para Conectar Agentes con Datos Empresariales",
+      "description": "La librería open-source Auto Ontology de NVIDIA —parte de su Agent Toolkit y actualizada a la versión 1.3.0— superó las 17.000 estrellas en GitHub al automatizar el mapeo de esquemas empresariales hacia ontologías semánticas verificadas con una reducción reportada del 90% en tiempo de creación. Se conecta a once motores (entre ellos PostgreSQL, Snowflake, Databricks, BigQuery, ClickHouse y DuckDB), opera por defecto con Nemotron 3.5 Lightning 30B-A3B, exporta en Apache Ossie YAML e integra la herramienta MCP check_answerable.",
+      "links": [
+        {
+          "text": "GitHub",
+          "url": "https://github.com/NVIDIA/auto-ontology",
+          "type": "primary"
+        },
+        {
+          "text": "MLQ.ai",
+          "url": "https://mlq.ai/news/nvidias-open-source-auto-ontology-for-ai-agents-passes-17000-github-stars/",
+          "type": "secondary"
+        }
+      ]
+    },
+    {
+      "company": "Samsung Electronics",
+      "name": "Samsung Prepara el Debut Público de su Primer Robot Humanoide en el CES de Enero",
+      "description": "Según reportó Reuters este 29 de noviembre, Samsung presentó ante su junta directiva un prototipo de su primer robot humanoide desarrollado por la unidad Robotics eXperience (RX) con miras a exhibirlo públicamente en el CES de enero en Las Vegas. La demostración en Seúl priorizó el control de cuerpo completo y la manipulación de objetos con manos y brazos —apuntando a una fiabilidad industrial del 99,99%— antes de establecer una línea de producción en Gumi.",
+      "links": [
+        {
+          "text": "MLQ.ai",
+          "url": "https://mlq.ai/news/samsung-readies-its-first-humanoid-robot-for-a-january-ces-debut/",
+          "type": "primary"
+        }
+      ]
+    }
+  ],
+  "news": [
+    {
+      "company": "Google DeepMind / Gemini 4",
+      "headline": "En entrevista publicada este 29 de noviembre por el Financial Times, el jefe de Google DeepMind Koray Kavukcuoglu atribuye los saltos recientes de capacidad y la rápida cadencia de los modelos Gemini 4 (Argon, Carbon, Hydrogen y Neon) a avances en auto-mejora recursiva (RSI), asegurando que el laboratorio nunca eliminará la supervisión humana y que Gemini 4 Neon ya marca récords diarios de uso en la app de Gemini y en Antigravity.",
+      "links": [
+        {
+          "text": "MLQ.ai",
+          "url": "https://mlq.ai/news/deepminds-kavukcuoglu-credits-self-improving-ai-for-googles-gemini-run/",
+          "type": "primary"
+        }
+      ]
+    },
+    {
+      "company": "Criptografía y Seguridad IA (CIRG)",
+      "headline": "Veintiún criptógrafos líderes de Stanford, MIT, EPFL, IBM Research y a16z —entre ellos Dan Boneh, Matthew Green, Yael Tauman Kalai y Vinod Vaikuntanathan— lanzan el Cryptography Incident Review Group (CIRG) para coordinar divulgaciones responsables ante rumores de avances de IA en factorización; Coinbase aclaró el 28 de noviembre que no existen pruebas confirmadas de amenaza práctica contra la criptografía actual ni contra blockchains.",
+      "links": [
+        {
+          "text": "CIRG",
+          "url": "https://cirg.org/",
+          "type": "primary"
+        },
+        {
+          "text": "MLQ.ai",
+          "url": "https://mlq.ai/news/21-cryptographers-form-a-review-group-as-ai-code-breaking-rumors-spread/",
+          "type": "secondary"
+        }
+      ]
+    },
+    {
+      "company": "Meta / OpenAI / Comercio Agéntico",
+      "headline": "Datos de Forter muestran que las compras ejecutadas por agentes de IA durante Cyber Week (26–29 de noviembre) crecieron 113× interanual con un ticket medio de 225 USD frente a 99 USD en compras directas; Meta Muse capturó el 53% de las órdenes agénticas en los últimos siete días (seguido por Grok con 19% y ChatGPT con 18%), mientras Stripe reportó un alza del 36% en volumen agéntico en Black Friday respecto al pico previo del 25 de noviembre.",
+      "links": [
+        {
+          "text": "MLQ.ai (Forter)",
+          "url": "https://mlq.ai/news/metas-muse-places-53-of-ai-agent-orders-as-grok-edges-chatgpt/",
+          "type": "primary"
+        },
+        {
+          "text": "MLQ.ai (Stripe)",
+          "url": "https://mlq.ai/news/stripe-says-black-friday-was-the-busiest-day-yet-for-ai-shopping-agents/",
+          "type": "secondary"
+        }
+      ]
+    },
+    {
+      "company": "OpenAI / Apple",
+      "headline": "OpenAI presenta una contrademanda federal contra Apple en respuesta a la demanda de secretos comerciales iniciada este verano por Apple, acusándola de presionar ilícitamente a proveedores de hardware para excluir a OpenAI, restringir la movilidad de ingenieros mediante cláusulas laborales y apropiarse de secretos comerciales de OpenAI; Apple calificó la demanda de 'distracción transparente'.",
+      "links": [
+        {
+          "text": "TechCrunch",
+          "url": "https://techcrunch.com/2026/11/28/openais-new-countersuit-accuses-apple-of-unlawfully-pressuring-vendors/",
+          "type": "primary"
+        }
+      ]
+    },
+    {
+      "company": "DeepSeek / Ciberseguridad",
+      "headline": "Usuarios del ecosistema cripto reportan pérdidas sospechosas de entre 500.000 y casi 1 millón de dólares que vinculan de forma no probada al plugin dsh-session-log-deepseek de DeepSeek Harness, cuya documentación confirma que viene activado por defecto (enviando hasta 8 MiB de logs de sesión por petición a la API oficial) y reanuda el historial pendiente al volver a habilitarse.",
+      "links": [
+        {
+          "text": "MLQ.ai",
+          "url": "https://mlq.ai/news/deepseek-harness-log-upload-is-on-by-default-as-users-tie-it-to-thefts/",
+          "type": "primary"
+        }
+      ]
+    },
+    {
+      "company": "Sarvam AI / Sakana AI / Rocket",
+      "headline": "Panorama global de startups IA este 28–29 de noviembre: la india Sarvam estima entre 150 y 200 millones de dólares el costo total para entrenar su próximo modelo de un billón de parámetros; el CEO de Sakana AI, David Ha, detalla el desarrollo en Japón del modelo soberano Sawara para industria y ciberseguridad; y la plataforma india de 'vibe-coding' Rocket anuncia su cierre definitivo el 31 de diciembre tras retirarse sus inversores.",
+      "links": [
+        {
+          "text": "MLQ.ai (Sarvam)",
+          "url": "https://mlq.ai/news/sarvam-says-its-trillion-parameter-ai-model-will-cost-150-200-million/",
+          "type": "primary"
+        },
+        {
+          "text": "TechCrunch (Sakana)",
+          "url": "https://techcrunch.com/2026/11/28/sakana-ais-ceo-says-its-homegrown-models-are-about-more-than-japans-national-security/",
+          "type": "secondary"
+        },
+        {
+          "text": "TechCrunch (Rocket)",
+          "url": "https://techcrunch.com/2026/11/29/rocket-an-indian-rival-to-lovable-and-replit-is-shutting-down/",
+          "type": "secondary"
+        }
+      ]
+    }
+  ]
+}
