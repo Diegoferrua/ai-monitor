@@ -1,0 +1,359 @@
+{
+  "date": "2026-11-30",
+  "papers": {
+    "LLMs": [
+      {
+        "title": "DMTP: A Better First Token for Block Drafting via MTP",
+        "author": "Yuhao Shen, Jianuo Huang, Yi Zhang, Yang Xu, Hao Yu, Xin Wang, Yucheng Li, Huiqiang Jiang, Xi Lin, Di Liu, Jun Zhang, Tianyu Liu, Bo Zheng, Dayiheng Liu, Jianwei Zhang, Cong Wang",
+        "description": "Propone DMTP, un esquema cooperativo de decodificación especulativa que combina Multi-Token Prediction (MTP) nativa con el generador paralelo por bloques DFlash. Como la verificación de izquierda a derecha descarta todo el bloque de DFlash si falla el primer token, DMTP usa MTP nativa para proponer el primer token e inyecta su estado oculto en DFlash mediante un residual ligero sobre su embedding, dejando que DFlash redacte en paralelo el resto del bloque desplazado un paso. Evaluado en cargas cortas y largas sobre Qwen3.6-27B, Qwen3.6-35B-A3B y Qwen3.8-Next-120B, eleva la longitud aceptada hasta un 35,64% frente a DFlash2 en contexto largo y mejora el throughput de servicio entre un 17,10% y un 23,75% respecto a DFlash.",
+        "analogy": "✍️ Como un equipo de relevos donde el primer redactor es el más preciso para abrir la frase con la palabra exacta y el resto del grupo completa en paralelo el párrafo entero sin arriesgarse a que un tropiezo inicial invalide todo el borrador.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2611.37561",
+            "type": "primary"
+          }
+        ]
+      },
+      {
+        "title": "Scaling Laws for LLM Memory Sparsity",
+        "author": "Maciej Stefaniak, Romain Lepert, Mart Van Baalen, Rob Hesselink, Paul N. Whatmough, Babak Ehteshami Bejnordi",
+        "description": "Establece leyes de escalado para Product Key Memory (PKM) relacionando parámetros activos, capacidad de memoria y tokens de entrenamiento a partir de 421 puntos medidos en 44 configuraciones que abarcan Transformers densos, PKM, memoria indexada por token (STEM) y Mixture-of-Experts (MoE) hasta 21,9B parámetros totales y 128B tokens. Delimita tres regímenes de optimalidad: PKM logra la menor pérdida predicha cuando la capacidad abunda frente al cómputo, MoE domina en el régimen intermedio y los modelos densos ganan cuando sobra cómputo respecto a la capacidad. Bajo una trayectoria calibrada por hardware, PKM alcanza menor pérdida con mayor dispersión óptima y menos FLOPs operativos por token, estimando un throughput de tokens 7,6× superior al de MoE en inferencia móvil.",
+        "analogy": "📚 Como decidir entre contratar más especialistas a tiempo completo (MoE) o instalar un archivo ultrarrápido de consulta directa (PKM): cuando el espacio de almacenamiento es barato pero el presupuesto de cálculo por pregunta es ajustado, buscar en un índice masivo rinde mucho más.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2611.37471",
+            "type": "primary"
+          }
+        ]
+      },
+      {
+        "title": "Rectifying Latent Dynamics inside Looped Transformers",
+        "author": "Jizhihui Liu, Mingyue Guo, Jinpeng Wang, Lu Wang, Yaowei Wang",
+        "description": "Diagnostica el fenómeno de 'sobrepensamiento' en transformers con bucles recurrentes —donde la precisión alcanza un pico y luego cae al aumentar las iteraciones— atribuyéndolo a saltos excesivos en el primer bucle y deriva estocástica en etapas tardías. Introduce Rectifying Latent Dynamics (RLD) con menos de 5M de parámetros entrenables en tres módulos: un modulador de profundidad recurrente que escala el paso según profundidad y dificultad, un rectificador residual latente para suavizar direcciones de trayectoria y recorte de actualizaciones. En 18 benchmarks de lenguaje y visión-lenguaje, RLD preserva el 95,2% del puntaje en ChartQA al duplicar la profundidad en LoopVL (frente a una caída del 80,7% sin rectificación) y solo pierde 0,8% en GSM8K más allá de la profundidad de entrenamiento frente al 77,2% que cae el SFT estándar.",
+        "analogy": "🧭 Como corregir la brújula de un excursionista que da varias vueltas de reconocimiento: si el primer paso es demasiado brusco y luego va acumulando pequeños desvíos, acaba perdiéndose; al dosificar cada paso y alinear el rumbo en cada ciclo, pensar más tiempo deja de empeorar la respuesta.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2611.37814",
+            "type": "primary"
+          }
+        ]
+      }
+    ],
+    "Vision/Multimodal": [
+      {
+        "title": "EponaX: Recipes for Training and Deploying World-Action Models in the Real World",
+        "author": "Mingxiao Li, Zhijian Shu, Wei Yin, Jiawei Xu, Mingkai Jia, Alan Liang, Zhizhou Zhong, Shiyao Li, Dongyue Lu, Liang Yue, Zeyuan Xu, Kaicheng Zhang, Xiao-Xiao Long, Lingdong Kong, Qian Zhang",
+        "description": "Escala modelos mundo-acción para conducción autónoma en el mundo real comprimiendo cámaras envolventes calibradas en una representación multivista compacta modelada junto a navegación estructurada alineada semánticamente. Usa predicción auxiliar de apariencia, geometría y semántica futura para entrenar dinámicas de largo horizonte, conservando en despliegue solo la vía de trayectoria mediante un latente compacto y actualizaciones locales por bloque TrajLoop. Entrenado con ~35.000 horas de conducción real, logra 91,9 PDMS en NAVSIM v1 (92,5 tras GRPO) y en NAVSIM v2 alcanza 91,8 EPDMS en navtest tras GRPO y 48,3 EPDMS combinado en navhard, sosteniendo planificación a 10 Hz a bordo durante ~240 km en cuatro rutas urbanas con solo 3–5 intervenciones de seguridad cada 100 km.",
+        "analogy": "🚗 Como un conductor experimentado que aprende imaginando cómo cambiará la calle entera segundos después, pero al volante solo consulta el mapa compacto de su próxima maniobra para reaccionar diez veces por segundo sin distraerse.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2611.35081",
+            "type": "primary"
+          }
+        ]
+      },
+      {
+        "title": "SANA-Video 2.5: Scaling Hybrid Linear Attention for Efficient Audio-Video Generation",
+        "author": "Junsong Chen, Shuchen Xue, Yitong Li, Jincheng Yu, Haopeng Li, Haozhe Liu, Jingyu Xin, Daquan Zhou, Ping Luo, Song Han, Enze Xie",
+        "description": "Presenta SANA-Video 2.5, un modelo conjunto de generación audio-video de 16B parámetros que acopla un backbone de video de 14B con atención lineal híbrida (evolución de SANA-Video 2.0) y una rama paralela de audio de 2B conectada en cada capa mediante atención cruzada alineada en el tiempo. Combina preentrenamiento por etapas y destilación cross-latente de pocos pasos desde el profesor MiniMax-H3 (33B) mediante un adaptador pullback de Gauss-Newton que eleva el coseno de actualización de 0,33 a 0,88. En una sola GPU NVIDIA GB200, el estudiante de 4 pasos genera clips audio-video de 5 s a 768p en 2,9 s (~45× más rápido que el profesor de 50 pasos y 6–7× frente a modelos H3 de pocos pasos con mayor HPSv3), y la variante de 8 pasos genera 15 s en 14,7 s (9,0 s con Sol-Engine, MXFP8 y VAE compacto).",
+        "analogy": "🎬 Como un estudio de cine donde el director de imagen y el ingeniero de sonido trabajan codo a codo en cada escena desde el boceto inicial, tras haber comprimido el método de un maestro lento de 50 revisiones en apenas 4 trazos rápidos y sincronizados.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2611.37711",
+            "type": "primary"
+          }
+        ]
+      },
+      {
+        "title": "LightDecision-1: An Open-Vocabulary Probabilistic Multimodal Decision Model",
+        "author": "Junhao Shen, Mingqi Gao, Zishan Xu, Enjun Du, Zirong Chen, Xinye Li, Jinyang Huang, Zhanqiu Zhang, Yiwen Guo, Hong Cheng",
+        "description": "Introduce LightDecision-1 (en versiones de 4B y 27B), modelos multimodales de decisión rápida (Sistema 1) con vocabulario abierto que emiten distribuciones de probabilidad calibradas sobre conjuntos variables de acciones o respuestas en lenguaje natural en una sola pasada hacia adelante. Codifica cada opción en una rama separada que comparte el estado multimodal y la consulta, seguida de una cabeza de atención equivariante a permutaciones que garantiza invarianza estricta al orden, y se post-entrena con SFT de etiquetas duras/blandas más RL de gradiente insesgado sobre muestras paralelas. El modelo de 27B alcanza 41,33% de progreso en GameWorld (+5,3 puntos sobre el mejor baseline) y 48,67% de éxito en EmbodiedBench-Habitat (+1,3 puntos) con latencia sub-segundo.",
+        "analogy": "⚡ Como un árbitro experimentado que, al ver la jugada y leer las posibles decisiones en cualquier orden, asigna al instante porcentajes bien calibrados a cada alternativa sin verse influenciado por cuál figuraba primera en la lista.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2611.37375",
+            "type": "primary"
+          }
+        ]
+      }
+    ],
+    "Agents & Reasoning": [
+      {
+        "title": "Maco-RL: Scaling Agent Capabilities with Mixed-Task Reinforcement Learning",
+        "author": "Jiacheng Zhang, Qixing Zhou, Haiyang Wang, Qipeng Gu, Shuzhe Wu, Feiyang Pan, Lue Fan, Dandan Tu, Zhaoxiang Zhang",
+        "description": "Escala el aprendizaje por refuerzo unificado sobre tareas mixtas (MixRL) en dominios agénticos heterogéneos sin entrenar especialistas separados ni depender de destilación adicional. Combina un planificador basado en cuotas para rollouts asíncronos multidominio —que equilibra contribuciones de gradiente y mitiga la deriva off-policy— junto con Tri-Buffer Sampling (TBS) para asignar presupuesto de rollouts según el nivel de dominio de cada tarea y evitar el olvido. En cinco benchmarks, Maco-RL eleva el puntaje global de Qwen3.5-27B de 43,6 a 54,2 y hasta 60,1 bajo expansión continua de dominios, superando a Qwen3.8-27B por +5,7 puntos y venciendo al RL de tarea única usando menos cómputo de actualización de política.",
+        "analogy": "🏋️ Como un entrenador de decatlón que reparte el tiempo de práctica entre pruebas difíciles, intermedias y dominadas según cuotas equilibradas, logrando que mejorar en salto de altura impulse también la carrera sin olvidar la técnica de lanzamiento.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2611.34703",
+            "type": "primary"
+          }
+        ]
+      },
+      {
+        "title": "REE: A Scientific Research Entrance Exam for AI Agents",
+        "author": "Zeqi Zhou, Minghao Liu, Jiarui Liu, Qingcheng Zeng, Rui Yang, Tianyu Liu, Zetao Yang, Wenqiang Zu, Enduo Zhao, Heng-Jui Chang, Lun-Hsin Kuo, Meng-Fu Chen, Haokai Zhao, Weijia Zhang, Jen-Tse Huang, Stephen Huang, Eli Cheung, Zhijing Jin, Mona Diab, Weihao Xuan",
+        "description": "Presenta REE (Research Entrance Exam), un benchmark revisado por expertos con 100 problemas abiertos de investigación científica distribuidos en 5 áreas y 23 dominios. Cada agente recibe una solución inicial funcional y hasta 12 horas para mejorarla iterativamente bajo condiciones comparables a las de investigadores expertos, evaluándose en una escala común frente a soluciones publicadas. Al evaluar cuatro agentes frontera, Claude Opus 5.5 y GPT-6.1 Sol superan a las soluciones de referencia expertas en el 86% y el 81% de los problemas en las cinco áreas, rebasando el umbral experto en un promedio de las dos primeras horas principalmente mediante la adaptación y combinación de métodos establecidos.",
+        "analogy": "🔬 Como un examen de admisión de posgrado en laboratorio donde cada candidato recibe un experimento base que ya funciona y doce horas para optimizarlo hasta superar el resultado del investigador titular.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2611.34646",
+            "type": "primary"
+          }
+        ]
+      },
+      {
+        "title": "MultiVerse: A Trustworthy Tool-Use Benchmark for Real-World Task Delegation under Harnesses",
+        "author": "Sohee Yang, Selcuk Gun, Nora Kassner, Rafael Mosquera-Gómez, Minsuk Chang, Yennie Jun, Yuan Shangguan, Julie Liu, Idan Heimlich Shtacher, Michele Bevilacqua, Yang Song, Abhijit Rao, Sun Jae Lee, Eric Zhu, Chenmei Li, Palak Jain, Abhirut Gupta, Jifan Zhu, Shashi Narayan, Stephan Lee, Prateek Kolhar, Anirudha Rayasam, Xiaowei Li, Kurt Bollacker, Peter Mattson, Mor Geva, Max Bartolo, Sebastian Riedel",
+        "description": "Introduce MultiVerse, un entorno autocontenido que simula 35 servicios reales y 809 herramientas para medir delegación de tareas entre servicios, aclaración multi-turno ante un simulador de usuario reticente y cumplimiento de instrucciones bajo harnesses reales. Evalúa 9 modelos propietarios y 3 open-weight sobre un bucle mínimo y cuatro harnesses de usuario final (incluidos Hermes y OpenClaw). La mejor combinación modelo-harness alcanza 70,0% de éxito medio frente a 52,4% del mejor modelo abierto; en tareas multi-turno, el 29,5% de los intentos termina sin pedir al usuario datos faltantes obligatorios y ningún harness domina de forma uniforme en todos los modelos.",
+        "analogy": "🧳 Como probar a un asistente ejecutivo con 809 aplicaciones corporativas reales y un jefe que da instrucciones incompletas: casi un tercio de las veces intenta adivinar y cerrar el trámite sin hacer antes la pregunta indispensable.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2611.37957",
+            "type": "primary"
+          }
+        ]
+      }
+    ],
+    "Infrastructure & Optimization": [
+      {
+        "title": "PocketRL: Training a 7B Language Model with Reinforcement Learning on One RTX 5090",
+        "author": "Stephen Chung, Wenyu Du",
+        "description": "Presenta PocketRL, un código open-source eficiente en memoria para entrenar modelos de lenguaje con aprendizaje por refuerzo con recompensas verificables (RLVR) que permite entrenar modelos de 7B en una sola GPU RTX 5090 y de 27B en cuatro RTX 5090 sin descarga a CPU. Combina ActGRA —proyectando gradientes y estados del optimizador sobre una base compacta factorizada por QR ajustada a las activaciones de entrada— con pesos en 16 bits más 0,5 bytes extra por peso para acarreo de redondeo compartidos directamente con la inferencia. Reduce un 84% el consumo de memoria en RLVR de 7B, entrena un modelo competitivo en menos de 8 horas por 4,71 dólares (<9% del costo habitual) y recorta más de un 77% el costo por paso en 27B.",
+        "analogy": "🎒 Como montar una línea de entrenamiento de modelos en la mochila: en vez de guardar un archivo enorme con cada ajuste de cada parámetro y mover cajas al almacén de la CPU, proyecta solo los cambios esenciales en una libreta compacta y entrena un 7B completo en una GPU doméstica por menos de cinco dólares.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2611.37942",
+            "type": "primary"
+          }
+        ]
+      },
+      {
+        "title": "RTAQ: Reasoning Termination Aware Quantization for Mixture of Experts Architectures",
+        "author": "Minjae Choi, Seung-gyeom Kim, Sukmin Yun, Insu Han",
+        "description": "Demuestra que el colapso de modelos MoE cuantizados cerca de 2 bits en razonamiento largo se debe principalmente al fallo al emitir el token de cierre </think> y no a pérdida de conocimiento (hasta el 47% de los errores en GPTQ provienen de trazas sin cerrar), controlado por apenas ~2% de los expertos enrutados que se activan de forma constante al concluir. Propone RTAQ, un pipeline en tres pasos: codebooks escalares óptimos por programación dinámica ponderada por activaciones, asignación tipo mochila de bits que protege a mayor precisión los expertos de terminación, y recalibración estilo GPTQ en menos de 1 s por experto. A 2,0 bits promedio en expertos enrutados conserva 94%–98% del rendimiento FP16 en AIME, reduce 6,3× la memoria y duplica (~2×) el throughput de decodificación frente a BF16.",
+        "analogy": "⏱️ Como descubrir que un estudiante que comprime sus apuntes no olvidó la materia, sino que perdió justo el reloj que le avisa cuándo dejar de hacer borradores y entregar el examen; al proteger ese 2% de neuronas de cierre, el modelo responde el doble de rápido con casi toda su precisión.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2611.37751",
+            "type": "primary"
+          }
+        ]
+      },
+      {
+        "title": "KEEP: Dynamic Expert Sparsification for Mixture-of-Experts Models",
+        "author": "Maximilian Kleinegger, Dan Alistarh",
+        "description": "Supera el abismo de precisión que sufre la poda estática de expertos al superar el 50% en modelos MoE seleccionando dinámicamente los expertos para cada petición. KEEP ejecuta el prefill sobre el modelo completo y alimenta sus estadísticas de enrutamiento en un predictor lineal ligero calibrado offline que decide el subconjunto de expertos a conservar durante la decodificación, acoplado a un motor de servicio con jerarquía GPU, memoria del host y disco que evita lecturas a disco al decodificar. Evaluado en tres modelos MoE de 35B a 749B parámetros, retiene ≥99% de la precisión densa con 50% de dispersión y 90%–97% con 75%, elevando el throughput de decodificación hasta 3× frente a FreeToken y motores estándar.",
+        "analogy": "🧰 Como un cirujano que examina al paciente completo en la consulta inicial (prefill) y antes de operar deja sobre la bandeja solo la mitad o un cuarto del instrumental necesario para ese caso concreto, triplicando la velocidad sin perder precisión.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2611.36547",
+            "type": "primary"
+          }
+        ]
+      }
+    ]
+  },
+  "launches": [
+    {
+      "company": "Reflection AI",
+      "name": "Project Iris: Herramientas Open-Source de Seguridad y Evaluación para Beam (501B MoE)",
+      "description": "Reflection AI lanzó este 30 de noviembre Project Iris junto a una propuesta dirigida al NIST para establecer estándares voluntarios en modelos open-weight. Incluye Iris Cyber Probe (~350K parámetros que leen activaciones internas de su modelo Beam de 501B token a token, detectando 93,1% de ciberactividad agéntica maliciosa con 5% de falsos positivos y apenas 0,8% de sobrecarga frente a 72,7% del mejor clasificador abierto probado), Iris Content Guard (clasificador conversacional de 28,7B totales / 3,2B activos ejecutable en una H100 de 80 GB) e Iris Safety Evaluations (1.500 diálogos en 15 categorías con hooks nativos para vLLM y SGLang).",
+      "links": [
+        {
+          "text": "Reflection AI",
+          "url": "https://reflection.ai/blog/iris-safety-release",
+          "type": "primary"
+        },
+        {
+          "text": "Hugging Face",
+          "url": "https://huggingface.co/reflection/Iris-Cyber-Probe",
+          "type": "secondary"
+        },
+        {
+          "text": "SiliconANGLE",
+          "url": "https://siliconangle.com/2026/11/30/reflection-ai-releases-beam-safety-benchmark-and-safeguards-pitches-nist-on-open-weight-standards/",
+          "type": "secondary"
+        }
+      ]
+    },
+    {
+      "company": "KT",
+      "name": "Mi:dm K 3.0 Pro: Modelo Híbrido MoE de 120B (12B Activos) en una Sola GPU NVIDIA B200",
+      "description": "El grupo surcoreano KT presentó este 30 de noviembre Mi:dm K 3.0 Pro, un modelo propio orientado a razonamiento, programación y agentes que combina capas Mamba, Mixture-of-Experts y atención con ~120B parámetros totales, ~12B activos por token y ventana de ~262K tokens. Según KT, opera en una sola GPU NVIDIA B200 reduciendo hasta un 80% el cómputo requerido, supera a un modelo comparable de NVIDIA en tres pruebas de Artificial Analysis y ofrece desempeño cercano a DeepSeek 4.1 Flash; ya está disponible en vista previa vía OpenRouter a 0,20 USD/M tokens de entrada y 0,80 USD/M de salida.",
+      "links": [
+        {
+          "text": "OpenRouter",
+          "url": "https://openrouter.ai/kt/midm-k-3.0-pro",
+          "type": "primary"
+        },
+        {
+          "text": "MLQ.ai",
+          "url": "https://mlq.ai/news/kt-unveils-midm-k-30-pro-a-120b-parameter-model-that-runs-on-one-nvidia-b200/",
+          "type": "secondary"
+        }
+      ]
+    },
+    {
+      "company": "Amazon Web Services (AWS)",
+      "name": "Quick Docs, Quick Sheets y Quick Slides: Suite Ofimática Agéntica en AWS re:Invent 2026",
+      "description": "AWS presentó este 30 de noviembre en re:Invent 2026 su nueva suite de productividad nativa de IA dentro de AWS Quick para competir con Microsoft 365 y Google Workspace. Los agentes trabajan directamente sobre los archivos con cursores propios visibles, realizando ediciones con control de cambios, respondiendo comentarios y consultando datos en vivo de Amazon S3, Aurora y CRMs; Quick Sheets incorpora un motor columnar en memoria con más de 500 funciones y tablas dinámicas. La tecnología base ya es usada internamente por más de 150.000 empleados de Amazon, con vista previa de Quick Docs en diciembre de 2026 y Quick Sheets/Slides en enero de 2027.",
+      "links": [
+        {
+          "text": "TechCrunch",
+          "url": "https://techcrunch.com/2026/11/30/amazon-launches-ai-native-docs-sheets-and-slides-to-challenge-microsoft-and-google/",
+          "type": "primary"
+        },
+        {
+          "text": "Dataconomy",
+          "url": "https://dataconomy.com/2026/11/30/aws-launches-ai-native-quick-docs-sheets-and-slides/",
+          "type": "secondary"
+        }
+      ]
+    },
+    {
+      "company": "Alibaba / Qwen",
+      "name": "Qwen-Audio-3.1-Live: Modelo de Voz Full-Duplex Capaz de Delegar Tareas a Agentes en Segundo Plano",
+      "description": "El equipo Qwen debutó en vista previa en Qianwen y Alibaba Cloud Model Studio su modelo conversacional full-duplex Qwen-Audio-3.1-Live, que mantiene el diálogo oral en tiempo real mientras delega hasta cuatro tareas paralelas en segundo plano a modelos de razonamiento (como Qwen4-Max) o agentes empresariales mediante un harness primer plano/segundo plano. Soporta hasta 65.536 tokens entre instrucciones del sistema y esquemas de herramientas, logra 94,5% en manejo de interrupciones y 99,16% en fluidez de turnos en Full-Duplex-Bench (además de 58,0 pass@1 y 92,1 Tool F1 en FDB-V3), con facturación por segundo de conexión desde 0,000471 USD/s.",
+      "links": [
+        {
+          "text": "Alibaba Cloud Docs",
+          "url": "https://www.alibabacloud.com/help/en/model-studio/qwen-audio-3-1-live",
+          "type": "primary"
+        },
+        {
+          "text": "MLQ.ai",
+          "url": "https://mlq.ai/news/alibabas-qwen-audio-31-live-keeps-talking-while-background-agents-work/",
+          "type": "secondary"
+        },
+        {
+          "text": "Dataconomy",
+          "url": "https://dataconomy.com/2026/11/30/qianwen-launches-qwen-audio-31-live-full-duplex-voice-model/",
+          "type": "secondary"
+        }
+      ]
+    },
+    {
+      "company": "Amazon Web Services (AWS)",
+      "name": "Amazon WorkSpaces Incorpora Agentes Gobernados con Amazon Bedrock en Vista Previa",
+      "description": "AWS anunció el 29 de noviembre la vista previa de capacidades agénticas integradas directamente en los escritorios virtuales Amazon WorkSpaces, permitiendo a empleados y agentes configurados por rol colaborar lado a lado vía chat, terminal o escritorio completo dentro de un entorno aislado en la cuenta AWS del cliente. Impulsados por Amazon Bedrock con políticas administrativas granulares para internet, archivos y herramientas externas (como GitHub o Asana), sin almacenar credenciales locales y con auditoría vía CloudWatch, S3 y Data Firehose, llegan sin recargo adicional en la región US East (Ohio).",
+      "links": [
+        {
+          "text": "AWS What's New",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-workspaces-agentic-preview/",
+          "type": "primary"
+        }
+      ]
+    }
+  ],
+  "news": [
+    {
+      "company": "OpenAI",
+      "headline": "Este lunes 30 de noviembre OpenAI ejecutó el cierre definitivo de su constructor visual Agent Builder, el panel/API de Evals y el endpoint /v1/prompts —exactamente 14 meses después del estreno de AgentKit en DevDay 2025 y tras el aviso de junio— dirigiendo a los desarrolladores hacia el Agents SDK en código, agentes de workspace en ChatGPT y herramientas como Promptfoo, mientras ChatKit continúa operativo.",
+      "links": [
+        {
+          "text": "OpenAI Deprecations",
+          "url": "https://developers.openai.com/api/docs/deprecations",
+          "type": "primary"
+        },
+        {
+          "text": "MLQ.ai",
+          "url": "https://mlq.ai/news/openai-shuts-down-agent-builder-monday-14-months-after-its-agentkit-debut/",
+          "type": "secondary"
+        }
+      ]
+    },
+    {
+      "company": "Amazon / Trainium",
+      "headline": "Bloomberg reportó en la antesala de AWS re:Invent (29–30 de noviembre) que Amazon prepara la venta directa de sistemas llave en mano basados en sus chips Trainium para centros de datos externos a AWS a partir de finales de 2027; el vicepresidente senior Peter DeSantis recontrató al exejecutivo Mike Clayville para liderar la estrategia comercial mientras los ingenieros ya prueban hardware en centros de terceros y enfrentan limitaciones de capacidad en TSMC.",
+      "links": [
+        {
+          "text": "Yahoo Finance (Bloomberg)",
+          "url": "https://finance.yahoo.com/technology/ai/articles/amazon-prepares-sell-ai-chips-031419537.html",
+          "type": "primary"
+        },
+        {
+          "text": "MLQ.ai",
+          "url": "https://mlq.ai/news/amazon-readies-trainium-sales-outside-aws-as-reinvent-opens/",
+          "type": "secondary"
+        }
+      ]
+    },
+    {
+      "company": "Gigabyte / NVIDIA Blackwell",
+      "headline": "En rueda de prensa en Taipéi este 30 de noviembre, el portavoz de Gigabyte Technology Vincent Liu confirmó que la compañía rastreó por número de serie un rack de servidores con 72 chips restringidos NVIDIA Blackwell hallado en un centro de datos de Shanghái hasta un envío realizado a finales de 2025 a un cliente en Malasia; Gigabyte aseguró desconocer cómo se desvió la carga y sus acciones cayeron casi un 6% en la jornada.",
+      "links": [
+        {
+          "text": "CNA",
+          "url": "https://www.channelnewsasia.com/east-asia/taiwan-gigabyte-nvidia-chips-china-malaysian-customer-6591546",
+          "type": "primary"
+        }
+      ]
+    },
+    {
+      "company": "SpaceX / xAI (Colossus 2)",
+      "headline": "Elon Musk anunció el 29 de noviembre en X que SpaceX está conectando la supercomputadora de IA Colossus 2 en Memphis a la red de la Tennessee Valley Authority (TVA) a 500 kV para sumar casi un gigavatio adicional de potencia eléctrica, tras haber dependido previamente de turbinas de gas natural en la vecina Southaven (Misisipi), aunque sin detallar fechas de energización ni la carga formalmente aprobada por TVA y MLGW.",
+      "links": [
+        {
+          "text": "X (@elonmusk)",
+          "url": "https://x.com/elonmusk/status/2127108500866126131",
+          "type": "primary"
+        },
+        {
+          "text": "MLQ.ai",
+          "url": "https://mlq.ai/news/musk-says-spacex-is-linking-colossus-2-to-tva-at-500-kv-for-nearly-1-gw-more-power/",
+          "type": "secondary"
+        }
+      ]
+    },
+    {
+      "company": "Google / Antigravity",
+      "headline": "Ante el revuelo por la suspensión viral de la cuenta del desarrollador @itsnoahd, el CEO de Google Sundar Pichai aclaró entre el 29 y 30 de noviembre que el bloqueo temporal provino de un falso positivo en señales automáticas antisecuestro y no del uso de Antigravity ni de políticas de Gemini, anunciando además una expansión significativa de la autorrecuperación por SMS.",
+      "links": [
+        {
+          "text": "X (@sundarpichai)",
+          "url": "https://x.com/sundarpichai/status/2127253022636130380",
+          "type": "primary"
+        },
+        {
+          "text": "9to5Google",
+          "url": "https://9to5google.com/2026/11/29/google-account-suspensions-sms/",
+          "type": "secondary"
+        },
+        {
+          "text": "MLQ.ai",
+          "url": "https://mlq.ai/news/google-says-viral-account-suspension-wasnt-about-gemini-expands-sms-fixes/",
+          "type": "secondary"
+        }
+      ]
+    },
+    {
+      "company": "Zendesk / Agentes Empresariales",
+      "headline": "En entrevista con Fortune publicada este 30 de noviembre, el CEO de Zendesk Tom Eggemeier reveló que los agentes de IA ya resuelven entre el 80% y el 90% de las interacciones de soporte en sus clientes empresariales más avanzados y proyectó que el tráfico agente-a-agente será mayoritario el próximo año, impulsando su plan Zendesk Unlimited sin cobro por asiento (0,99 USD por resultado conversacional y 0,15 USD por resultado operativo) con la vista puesta en una futura salida a bolsa.",
+      "links": [
+        {
+          "text": "Fortune",
+          "url": "https://fortune.com/2026/11/30/zendesk-ceo-says-ai-is-already-doing-up-to-90-of-its-customer-service-and-a-second-ipo-lurks-in-its-future/",
+          "type": "primary"
+        },
+        {
+          "text": "MLQ.ai",
+          "url": "https://mlq.ai/news/zendesk-ceo-says-ai-agents-resolve-up-to-90-of-support-at-top-customers/",
+          "type": "secondary"
+        }
+      ]
+    }
+  ]
+}
