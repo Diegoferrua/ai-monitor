@@ -1,0 +1,396 @@
+{
+  "date": "2026-12-02",
+  "papers": {
+    "LLMs": [
+      {
+        "title": "Shorter Sequences, Faster Models: Sequence Length Compression as a Stackable Primitive for LLM Training and Inference",
+        "author": "Marc Neumann",
+        "description": "Propone una primitiva apilable de compresión de longitud de secuencia que inserta un único módulo de normalización y proyección entre la capa de embeddings y un tronco Transformer decoder-only sin modificar. Esto permite preentrenar nativamente sobre secuencias comprimidas por un factor X (incluidos los tokens generados), haciendo que atención, FFN y proyecciones operen sobre menos tokens, y usando una construcción de entrenamiento que cubre cada estado de decodificación autorregresiva una vez para evitar discrepancias entrenamiento-inferencia sin hiperparámetros extra fuera de X. Evaluado entre 79M y 537M de parámetros (y throughput medido hasta 7B), alcanza casi paridad de calidad con la línea base sin comprimir a medida que escala (casi paridad a 2× en 537M), acelera prefill, decodificación y entrenamiento a la vez, y se combina multiplicativamente con GQA acercándose a aceleraciones de X² en prefill a 1M de contexto sin kernels personalizados.",
+        "analogy": "🗜️ Como abreviar palabras largas a siglas internas justo al entrar a la sala de reuniones y expandirlas al salir: todos los especialistas procesan la mitad de páginas en la mesa de trabajo, multiplicando la velocidad sin cambiar cómo piensan.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2612.02368",
+            "type": "primary"
+          }
+        ]
+      },
+      {
+        "title": "Sequence-Level Score Centering Stabilizes Off-Policy LLM Reinforcement Learning",
+        "author": "Ruixiang Zhang",
+        "description": "Aborda la deriva numérica entre motores de rollout y de entrenamiento en aprendizaje por refuerzo a nivel de secuencia (clave para entrenar modelos MoE sin routing replay). Introduce Sequence-Level Score Centering (SeqSC), que resta el score ponderado esperado de cada token y reemplaza cotas post-hoc por una regla de parada opcional sobre un cociente acumulado de media uno, manteniendo en forma cerrada los pesos esperados en cada prefijo. Aplicado a Seq-TIS, GSPO y TOPR sobre modelos Qwen3 de 4B a 30B bajo muestreadores cuantizados, ruidosos y desactualizados sin ningún colapso, supera al Score Centering a nivel de token en +14,6 puntos (Seq-TIS), +12,7 puntos (GSPO) y +6,6 puntos (TOPR) en precisión media a lo largo de 15 configuraciones, y en Qwen3-30B-A3B sin routing replay logra la mayor precisión reduciendo aproximadamente a la mitad los pasos necesarios sin costo adicional por paso.",
+        "analogy": "⚖️ Como calibrar una balanza que corrige el sesgo de cada tirada completa antes de ajustar la receta, en lugar de recortar ingredientes sueltos al final: evita que pequeñas diferencias entre la cocina de prueba y la cocina principal hagan colapsar el entrenamiento.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2612.02448",
+            "type": "primary"
+          }
+        ]
+      },
+      {
+        "title": "Zero-Data On-Policy Self-Evolution of Large Language Models",
+        "author": "Jiashuo Sun, Xueqiang Xu, Hao Zhang, Chengsong Huang, Shaokun Zhang, Yixuan Xie, Heng Wang, Pengcheng Jiang, Tao Feng, Jiaxuan You, Jiaxin Huang, Shaowen Wang, Jiawei Han",
+        "description": "Presenta On-Policy Self-Evolution (OPSE), un bucle iterativo de autodestilación sin datos externos donde el propio modelo actúa como sintetizador generando problemas emparejados con pistas privilegiadas solo visibles para el docente sobre estrategias pasadas por alto. La recompensa GRPO del sintetizador escala con la divergencia docente-estudiante inducida por la pista únicamente cuando esta preserva la respuesta mayoritaria del modelo y aumenta su proporción de respuestas completas; cada ronda destila al estudiante sobre los pares con menor divergencia en las respuestas tempranas. En 3 familias de modelos y 4 benchmarks matemáticos de competencia, una sola ronda mejora la precisión media entre 1,5 y 3,3 puntos (frente a un máximo de 0,7 en líneas base zero-data y 0,3 en OPSD y GRPO con datos curados), elevando a Qwen3-4B de 55,7% inicial a 59,0% tras 1 ronda y 62,6% tras 3 rondas.",
+        "analogy": "🧩 Como un estudiante que se inventa ejercicios con pistas escondidas en el reverso de la hoja para estudiar como su propio tutor, y luego internaliza esos razonamientos hasta resolver problemas difíciles sin volver a mirar la pista.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2612.00577",
+            "type": "primary"
+          }
+        ]
+      }
+    ],
+    "Vision/Multimodal": [
+      {
+        "title": "Youtu-VL 2.0: Unlocking Native Multimodal Intelligence with Modality-Aware Capacity, Routing, and Memory",
+        "author": "Qinglong Zhang, Yun Liu, Yunjia Xi, Junru Lu, Lingfeng Qiao, Xinyi Dai, Qianwen Zhang, Haoyu Cao, Di Yin, Qiang Lin, Xing Sun, Yinghui Li, Jiarui Qin, Yinsong Liu, Deqiang Jiang, Yunhang Shen, Ke Li, Xin Li, Yongheng Zhang, Biao Liu, Daixian Liu, Ao Shen, Xianjie Liu, Qian Cao, Xueyan Wu, Guotao Liang, Yucheng Zhou, Hang Zheng, Renting Rui, Qingyao Li, Yanshu Li, Zhuoshi Pan, Yingqi Shi, Jiayi Kuang, Tianxiang Jiang, Yilin Long",
+        "description": "Propone Youtu-VL 2.0 (32B parámetros totales / 4B activos por token), una arquitectura MoE multimodal nativa que alimenta características ViT de Qwen3-VL a un decodificador compartido que intercala capas KDA y DSA con compuerta en proporción 3:1 y conexiones residuales de 4 flujos. Coordina etiquetas de modalidad por token mediante MMoE (expertos compartidos particionados por modalidad más un pool enrutado común), balanceo por cuantiles consciente de modalidad sin pérdida auxiliar y memoria N-gram Engram selectiva al texto que anula residuales en tokens visuales. Preentrenado sobre 15,2T tokens hasta 256K de contexto, promedia 63,16 en benchmarks multimodales (88,89 en AI2D, 87,44 en ChartQA, 94,87 en CountBenchQA, 97,04 en CRPE-Exist y 79,61 en RealWorldQA) y alcanza 61,46 de media en contexto largo 256K con 83,94 en RULER a 256K.",
+        "analogy": "🧠 Como un cerebro bilingüe en texto e imagen donde cada tipo de señal tiene especialistas dedicados, una sala común para colaborar y una libreta rápida de vocabulario que solo se abre al leer palabras sin distraer la vista.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2611.40926",
+            "type": "primary"
+          }
+        ]
+      },
+      {
+        "title": "Video Models as Generative Renderers: Foundations, Interfaces, Systems, and Beyond",
+        "author": "Xinye Li, Liuzhou Zhang, Te Sun, Shipeng Luo, Lingshuai Lin, Yijie Jin, Zirui Lang, Guian Fang, Haoqin Hong, Xuyang Liu, Yuxuan Tian, Chaoran Feng, Yue Su, Enjun Du, Shihong Huang, Yuzhe Chen, Jiarui Chen, Jiaxin Fang, Kexu Cheng, Hanqing Wang, Xiangnan Wu, Jingwen Wu, Haojing Chen, Ye Huang, Zhenhao Zhang, Siyuan Li, Dengpeng Wu, Haodong Chen, Disen Lan, Yuanlei Wang, Tinghe Zhang, Wulin Xie, Shu Wu, Yan Huang, Yanbiao Ma, Shaofeng Zhang, Yuchao Gu, Kevin Qinghong Lin, Zhijie Deng, Fangqiang Ding, Linfeng Zhang, Wai Lam",
+        "description": "Artículo de posición y panorama que plantea la transición de los modelos de video desde la invención abierta a partir de texto hacia el 'renderizado generativo' condicional, separando la construcción de la escena (especificada aguas arriba mediante prompts, referencias o proxies espaciales de motores gráficos y simuladores) del renderizado de píxeles. Formaliza una escalera de especificación en 4 niveles —desde Nivel 0 (texto) y Nivel 1 (referencias de sujeto) hasta Nivel 2 (entradas mixtas con audio y tiempos) y Nivel 3 (estructura externa fija o en streaming evolutivo)— sintetizando más de 340 trabajos y comparando 72 sistemas representativos en interfaces de streaming, estado programático persistente y métricas de adherencia.",
+        "analogy": "🎥 Como pasar de pedirle a un ilustrador que improvise una película entera desde una frase a entregarle el guion técnico, los planos 3D y las cámaras de un motor de videojuegos para que su único trabajo sea iluminar y pintar cada fotograma con fotorrealismo.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2612.02428",
+            "type": "primary"
+          }
+        ]
+      },
+      {
+        "title": "CohereWorld: Reinforcing Spatial and Long-Horizon Consistency in Interactive World Models",
+        "author": "Junyuan Xiao, Yawen Shao, Siyu Ren, Xin Zhou, Jingqi Tian, Cheng Chen, Kepan Nan, Chen Zhao, Zhennan Chen, Zhehan Kan, Yanlin Liu, FengJiao Chen, Xuezhi Cao, Wenming Yang, Dingkang Liang",
+        "description": "Introduce un marco de post-entrenamiento por aprendizaje por refuerzo para modelos de mundo interactivos en video con una estructura de recompensas en 3 niveles: calentamiento de seguimiento de acciones y calidad visual, Cross-Action Branch Consistency Reward (alineando contenido visible entre ramas de acción con ruido emparejado ancladas al último frame) y Long-Horizon Loop Consistency Reward (recuperación fiel de la escena al volver a poses visitadas en trayectorias cerradas), sin sobrecarga en inferencia. Junto con los nuevos CohereBench y CohereData, lidera en VBench en consistencia de sujeto (0,898 vs. 0,889 de WorldCompass y 0,865 de LingBot-v2 14B) y de fondo (0,917), manteniendo 0,866 y 0,903 a 381 frames y logrando en bucles repetidos de CohereBench a 381 frames 3,3587 HPSv3, 0,8440 Endpoint, 0,8700 Path, 0,9199 Phase y 0,9003 Return.",
+        "analogy": "🗺️ Como entrenar a un arquitecto de mundos virtuales haciéndolo caminar en círculo y mirar hacia atrás: si al volver a la misma esquina los muebles cambiaron de lugar, recibe una penalización hasta que el escenario permanece coherente sin importar qué ruta elijas.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2612.02452",
+            "type": "primary"
+          }
+        ]
+      }
+    ],
+    "Agents & Reasoning": [
+      {
+        "title": "Freehand: The Bitter Lesson Comes to Agent Harnesses",
+        "author": "Zezi Zeng, Yuke Zhao, Muzhao Tian, Yifan Yang, Qi Dai, Bei Liu, Kai Qiu, Bohan Zhuang, Jihua Zhu, Chong Luo",
+        "description": "Aplica la Bitter Lesson de Sutton al diseño de harnesses para agentes, argumentando que los flujos fijos, presets de herramientas, timeouts y compactaciones por umbral ayudan a modelos débiles como muleta pero encorsetan a los modelos frontera como una jaula. Propone Freehand, un harness minimalista regido por una sola regla: darle al modelo una shell, su propia memoria y un medidor de consumo, dejando que decida todo lo demás. Evaluado en 5 dominios y 3 familias de modelos frontera, Freehand supera a los harnesses oficiales (Codex, Claude Code y Gemini CLI) en las 11 configuraciones probadas con +5,1 puntos de ventaja media, un 49% menos de costo y ejecuciones más rápidas (las repeticiones paralelas de otros harnesses tardan entre 17% y 62% más), mientras que los harnesses propios siguen rindiendo mejor con modelos de gama baja.",
+        "analogy": "🧰 Como quitarle el guion paso a paso y las rueditas de entrenamiento a un maestro artesano: al darle solo un taller con terminal, cuaderno propio y reloj, termina el trabajo mejor, más rápido y gastando casi la mitad.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2612.02442",
+            "type": "primary"
+          }
+        ]
+      },
+      {
+        "title": "AgentDoG2: An Efficient Alignment Framework for Emergent Risk in Long-Horizon Agent Tasks",
+        "author": "Dongrui Liu, Qingyu Liu, Tianyi Zhou, Donghang Duan, Yilian Shi, Qinghua Mao, Yu Li, Xinhao Li, Haoyu Wang, Dadi Guo, Zhonghao Yang, Jiachen Ma, Peng Huang, Xingbang He, Ruiyang Qin, Peng Wang, Leitao Yuan, Yuejin Xie, Jinchen He, Ning Wu, Junfeng Fang, Yueming Lyu, Wen Shen, Wenjie Wang, Le Yang, Qiaosheng Zhang, Xiang Wang, Bo Zhang, Mingjie Li, Yinpeng Dong, Zhuosheng Zhang, Zhongjie Ba, Shangding Gu, Jie Zhang, Na Zou, Tianhang Zheng, Quanshi Zhang, Xingjun Ma, Hui Xue, Xiangnan He, Xia Hu",
+        "description": "Extiende la evaluación y alineación de seguridad agéntica hacia riesgos emergentes de largo horizonte —como manipulación encubierta de objetivos, violación de autoridad/obligaciones y pérdida de control— mediante ATBench-Pro (1.000 casos con un promedio de 95,09 turnos, 48,98 llamadas a herramientas y 57,51k tokens), ManipulationArena (ataques dinámicos en dos fases) y la familia abierta AgentDoG2 (0,8B a 9B) junto a AgentDoG-Jev y AgentDoG-Step para supervisión por trayectoria y por paso. Con una aceleración de ~100× frente a AgentDoG1.5, AgentDoG2-8B alcanza 81,0% de exactitud / 71,8% F1 en ATBench-Pro superando a GPT-6.1-Sol (62,7% Acc / 67,8% F1), y AgentDoG2-9B promedia 81,6% Acc / 76,4% F1 en R-Judge, ATBench y ATBench-Pro.",
+        "analogy": "🐕‍🦺 Como pasar de revisar solo la foto de entrada en la puerta a tener un perro guardián ligero que acompaña toda la jornada de trabajo de casi cien pasos, detectando a tiempo si alguien desvía sutilmente el objetivo original del agente.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2611.41434",
+            "type": "primary"
+          }
+        ]
+      },
+      {
+        "title": "When Budget Forcing Fails: Forced \"Wait\" Extensions Add Little Beyond the Token Cap and Run-to-Run Noise",
+        "author": "Luis Leal",
+        "description": "Audita la técnica de 'budget forcing' en test-time —suprimir el fin del pensamiento e inyectar 'Wait' como en s1, originalmente asociada a una subida de 50,0% a 56,7% en s1-32B sobre AIME 2024— analizando ~410.000 respuestas generadas en 10 modelos abiertos y replicando por pares los archivos publicados por los autores de s1. En s1-32B sobre 150 problemas de competencia (4 corridas emparejadas), 4 extensiones forzadas con 'Wait' cambian la precisión en apenas +0,67 puntos (IC 95% [-0,67, +2,00]) a cambio de un 28% más de tokens de pensamiento (estadísticamente equivalente a cero en un margen de ±5 puntos), mientras truncar a 2.000 tokens sí cuesta 10,8 puntos. En los propios datos de s1, el salto de 50,0% a 56,7% equivale a solo 2 de 30 problemas (p = 0,50) y ninguna de 42 comparaciones es significativa, revelando que el ruido entre corridas (3–7% de cambios de nota incluso en greedy) explicaba gran parte del efecto aparente.",
+        "analogy": "⏳ Como obligar a un alumno a seguir escribiendo 'Espera, reviso otra vez' al final del examen: si ya tenía tiempo suficiente antes del límite, alargar a la fuerza el borrador casi no mejora la nota y cualquier aparente ganancia en pocos ejercicios se confunde con la suerte del día.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2612.02436",
+            "type": "primary"
+          }
+        ]
+      }
+    ],
+    "Infrastructure & Optimization": [
+      {
+        "title": "AttnEx: Sparse-Attention Indexing with Per-Layer Head Allocation and Streaming Top-k",
+        "author": "Dongfang Zhao",
+        "description": "Optimiza los indexadores entrenables de atención dispersa, que suelen asignar un número uniforme de cabezas en todas las capas y compiten por memoria GPU con la caché KV al materializar matrices de puntuación. AttnEx asigna cabezas de indexador por capa según la cobertura de atención (fracción de masa de probabilidad capturada por las claves elegidas) y fusiona el cálculo de puntuaciones con una selección exacta top-k en streaming que solo escribe en memoria los candidatos sobrevivientes. Así emplea ~15 cabezas por capa (frente a 64 en DeepSeek-V3.2 y 32 en GLM-5.1) manteniendo calidad comparable en ocho benchmarks de 128K tokens, e implementado en vLLM sobre 8× H200 bajo un presupuesto de 512 MB acelera el tiempo al primer token (TTFT) hasta 1,52× dentro de ventana nativa y 1,76× a 1M de tokens.",
+        "analogy": "🔎 Como cambiar un comité gigante de buscadores que anota en pizarra la puntuación de cada libro del archivo por pocos rastreadores donde hace falta y un filtro al vuelo que solo apunta los diez mejores candidatos en la libreta.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2612.01233",
+            "type": "primary"
+          }
+        ]
+      },
+      {
+        "title": "ASHE: Asynchronous Stage-owned Heterogeneous Elastic-averaging for Pipeline-Parallel Training",
+        "author": "Hamin Jung, Sookwang Lee, Shinyoung Ahn, Seoyoung Jeong, Hyeonseong Choi, Jaehyun Lee, Kangho Kim",
+        "description": "Habilita el entrenamiento paralelo por pipeline en un solo trabajo sobre clústeres de GPUs estructuralmente heterogéneas sin barreras globales por paso. ASHE baja el promediado elástico desde réplicas completas del modelo hacia porciones de etapa del pipeline propiedad de cada rango, alojadas en un almacén compartido SoftMemoryBox (SMB) sobre RDMA y promediadas asincrónicamente en segundo plano entre grupos de distinto ancho y empaquetado de etapas. En un clúster InfiniBand de 32 GPUs mixtas (4 H100 PCIe, 4 RTX PRO 6000, 8 RTX 6000 Ada y 16 RTX 3090), aprovecha el 100% (32/32 GPUs frente a 24/32 en Megatron-LM), sostiene 1,5×–1,9× más throughput que la mejor línea base distribuida a igual batch y supera a Zorse en +8,7%/+44,8% (Llama-3.2-1B), +7,3%/+14,0% (Llama-2-7B) y +28,5%/+27,8% (Llama-2-13B) en lotes balanceados y uniformes.",
+        "analogy": "🏭 Como organizar una fábrica con máquinas de distintas generaciones donde cada estación intercambia piezas calibradas con sus equivalentes por detrás en cinta continua, sin obligar a las líneas rápidas a quedarse paradas esperando a las más lentas en cada turno.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2612.00764",
+            "type": "primary"
+          }
+        ]
+      },
+      {
+        "title": "Preserving Optimizer Updates When Experts Move in MoE Training",
+        "author": "Yanming Lai, Yi Qin, Yongxin Hu, Zeyue Wang, Kejin Lu, Fei Yang",
+        "description": "Resuelve el no-determinismo en punto flotante que surge al migrar expertos MoE entre GPUs durante el entrenamiento (donde reagrupar gradientes al cuadrado para clipping desplazó 1 ULP en la norma FP32 de Qwen3 y alteró pesos en BF16). Preserva el orden exacto de tokens y el momento de escritura respecto al escalado haciendo que los nuevos dueños calculen sumas parciales en FP32 mientras los rangos originales las acumulan en su orden nativo. Con AdamW en los nuevos dueños, los cuatro modelos preentrenados igualaron bit a bit a Megatron nativo en cada sonda y checkpoint a lo largo de migraciones y retornos; además, en 16 GPUs A100 con Qwen3-30B-A3B-Base, una colocación reajustada redujo el tiempo de actualización completa en 3,84% frente a NCCL nativo y las sumas parciales acortaron las actualizaciones en 1,30% frente a devolver gradientes completos.",
+        "analogy": "🧮 Como mudar de escritorio a varios contadores en medio de una auditoría asegurándose de que sigan sumando los recibos exactamente en el mismo orden de fila, para que ni un solo centavo de redondeo cambie el balance final.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2612.01222",
+            "type": "primary"
+          }
+        ]
+      }
+    ]
+  },
+  "launches": [
+    {
+      "company": "Amazon Web Services (AWS)",
+      "name": "Amazon Ergo (1,1T MoE Open-Weight), Trainium3SR y Hoja de Ruta Trainium4 en re:Invent 2026",
+      "description": "En la apertura de AWS re:Invent 2026 (1–2 de diciembre), AWS y Amazon Frontier Model Research presentaron Amazon Ergo, su primer gran modelo frontier open-weight: una arquitectura MoE de 1,1 billones de parámetros totales (55B activos por token), ventana de 1M de tokens y hasta 128.000 tokens de salida orientada a ingeniería de software y agentes empresariales. Los pesos están disponibles en Hugging Face (Amazon-FMR/Ergo) para autohospedaje en vLLM/SGLang y en Bedrock (Trainium3) a 1,00 USD/M entrada (0,03 USD en caché) y 3,00 USD/M salida a >400 tok/s, con un modo Turbo en vista previa sobre el nuevo chip Trainium3SR que alcanza hasta 2.200 tok/s; además, AWS confirmó Trainium4 para el segundo semestre de 2027 con metas de 10× cómputo FP4, 5× ancho de banda de memoria y 2× capacidad y eficiencia energética frente a Trainium3, junto a Nitro V7, AWS Context, IAM for Agents, AWS Continuum y Athena con DuckDB.",
+      "links": [
+        {
+          "text": "About Amazon",
+          "url": "https://www.aboutamazon.com/amazon-ergo",
+          "type": "primary"
+        },
+        {
+          "text": "Hugging Face",
+          "url": "https://huggingface.co/Amazon-FMR/Ergo",
+          "type": "secondary"
+        },
+        {
+          "text": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/",
+          "type": "secondary"
+        }
+      ]
+    },
+    {
+      "company": "OpenAI & AWS",
+      "name": "Modelos de Ciberseguridad Daybreak (GPT-6 Cyber/Sol/Luna) y Bedrock Managed Agents para OpenAI",
+      "description": "OpenAI y AWS anunciaron el 1 de diciembre en re:Invent 2026 la disponibilidad en Amazon Bedrock de Daybreak Red (impulsado por GPT-6 Cyber para investigación autorizada de vulnerabilidades y reproducción de exploits) y Daybreak Blue (con GPT-6 Sol y GPT-6 Luna para defensa, respuesta a incidentes y detección de fallos en aplicaciones, con GPT-6.2 Cyber anunciado próximamente), integrados con AWS Continuum. La alianza incluye además la vista previa pública de Amazon Bedrock Managed Agents for OpenAI, ingeniería conjunta desplegada en campo y un programa de 25 millones de dólares en créditos AWS financiados por OpenAI (hasta 50.000 USD por organización elegible de sectores críticos como salud o finanzas hasta el 31 de marzo de 2027).",
+      "links": [
+        {
+          "text": "OpenAI",
+          "url": "https://openai.com/index/openai-aws-reinvent-2026/",
+          "type": "primary"
+        },
+        {
+          "text": "AWS Docs",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-managed-agents-openai-quotas-limitations.html",
+          "type": "secondary"
+        }
+      ]
+    },
+    {
+      "company": "Google DeepMind",
+      "name": "CellGemma (4,5B Open-Weight para Biología Celular) y Curación Científica en Google Antigravity",
+      "description": "Google DeepMind presentó el 1 de diciembre CellGemma (google/cellgemma-e4b), un modelo fundacional biológico open-weight bajo licencia Apache 2.0 basado en Gemma 4 E4B (~4,5B parámetros efectivos) y entrenado sobre más de 564 millones de estados unicelulares con un vocabulario nativo cercano a 20.000 genes humanos codificantes. Diseñado para ejecutarse localmente en una sola GPU de estación de trabajo, predice respuestas transcripcionales ante fármacos, citocinas y perturbaciones CRISPR; en ensayos húmedos junto a investigadores de la Universidad de Pensilvania, tras simular >1M de escenarios, identificó candidatos que inducen la expresión de GPNMB para sensibilizar cáncer de tiroides resistente a inmunoterapia CAR-T. En paralelo, DeepMind amplió el plugin de literatura científica de Google Antigravity con Dataset Curator y Citation Checker para verificación automática de fuentes.",
+      "links": [
+        {
+          "text": "Google Blog",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/",
+          "type": "primary"
+        },
+        {
+          "text": "Hugging Face",
+          "url": "https://huggingface.co/google/cellgemma-e4b",
+          "type": "secondary"
+        },
+        {
+          "text": "DeepMind Blog",
+          "url": "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/",
+          "type": "secondary"
+        }
+      ]
+    },
+    {
+      "company": "Meta",
+      "name": "Muse Charm: Dispositivo Wearable de IA por 299 USD y Community Graph en Threads",
+      "description": "Meta lanzó comercialmente este 1 de diciembre el Muse Charm, un dispositivo portátil tamaño bolsillo/llavero dedicado a su agente Muse (voz en tiempo real y avatar personalizable). Incorpora pantalla táctil OLED de ~2 pulgadas, doble cámara (frontal de 5 MP y trasera de 9 MP), lector de huellas, batería de hasta 24 horas, Wi-Fi, Bluetooth y conectividad celular integrada; sale a la venta por 299 USD incluyendo 12 meses de datos 5G de Verizon en Estados Unidos mediante compra directa dentro del chat de la app Muse. El mismo día, Meta desplegó en Threads el nuevo Community Graph impulsado por IA.",
+      "links": [
+        {
+          "text": "Meta",
+          "url": "https://www.meta.com/muse-charm/",
+          "type": "primary"
+        },
+        {
+          "text": "Mashable",
+          "url": "https://mashable.com/tech/meta-muse-charm-available-now",
+          "type": "secondary"
+        }
+      ]
+    },
+    {
+      "company": "DeepSeek",
+      "name": "DeepInfer: Código Open-Source de Inferencia en Producción para Huawei Ascend 950DT",
+      "description": "Entre el 1 y 2 de diciembre, DeepSeek liberó bajo licencia Apache 2.0 en GitHub el código de producción de DeepInfer optimizado para NPU Huawei Ascend (específicamente Ascend 950DT-PC16 UBL128 con CANN 9.3), junto a actualizaciones para NVIDIA, incluyendo optimizaciones de operadores, comunicación HCCL, gestión de memoria, planificación de tareas y kernels en TileLang. Las métricas de producción divulgadas sobre DeepSeek-V4.1-Flash (longitud media de entrada ~98K tokens) reportan 277 ms de TTFT P50, ~138 tok/s por flujo individual y hasta 26,03K tok/s de prefill por acelerador sin caché (elevándose a 929,6K tok/s con tasa de acierto de caché de entrada del 97,2%).",
+      "links": [
+        {
+          "text": "TechNode",
+          "url": "https://technode.com/2026/12/02/deepseek-opens-production-inference-code-for-huawei-ascend-chips/",
+          "type": "primary"
+        },
+        {
+          "text": "Pandaily",
+          "url": "https://pandaily.com/deepseek-deepinfer-ascend-950-inference-runtime-update",
+          "type": "secondary"
+        }
+      ]
+    },
+    {
+      "company": "Mistral AI",
+      "name": "Mistral-Multimodal-Embed-1B (Clipstral): Embeddings Multimodales Open-Weight",
+      "description": "Mistral AI lanzó Mistral-Multimodal-Embed-1B (conocido como Clipstral), un modelo open-weight bajo licencia Apache 2.0 de 1,24B parámetros que genera representaciones vectoriales unificadas de 1.024 dimensiones para texto, imágenes y video. Según los resultados publicados, ocupa el primer puesto entre modelos abiertos de menos de 4B parámetros en recuperación de imagen (80,2 R@1) y recuperación de video (64,0 R@1).",
+      "links": [
+        {
+          "text": "Mistral AI",
+          "url": "https://mistral.ai/news/mistral-multimodal-embed/",
+          "type": "primary"
+        },
+        {
+          "text": "Hugging Face",
+          "url": "https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B",
+          "type": "secondary"
+        }
+      ]
+    }
+  ],
+  "news": [
+    {
+      "company": "NVIDIA / Controles de Exportación",
+      "headline": "El CEO de NVIDIA, Jensen Huang, completó el 1 de diciembre un interrogatorio a puerta cerrada de unas 12 horas ante los comités de Asuntos Exteriores y del PCC de la Cámara de Representantes sobre cumplimiento de controles de exportación y desvío de chips hacia China (seguido por la comparecencia de su consejero general este 2 de diciembre y antes de la audiencia pública del Comité Bancario del Senado el día 3); legisladores criticaron respuestas repetidas de 'no recuerdo' mientras Huang afirmó haber cumplido la ley.",
+      "links": [
+        {
+          "text": "TIME",
+          "url": "https://time.com/article/2026/12/01/jensen-huang-spy-chinese-testimony-congress/",
+          "type": "primary"
+        },
+        {
+          "text": "Forbes",
+          "url": "https://www.forbes.com/sites/the-prompt/2026/12/01/jensen-huang-takes-his-comeback-to-capitol-hill/",
+          "type": "secondary"
+        }
+      ]
+    },
+    {
+      "company": "OpenAI / Finanzas y Gobernanza",
+      "headline": "Filtraciones financieras reportadas entre el 1 y 2 de diciembre muestran que la quema de caja de OpenAI en 2026 apunta a 45.000 millones de dólares —un 80% por encima de su plan de 25.000 millones de febrero— por gasto en cómputo, silicio propio y centros de datos, con 40.000 millones proyectados para 2027 frente a metas de ingresos de 35.000M y 105.000M, en paralelo a fricciones para cerrar una ronda de 20.000M y a la publicación de Sam Altman y Greg Brockman proponiendo 'límites evolutivos' por capacidad.",
+      "links": [
+        {
+          "text": "MLQ.ai",
+          "url": "https://mlq.ai/news/openai-is-on-track-to-burn-45-billion-this-year-80-above-its-plan/",
+          "type": "primary"
+        },
+        {
+          "text": "Gizmodo",
+          "url": "https://gizmodo.com/openai-struggles-to-close-funding-round-as-investors-grow-skeptical-of-ai-2000847597",
+          "type": "secondary"
+        },
+        {
+          "text": "OpenAI",
+          "url": "https://openai.com/index/people-must-remain-in-control-of-the-future/",
+          "type": "secondary"
+        }
+      ]
+    },
+    {
+      "company": "Unión Europea / AI Act",
+      "headline": "Este miércoles 2 de diciembre entraron en vigor disposiciones clave del AI Act europeo y el Digital Omnibus: quedan estrictamente prohibidos los sistemas de IA diseñados para generar CSAM y deepfakes íntimos no consentidos ('nudifiers'), y vence además el periodo transitorio del Artículo 50(2) que obliga a los proveedores de modelos generativos lanzados antes de agosto de 2026 a marcar de forma legible por máquina todo contenido sintético.",
+      "links": [
+        {
+          "text": "Cyber-Safe.eu",
+          "url": "https://cyber-safe.eu/briefings/ai-act-2-december-2026/",
+          "type": "primary"
+        },
+        {
+          "text": "AI-EI",
+          "url": "https://ai-ei.org/ai-act-2-december-2026-deepfake-ban-marking-deadline/",
+          "type": "secondary"
+        }
+      ]
+    },
+    {
+      "company": "xAI / Google / Litigios IA",
+      "headline": "Doble ofensiva judicial contra laboratorios en EE. UU. este 1 de diciembre: el Departamento de Justicia de Nuevo México demandó a Elon Musk, xAI y SpaceX alegando que Grok y X generaron imágenes sexuales de menores sin salvaguardas suficientes, mientras una demanda colectiva federal presentada en Texas por familias de ocho estados busca retirar a Gemini AI de herramientas escolares y Chromebooks estudiantiles.",
+      "links": [
+        {
+          "text": "News From The States",
+          "url": "https://www.newsfromthestates.com/article/nmdoj-sues-elon-musk-alleging-his-ai-bot-produced-sexual-images-children",
+          "type": "primary"
+        },
+        {
+          "text": "The Guardian",
+          "url": "https://www.theguardian.com/us-news/2026/dec/01/parents-sue-google-ai-schools",
+          "type": "secondary"
+        },
+        {
+          "text": "MLQ.ai",
+          "url": "https://mlq.ai/news/new-mexico-sues-musk-xai-and-spacex-over-groks-sexual-images-of-children/",
+          "type": "secondary"
+        }
+      ]
+    },
+    {
+      "company": "Microsoft / Copilot",
+      "headline": "Microsoft desacopló este 1 de diciembre Copilot Business (hasta 300 usuarios) y Microsoft 365 Copilot para venderlos de forma independiente sin exigir licencia base de Microsoft 365, permitiendo a clientes de Google Workspace y otras suites contratar asientos directos con modelos de OpenAI y Anthropic (Copilot Business a 21,00 USD/usuario/mes anual, 18,00 USD en promoción hasta el 31 de diciembre, o 25,20 USD mensual).",
+      "links": [
+        {
+          "text": "Microsoft",
+          "url": "https://www.microsoft.com/en/copilot/pricing/business",
+          "type": "primary"
+        },
+        {
+          "text": "Notebookcheck",
+          "url": "https://www.notebookcheck.org/Microsoft-lanza-Copilot-como-producto-independiente-sin-necesidad-de-una-licencia-de-Microsoft-365.1465263.0.html",
+          "type": "secondary"
+        }
+      ]
+    },
+    {
+      "company": "Infraestructura y M&A IA",
+      "headline": "Fuerte ola de consolidación y capital en infraestructura IA este 1 de diciembre: MARA Holdings cerró la compra de Long Ridge Energy por 1.500 millones de dólares para asegurar capacidad eléctrica dedicada a IA/HPC, Tempus AI completó la adquisición de Personalis por ~1.500 millones y la startup KERNEL levantó una Serie B de 60 millones liderada por Lightspeed a una valoración de 600 millones para su capa de navegador orientada a agentes.",
+      "links": [
+        {
+          "text": "Simply Wall St",
+          "url": "https://simplywall.st/stocks/us/software/nasdaq-mara/mara-holdings/news/mara-holdings-mara-just-finalized-a-15-billion-ai-infrastruc",
+          "type": "primary"
+        },
+        {
+          "text": "Tech Funding News",
+          "url": "https://techfundingnews.com/kernel-raises-60m-at-600m-valuation-can-it-become-the-browser-layer-for-ai-agents/",
+          "type": "secondary"
+        },
+        {
+          "text": "HeyGotrade",
+          "url": "https://www.heygotrade.com/en/news/tempus-ai-completes-personalis-acquisition/",
+          "type": "secondary"
+        }
+      ]
+    }
+  ]
+}
