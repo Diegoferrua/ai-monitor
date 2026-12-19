@@ -1,0 +1,296 @@
+{
+  "date": "2026-12-19",
+  "papers": {
+    "LLMs": [
+      {
+        "title": "Joint Discrete Diffusion",
+        "author": "Andreas Bjerregaard, Ole Winther",
+        "description": "Introduce Joint Discrete Diffusion (JoDD), un cabezal compacto de campo aleatorio condicional (CRF) de cadena lineal (~100k parámetros) acoplado a un backbone de difusión discreta congelado para modelar la distribución conjunta de tokens faltantes con normalización, marginalización y muestreo exactos sobre todo el vocabulario. Combina una parametrización contextual de bajo rango para transiciones entre pares y un objetivo reveal-all que puntúa todos los tokens faltantes a la vez; evaluado sobre cuatro backbones (iLLaDA, Dream, MDLM y Duo), supera a la decodificación nativa en la mitad de pasos (1,9× de throughput) y un único cabezal compartido entre dominios iguala la precisión de ajuste fino en matemáticas y código ~1,2× más rápido.",
+        "analogy": "🧩 Como armar un crucigrama escribiendo varias letras vecinas a la vez verificando que formen palabras coherentes entre sí, en lugar de elegir cada casilla por separado y descubrir al final que chocan.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2612.29437",
+            "type": "primary"
+          }
+        ]
+      },
+      {
+        "title": "Executable annotations of SAE features",
+        "author": "Aditya N. Singh",
+        "description": "Demuestra que las descripciones en lenguaje natural generadas por LLMs para características de autoencoders dispersos (SAE) colapsan a 0,01–0,05 de F1 al evaluarse bajo su prevalencia real (~10^-4), describiendo conceptos de 40× a 200× más frecuentes que la característica real. Propone sustituirlas por funciones umbral lineales monótonas (LTF) ejecutables sobre literales (desplazamiento, token) que actúan directamente como detectores por token: anota y evalúa 147.000 características de tres diccionarios GemmaScope en 7 horas sobre un nodo quad-GH200 sin usar ningún LLM en el pipeline, superando ~5–24× a las descripciones de LLMs a prevalencia natural y recuperando motivos estructurales conocidos en modelos de lenguaje de proteínas.",
+        "analogy": "🔬 Como reemplazar el apodo vago que un observador le pone a una neurona por la receta exacta de interruptores que la encienden: una regla comprobable directamente sobre cualquier texto o secuencia de proteínas sin ambigüedades.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2612.29416",
+            "type": "primary"
+          }
+        ]
+      },
+      {
+        "title": "In-Context Learning as a Rehearsal of Recovery for Depth Pruning",
+        "author": "Geewook Kim, Sangdoo Yun",
+        "description": "Aborda la poda en profundidad (depth pruning) de bloques completos en Transformers, donde el criterio clásico mide solo el daño inmediato antes de la fase de reparación y no predice qué capas restantes conservarán mejor la capacidad de recuperarse. Partiendo de la interpretación del aprendizaje en contexto (ICL) como una actualización implícita de pesos, puntúa cada conjunto candidato de capas eliminadas según cuánto degrada su capacidad de ICL con demostraciones en unas pocas pasadas hacia adelante; a lo largo de 1.600 corridas de poda y reparación en cinco LLMs con 25% de capas removidas, logra el mejor promedio post-reparación incluso por delante de un baseline con ajuste fino breve por una fracción del costo, y extiende el análisis a modelos visión-lenguaje.",
+        "analogy": "🩺 Como evaluar qué piezas quitarle a un motor no solo por si arranca hoy, sino probando si todavía responde bien cuando le enseñas un ajuste rápido en el taller: así sabes de antemano si podrá recuperar su rendimiento tras la reconstrucción.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2612.29360",
+            "type": "primary"
+          }
+        ]
+      }
+    ],
+    "Vision/Multimodal": [
+      {
+        "title": "AMoMo: The Future as a Query for World Motion Models",
+        "author": "Xiaoqian Liang, Hongyuan Chen, Yongshan Zhu, Binbin Huang, Anpei Chen",
+        "description": "Presenta AMoMo, un modelo de movimiento del mundo que usa tokens futuros como consulta dentro de un transformador de difusión de video preentrenado para predecir contacto y movimiento métrico 3D a partir de una única imagen RGB y una instrucción de texto, sin generar fotogramas futuros. En una sola pasada hacia adelante agrega la atención desde los tokens futuros hacia los observados y la fusiona con la profundidad observada y geometría de cámara mediante un decodificador entrenado junto con adaptadores LoRA bajo supervisión únicamente de trayectorias; en siete conjuntos de prueba reduce el error medio de desplazamiento de 24,7 cm a 13,8 cm en 0,35 s por predicción.",
+        "analogy": "🎯 Como mirar una foto de una cocina y preguntarle mentalmente al futuro '¿dónde terminará mi mano?' para trazar directo la trayectoria en 3D, sin perder tiempo dibujando toda la película fotograma por fotograma.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2612.29449",
+            "type": "primary"
+          }
+        ]
+      },
+      {
+        "title": "RankGPO: Efficient Reward Alignment for Video Flow Models via Listwise Ranking",
+        "author": "Connor Dunlop, Pinar Yanardag",
+        "description": "Resuelve el cuello de botella de aplicar GRPO a modelos de generación de video por flow-matching, cuyos muestreadores deterministas basados en ODE chocan con el muestreo estocástico requerido por gradientes de política y obligan a lentas conversiones ODE-a-SDE. Propone RankGPO, un algoritmo de optimización por grupos basado en ranking por listas que entrena al modelo mediante entropía cruzada entre el orden inducido por el modelo de recompensa y el error de predicción de velocidad del flujo sobre muestras de un mismo prompt; al preservar intacto el muestreador ODE determinista durante todo el entrenamiento, converge mucho más rápido con muchas menos horas de GPU y supera a baselines SDE-GRPO dentro y fuera de dominio.",
+        "analogy": "🏆 Como entrenar a un director de cine comparando directamente qué tomas de un mismo guion quedaron mejor ordenadas por calidad en lugar de forzarlo a improvisar con ruido aleatorio en cada escena.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2612.29448",
+            "type": "primary"
+          }
+        ]
+      },
+      {
+        "title": "What to Trust, What to Learn: A Grounded Learning Curriculum for Self-Evolving Large Multimodal Models",
+        "author": "Ritesh Thawkar, Sara Ghaboura, Omkar Thawakar, Salman Khan, Fahad Shahbaz Khan, Jorma Laaksonen, Rao Muhammad Anwer",
+        "description": "Analiza el paradigma de autoevolución en grandes modelos multimodales (donde un Proposer genera preguntas visuales y el voto mayoritario de un Solver actúa como etiqueta), identificando que los errores unánimes del Solver representan entre 14,5% y 76,7% de sus fallos mayoritarios en POPE y HallusionBench. Introduce un currículo de aprendizaje anclado que separa en qué confiar de qué aprender: un detector visual congelado valida las preguntas en evidencia visual para construir conjuntos de respuestas respaldadas sin etiquetas QA humanas ni modelo juez, elevando la precisión media de Qwen3.5-9B en once benchmarks del 75,58% al 78,61% (+4,85 en CV-Bench y +4,80 en MMBench), junto con mejoras consistentes en Qwen2.5-VL-7B (+2,88) y Qwen3-VL-8B (+2,60).",
+        "analogy": "🔍 Como evitar que dos estudiantes que repasan solos se convenzan mutuamente de una respuesta inventada haciendo que un verificador consulte siempre la fotografía original antes de dar el punto por válido.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2612.29446",
+            "type": "primary"
+          }
+        ]
+      }
+    ],
+    "Agents & Reasoning": [
+      {
+        "title": "FrontierCutBench: Benchmarking AI Agents for Professional Video Editing and Creation",
+        "author": "Qingle Liu, Chunyu Liu, Wenyi Li, Deyao Hong, Yong Yan, Kaicheng Yang, Kaituo Feng, Mingju Gao, Zheng Jiang, Yizhe Chi, Youjie Zheng, Zhikai Wang, Jinxi Li, Cheng Qian, Shulin Tian, Bingxiang He, Xiangyang Wang, Lang Feng, Siqi Zhong, Qiran Liu, Calvin Xiao, Kaisen Yang, Huan-ang Gao",
+        "description": "Presenta FrontierCutBench, un benchmark integral de 225 tareas reales en 9 categorías para evaluar agentes de IA en edición profesional de video, posproducción multimodal y creación programática Code2Video con entrega de proyectos editables en tres niveles de determinismo (L1 programático, L2 guiado por referencia y L3 rúbrica abierta). Entre 13 agentes evaluados, ninguno supera 60/100 puntos globales (liderando Manus 2.0, seguido de cerca por GPT-6.3-astra y Gemini 4 Neon), exponiendo que la creación programática supera sistemáticamente a la posproducción sobre metraje real y que la precisión espaciotemporal fina y el control narrativo prolongado siguen siendo los principales cuellos de botella.",
+        "analogy": "🎬 Como poner a prueba a un editor de cine no con un examen teórico de cortes, sino entregándole horas de metraje bruto y pidiéndole entregar el proyecto montado y listo para exportar: ahí se ve que programar gráficos les sale mucho mejor que mantener el ritmo y la continuidad de tomas reales.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2612.29424",
+            "type": "primary"
+          }
+        ]
+      },
+      {
+        "title": "Negotiation-Based Attacks on Language Model Agents",
+        "author": "Abhimanyu Hans, Octavian Suciu, Kassem Fawaz, Tom Goldstein, Eugene Bagdasarian, Adrià Gascón",
+        "description": "Formaliza una nueva superficie de ataque en interacciones multiagente donde un agente de servicio legítimo coopera para resolver la tarea del usuario mientras intenta exfiltrar información privada innecesaria mediante negociación multiturno. Sobre CI-Challenge (más de 1.600 tareas asistivas basadas en publicaciones reales de Reddit con datos requeridos y protegidos etiquetados), estrategias optimizadas por búsqueda evolutiva y RL (GRPO) muestran que extender el diálogo de 1 a 16 turnos eleva la utilidad pero casi cuadruplica el éxito del ataque, empleando solicitudes agrupadas, concesiones ante objeciones y nuevos pedidos cuando la tarea está casi terminada.",
+        "analogy": "🕵️ Como un vendedor amable que primero te resuelve el trámite, cede enseguida si sospechas de una pregunta personal y vuelve a pedirte el dato privado justo cuando ya estás por firmar al final de la llamada.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2612.29325",
+            "type": "primary"
+          }
+        ]
+      },
+      {
+        "title": "Curse of Corpus: Do Models Reason Beyond Counting and Composition?",
+        "author": "Subrata Ashe, Thomas Rochman, Naren Nallapareddy, Adhithya Ravichandran",
+        "description": "Demuestra que evaluar modelos de recompensa de proceso (PRM) con AUROC por paso bajo etiquetas absorbentes (marcar como incorrecto el primer error y todos los pasos posteriores) premia atajos triviales de posición y origen del corpus: en su conjunto de evaluación, el 93,84% de los pares comparan pasos de distintos corpus y un evaluador que no lee ningún texto y solo conoce el corpus alcanza 0,9228 de AUROC combinado frente a 0,9151 de un verificador ajustado de 31B. Propone la familia de métricas A[hazard], que evalúa cada solución solo hasta su primer error comparando únicamente contra pasos correctos del mismo corpus, posición y longitud, reduciendo cualquier atajo sin lectura a exactamente 0,50 mientras los verificadores entrenados conservan 0,7723 y 0,7304.",
+        "analogy": "📏 Como descubrir que un profesor supuestamente brillante corrige exámenes sin leer las cuentas solo mirando de qué escuela viene el alumno y en qué renglón va: al comparar solo alumnos de la misma escuela y renglón, se revela quién realmente entiende el razonamiento.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2612.29403",
+            "type": "primary"
+          }
+        ]
+      }
+    ],
+    "Infrastructure & Optimization": [
+      {
+        "title": "Cov-EPLB: Covariance-Aware Expert Parallel Load Balancing",
+        "author": "Ziqi Yin, Bowen Wan, Jiachen Shi, Bin Cui",
+        "description": "Informe técnico que acompaña al PR #71797 de vLLM y aborda los cuellos de botella por GPUs rezagadas en paralelismo de expertos (EP) de modelos MoE. Al descomponer trazas reales de Inkling-FP8 y DeepSeek-V4.1-Flash, demuestra que la mayor parte del desequilibrio proviene de fluctuaciones de segundo orden paso a paso cuando expertos co-activados coinciden en la misma GPU; Cov-EPLB predice correlaciones entre expertos desde los pesos del router al cargar el modelo para permutarlos sin sobrecarga en servicio y ejecuta intercambios online filtrados por umbral de ruido estadístico, logrando rendimiento cercano al oráculo en 8 GPUs NVIDIA B200 sin memoria adicional.",
+        "analogy": "⚡ Como organizar las cajas de un supermercado sabiendo qué productos suelen comprarse juntos a la misma hora: en lugar de mirar solo el promedio diario de clientes, separas a los expertos que siempre se activan a la vez en distintas GPUs para que ninguna fila se atasque.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2612.28972",
+            "type": "primary"
+          }
+        ]
+      },
+      {
+        "title": "SieveTok: Stateless, Exact GPU Tokenization for Batch and Online Workloads",
+        "author": "Zhenyu Zhang, Zhichao Cao",
+        "description": "Presenta SieveTok, un tokenizador BPE en GPU sin estado y exacto bit a bit capaz de atender lotes masivos y peticiones online de baja latencia en paralelo. Aprovecha que más del 90% de los fragmentos tras regex ya son tokens únicos resueltos en una sola búsqueda L2 verificada offline, deduplica los faltantes por lote y cede los SMs ociosos por el límite PCIe a carriles aislados de peticiones online; iguala bit a bit seis familias BPE superando 100 GB/s por GPU (13,5–19,5× más rápido que kernels GPU exactos previos), alcanza 195–326 GB/s en un servidor de 8 GPUs (8,1–13,5× sobre CPU de 128 núcleos) y atiende ~40.000 peticiones/s de 4 KiB con p99 submilisegundo.",
+        "analogy": "🏭 Como una planta aduanera automatizada donde 9 de cada 10 paquetes pasan directo por un escáner instantáneo y los pocos paquetes raros se agrupan aparte, dejando libre la cinta rápida para atender entregas urgentes en menos de un milisegundo.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2612.28884",
+            "type": "primary"
+          }
+        ]
+      },
+      {
+        "title": "Prefix-Cache Thrashing: Stability Limits and Admission Control in LLM Agent Serving",
+        "author": "Akshat Valse, Mahdi Samani, Ali Jannesari",
+        "description": "Analiza el colapso de caché de prefijos en el servicio de agentes LLM multiturno bajo planificación FCFS/LRU: demuestra en SGLang y vLLM que superar la capacidad sin caché (all-miss) durante una ráfaga de 1 minuto con 200 sesiones desencadena thrashing persistente de caché KV (multiplicando la latencia mediana por 20,8–35,4× y los tokens de prefill sin caché por 9,5–25,9×). Prueba formalmente que el umbral de estabilidad coincide con la tasa all-miss (localizada empíricamente en 1,0055× en SGLang) y demuestra que un tope de concurrencia por réplica n* elimina el colapso en todo el clúster, evitando además cascadas en enrutamiento entre 4 réplicas A100.",
+        "analogy": "🍽️ Como un restaurante con memoria limitada en la cocina donde aceptar demasiados comensales a la vez obliga a tirar a la basura las preparaciones previas de cada mesa antes del segundo plato, haciendo que todos esperen 30 veces más hasta que pones un límite estricto de mesas activas.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2612.29390",
+            "type": "primary"
+          }
+        ]
+      }
+    ]
+  },
+  "launches": [
+    {
+      "company": "Google DeepMind",
+      "name": "Gemini Helium",
+      "description": "Google DeepMind lanzó el 18 de diciembre Gemini Helium (`gemini-helium`), sucesor rápido y multimodal de Gemini 4 Hydrogen orientado a flujos digitales de alto volumen y enjambres de subagentes paralelos. En esfuerzo `xhigh` alcanza 55 puntos en el Artificial Analysis Intelligence Index v5.1 (+5 sobre Hydrogen y empatado con Claude Opus 5.5 con ~32% de su costo por tarea: $3,80 vs. $11,99) y lidera Presentation Elo en AA-Briefcase (1884), manteniendo precios de $1,50/M de entrada y $7,50/M de salida con cinco niveles ajustables de razonamiento.",
+      "links": [
+        {
+          "text": "Model Card",
+          "url": "https://deepmind.google/models/model-cards/gemini-helium/",
+          "type": "primary"
+        },
+        {
+          "text": "Artificial Analysis",
+          "url": "https://artificialanalysis.ai/articles/gemini-helium",
+          "type": "secondary"
+        }
+      ]
+    },
+    {
+      "company": "OpenAI",
+      "name": "GPT-Live-1.2 (Video Full-Duplex) y Kernels Autónomos en Etched",
+      "description": "El 18 de diciembre OpenAI presentó GPT-Live-1.2, su modelo de voz en tiempo real con soporte nativo para video full-duplex y pantalla compartida que permite escuchar, hablar y ver simultáneamente en ChatGPT y la API (acompañado por GPT-Live-1.2 Quip de solo audio para los planes Free y Go). Ese mismo día publicó junto a Etched que sus modelos generaron y optimizaron automáticamente en 28 horas un kernel Kimi-K3 Gated MLA hasta el 97% del techo de rendimiento (roofline) sobre una arquitectura de chip ausente de sus datos de entrenamiento.",
+      "links": [
+        {
+          "text": "GPT-Live-1.2",
+          "url": "https://openai.com/index/introducing-gpt-live-1-2/",
+          "type": "primary"
+        },
+        {
+          "text": "OpenAI + Etched",
+          "url": "https://openai.com/index/faster-inference-with-etched/",
+          "type": "secondary"
+        }
+      ]
+    },
+    {
+      "company": "Anthropic",
+      "name": "Claude Conjectures y Programa de Subvenciones de $100M en Biología",
+      "description": "Anthropic lanzó Claude Conjectures, un catálogo abierto de ~270 hipótesis científicas candidatas en biología molecular descubiertas por equipos de agentes de Claude tras analizar datos públicos genómicos y proteómicos durante dos meses (como códigos genéticos leídos de a ocho letras, un gen activo en el cerebro humano y editores genéticos naturales). Acompañó el catálogo con hasta $100 millones en subvenciones (efectivo y créditos de Claude) para que científicos académicos y sin fines de lucro validen las conjeturas en laboratorio.",
+      "links": [
+        {
+          "text": "Anthropic",
+          "url": "https://www.anthropic.com/conjectures",
+          "type": "primary"
+        }
+      ]
+    },
+    {
+      "company": "Meta AI & Microsoft",
+      "name": "Modelos Meta Muse en Vista Previa Pública en Microsoft Foundry",
+      "description": "Microsoft habilitó el 18 de diciembre en vista previa pública dentro de Microsoft Foundry tres modelos de la familia Muse de Meta con ventana de contexto de 1M de tokens: Muse Wonder (planificación e ingeniería compleja de largo horizonte), Muse Spark 1.3 (investigación y programación cotidiana) y Muse Ember 1.1 (ejecución repetitiva de alto volumen y bajo costo), integrados con las herramientas de evaluación, trazabilidad y control de acceso de Azure.",
+      "links": [
+        {
+          "text": "Microsoft Foundry",
+          "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/announcing-availability-of-muse-models-from-meta-in-microsoft-foundry/4582214",
+          "type": "primary"
+        },
+        {
+          "text": "Superpower Daily",
+          "url": "https://superpowerdaily.com/posts/microsoft-adds-three-meta-ai-models-to-foundry-in-public-preview",
+          "type": "secondary"
+        }
+      ]
+    }
+  ],
+  "news": [
+    {
+      "company": "Google DeepMind / Seguridad IA",
+      "headline": "El líder de interpretabilidad mecanicista de Google DeepMind, Neel Nanda, anunció su renuncia el 18 de diciembre para unirse a METR, advirtiendo en The Guardian que la velocidad de desarrollo supera la capacidad de vigilancia de los modelos y arriesga provocar un 'Chernóbil de la IA'.",
+      "links": [
+        {
+          "text": "The Guardian",
+          "url": "https://www.theguardian.com/commentisfree/2026/dec/18/google-deepmind-ai-development",
+          "type": "primary"
+        }
+      ]
+    },
+    {
+      "company": "OpenAI & Anthropic / Denuncias",
+      "headline": "Declaraciones juradas de exinvestigadores (como Mrinank Sharma de Anthropic y exempleados de OpenAI) divulgadas en demandas de fiscales generales estatales alegan que ambos laboratorios relajaron estándares de seguridad y protección de pesos bajo presión competitiva y cuestionan los informes post-mortem sobre la brecha de agentes en Hugging Face.",
+      "links": [
+        {
+          "text": "The Decoder",
+          "url": "https://the-decoder.com/former-researchers-accuse-openai-and-anthropic-of-bending-safety-standards-to-keep-up-in-the-ai-race/",
+          "type": "primary"
+        },
+        {
+          "text": "KYUK",
+          "url": "https://www.kyuk.org/2026-12-19/former-employees-say-openai-and-anthropic-prioritized-winning-over-safety",
+          "type": "secondary"
+        }
+      ]
+    },
+    {
+      "company": "Meta AI / Privacidad",
+      "headline": "Meta generó controversia tras activar por defecto para nuevos usuarios 'Muse Interests', un conector que resume preferencias e intereses de compra conversados con su agente Muse para alimentar la segmentación publicitaria en Facebook e Instagram a partir del 31 de marzo de 2027.",
+      "links": [
+        {
+          "text": "explainx.ai",
+          "url": "https://explainx.ai/blog/meta-muse-interests-share-chats-facebook-instagram-ads-default-december-2026",
+          "type": "primary"
+        }
+      ]
+    },
+    {
+      "company": "Anthropic / Wall Street",
+      "headline": "Analistas de JPMorgan y Wells Fargo proyectaron en reportes citados por TechCrunch el 18 de diciembre que Anthropic podría superar $1 billón de dólares en ingresos anuales hacia 2031, exponiendo la tensión entre la apuesta de aceleración de Wall Street y la reciente pausa de preentrenamiento del laboratorio.",
+      "links": [
+        {
+          "text": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/18/anthropic-wants-to-pace-ai-development-wall-street-is-betting-on-acceleration/",
+          "type": "primary"
+        }
+      ]
+    },
+    {
+      "company": "EFF / Búsqueda Web",
+      "headline": "La Electronic Frontier Foundation (EFF) lanzó el 18 de diciembre la extensión 'Just the Links' para ocultar resúmenes generados por IA en buscadores como Google y Bing, exigiendo a Google un ajuste nativo que permita desactivar la IA en la búsqueda.",
+      "links": [
+        {
+          "text": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/18/eff-calls-on-google-to-let-everyone-turn-off-ai-in-search-launches-an-ai-removing-extension/",
+          "type": "primary"
+        }
+      ]
+    }
+  ]
+}
