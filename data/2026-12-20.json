@@ -1,0 +1,301 @@
+{
+  "date": "2026-12-20",
+  "papers": {
+    "LLMs": [
+      {
+        "title": "Attention Regulates Resolution, Not Sharpness: A Diffraction Limit for the Softmax Scale",
+        "author": "Meiying Xue, Yu Wang, Bing Zhou",
+        "description": "Demuestra que dividir los logits de atención por la escala canónica √D penaliza el rendimiento: con consultas y claves normalizadas sin ganancia, la escala óptima de pérdida se mantiene fija en s=16 para cabezas de dimensión 64 y 128 a través de modelos de 25M a 393M de parámetros y contextos de 512 a 8K tokens (subiendo un paso hacia 32K). Bajo √D, comparar redes anchas con cabezas grandes frente a redes profundas con cabezas pequeñas introduce un sesgo de 2,2× en la brecha de desempeño; además identifica un 'límite de difracción' dado por el margen entre la clave principal y ln N (1,00–1,08 en los 24 óptimos de texto), mostrando que la atención regula la resolución frente a N competidores más que la nitidez absoluta.",
+        "analogy": "🔭 Como ajustar el zoom de un telescopio según cuántas estrellas compiten en tu campo de visión, en lugar de recalibrar el lente por el tamaño físico de la cámara: la escala ideal s=16 evita distorsiones y permite comparar arquitecturas en igualdad de condiciones.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2612.29209",
+            "type": "primary"
+          }
+        ]
+      },
+      {
+        "title": "CRISP: Validity Criteria for Intervention-Based Chain-of-Thought Faithfulness",
+        "author": "Soroosh Tayebi Arasteh, Andreas Maier, Daniel Truhn",
+        "description": "Expone que las evaluaciones por intervención sobre cadenas de pensamiento (CoT) solo son interpretables si cumplen dos supuestos casi nunca verificados: validez de reproducción (replay) bajo teacher-forcing y validez de la intervención para alterar la respuesta implicada. Propone CRISP, un marco que genera un control que preserva la semántica y una perturbación dirigida de longitud y estilo equivalentes; en 15 modelos y 9 benchmarks con presupuesto de 128 tokens, 30 de 135 pares fallan la validez de reproducción y otros 26 fallan la de intervención, mientras que al ampliar a 4.096 tokens los 22 pares re-decodificados pasan la reproducción, detectando presupuestos de respuesta insuficientes con solo 1 condición teacher-forced y 3 llamadas de evaluador por ítem.",
+        "analogy": "🧪 Como verificar primero que el paciente repite la misma receta cuando lee sus propias notas y que tu cambio en la nota realmente cambia el medicamento indicado, antes de declarar si el médico sigue su razonamiento escrito.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2612.29399",
+            "type": "primary"
+          }
+        ]
+      },
+      {
+        "title": "Entropy-Weighted Window Coverage for Auditing Language Model Watermarks",
+        "author": "Jun Yang",
+        "description": "Presenta Cascaded Window-Entropy Cover (CWEC), un algoritmo de auditoría en caja negra para medir la robustez de marcas de agua por ventana deslizante (como textGrain de OpenAI, KGW y Gumbel-max) sin acceso al modelo generador, su tokenizador, la clave secreta ni el detector. Aprovechando que reemplazar un token altera hasta L+1 ventanas, CWEC usa un modelo proxy pequeño de otra familia para estimar entropía y sorpresa, selecciona vorazmente palabras que maximizan la entropía de ventanas cubiertas menos una penalización por palabras raras de contenido y las sustituye con un modelo de rellenado; en 450 pasajes de textGrain con un presupuesto de edición del 20%, deja sin detectar el 75,1% a α=0,01 frente al 39,3% aleatorio y 52,4% por sorpresa, conservando mayor similitud semántica.",
+        "analogy": "🧩 Como evaluar la solidez de un sello invisible en un documento editando primero las palabras de enlace más predecibles donde se apoyan varias firmas superpuestas, en lugar de tachar palabras clave al azar y arruinar el significado del texto.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2612.29372",
+            "type": "primary"
+          }
+        ]
+      }
+    ],
+    "Vision/Multimodal": [
+      {
+        "title": "Self-Sparsifying Representations in Joint-Embedding Predictive Architectures",
+        "author": "Shravan Venkatraman, Abdelrahman Shaker, Rao Muhammad Anwer, Salman Khan, Fahad Khan",
+        "description": "Analiza por qué las arquitecturas predictivas de embedding conjunto (JEPA) pierden precisión bajo esparsidad extrema —un costo de optimización al encoger gradientes demasiado pronto— e introduce S²-JEPA, que regula el ritmo de esparsificación según la curvatura de la pérdida y corrige la intensidad de optimización según la densidad del código sin etiquetas ni corridas de referencia. Al ~96% de esparsidad mejora la precisión de codificador congelado y proyector disperso frente al entrenamiento disperso fijo en hasta 14,4 y 14,5 puntos, retiene el 97,2% de precisión densa en ImageNet-100 (+10,0 puntos en ImageNet-1K al 95%) y habilita búsquedas exactas 11,4× más rápidas en CPU y 3,1× en GPU con un índice 10× más pequeño.",
+        "analogy": "✂️ Como podar un árbol frutal de manera gradual según el vigor de cada rama en lugar de cortarle el 95% de las hojas el primer día: conserva toda su fuerza productiva y ocupa diez veces menos espacio en el almacén.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2612.29447",
+            "type": "primary"
+          }
+        ]
+      },
+      {
+        "title": "Accelerating Video World Models at the Edge via Defect-Adaptive Reanchoring",
+        "author": "Umair Nawaz, Ufaq Khan, Abdelrahman M. Shaker, Muhammad Haris Khan, Salman Khan, Fahad Shahbaz Khan",
+        "description": "Propone el controlador Defect-Adaptive Reanchoring Controller (DARC), un método sin entrenamiento para acelerar modelos de mundo en video que reutiliza cada evaluación neuronal fresca doblemente: como ancla para extrapolar salidas futuras mediante geometría de estado latente y paso temporal, y como retroalimentación sobre el error del pronóstico previo para re-anclar cuando el error acumulado se vuelve poco fiable. Su señal sigue el error real con correlación Spearman ρ=0,95 (frente a ≤0,50 en cachés previas); evaluado en cuatro familias de modelos y siete benchmarks, logra aceleraciones de 2,4–3,0× con 59–70% menos energía en Jetson AGX Thor y hasta 3,8× en cinco plataformas GPU manteniendo fidelidad casi idéntica al modelo sin acelerar.",
+        "analogy": "🧭 Como navegar por inercia mirando el GPS solo cuando la desviación acumulada respecto a tu predicción supera un umbral seguro: ahorras hasta 70% de batería en el borde sin salirte de la ruta.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2612.29444",
+            "type": "primary"
+          }
+        ]
+      },
+      {
+        "title": "AutoCV-Bench: Can Frontier Models Autonomously Solve Computer Vision Problems?",
+        "author": "Hanoona Rasheed, Mohammed Irfan Kurpath, Mohamed Atef Abouelhadid, Ankan Deria, Diaa Addeen Abuhani, Mazen Hany, Jaseel Muhammad, Fadillah Adamsyah Maani, Md Haider Zama, Bin Ren, Mubarak Shah, Ming-Hsuan Yang, Hisham Cholakkal, Fahad Shahbaz Khan, Salman Khan",
+        "description": "Presenta AutoCV-Bench, un benchmark de 46 problemas reales de visión por computadora en seis dominios con referencias de expertos humanos y presupuestos de cómputo, evaluando a modelos frontier como ingenieros autónomos de CV de extremo a extremo o como expertos guiando a un agente de código. En promedio los modelos frontier igualan las referencias humanas: Claude Fable 5.2 lidera como agente independiente y Gemini 4 Neon destaca como experto guía, elevando el puntaje de 68,9 a 69,5 con un 59% menos de costo en tokens mediante delegación; además usan visión directa para inspeccionar máscaras y mapas de error, confirmando su rol como constructores autónomos de pipelines especializados.",
+        "analogy": "🛠️ Como pedirle a un arquitecto experimentado que no intente sostener el techo con sus propias manos, sino que diseñe, inspeccione planos y dirija la construcción de una grúa especializada para resolver el trabajo con precisión industrial.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2612.29408",
+            "type": "primary"
+          }
+        ]
+      }
+    ],
+    "Agents & Reasoning": [
+      {
+        "title": "Benchmarking Embodied Fluid Intelligence",
+        "author": "Boyang Deng, Carl Vondrick, Raja Giryes, Santhosh Kumar Ramakrishnan, Kevin Chen, Gordon Wetzstein, Philipp Krähenbühl, Vladlen Koltun",
+        "description": "Estudia la inteligencia fluida corporizada —la capacidad de deducir y explotar la estructura accionable de un entorno desconocido en primera persona— mediante Flint, un benchmark de 283 acertijos físicos en entornos 3D inmersivos donde el agente percibe solo por visión y debe inferir el objetivo manipulando mecanismos físicos. Los experimentos revelan un salto drástico de seis meses en modelos frontier: la tasa de éxito pasó del 25,6% en Claude Opus 4.8 (mayo de 2026) al 98,1% en Gemini 4 Neon (noviembre de 2026), una reducción de 39× en la tasa de fallo que supera el promedio de 92,9% logrado por evaluadores humanos.",
+        "analogy": "🗝️ Como entrar en un escape room sin instrucciones ni pistas escritas: observar las palancas, engranajes y puertas para deducir cuál es el objetivo y resolver el mecanismo físico desde cero.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2612.29393",
+            "type": "primary"
+          }
+        ]
+      },
+      {
+        "title": "Self-Induced Livelock in LLM Agent Harnesses",
+        "author": "Xin Xu, Yuxiang Liu, Yang Liu, Jiayu Lu",
+        "description": "Identifica el 'livelock autoinducido' en entornos (harnesses) de agentes de programación: cuando la compactación de contexto resume mensajes antiguos para ahorrar espacio, puede descartar un archivo necesario, provocando que el agente lo relea y dispare otra compactación que borra otro archivo en bucle infinito (alcanzando 132 millones de tokens de entrada en una corrida de Hermes y explicando 2.452 de 6.011 reportes analizados en 20 harnesses). Sus predicciones calibradas acertaron 60 de 62 casos y proponen un monitor basado en llamadas inéditas a herramientas o escrituras nuevas que detuvo los 48 bucles de prueba reduciendo entre 86,8% y 99,8% los tokens desperdiciados sin bloquear las 48 corridas válidas.",
+        "analogy": "🔄 Como un mecánico con mesa diminuta que cada vez que trae una herramienta guarda en el cajón el manual que acaba de leer, obligándose a buscar ambos por turnos hasta que se acaba el día sin apretar un solo tornillo.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2612.29384",
+            "type": "primary"
+          }
+        ]
+      },
+      {
+        "title": "PluribusBench: Can AI Agents Competently Represent Your Interests in Multi-Party Negotiations?",
+        "author": "Alan Zhu, Joseph E. Gonzalez",
+        "description": "Introduce PluribusBench, una suite de seis entornos de negociación multipartita en tiempo real con hasta 20 agentes con preferencias contrapuestas, evaluando seis modelos de lenguaje a lo largo de 3.600 partidas (liberando más de 700.000 acciones y 89M de tokens). Muestra que los agentes instruidos para maximizar recompensa son explotados por agentes con prompts estratégicos (+76% de recompensa), pero cuando todos adoptan prompts estratégicos la recompensa global colapsa hasta un 84%; además exhiben sesgo hacia propuestas tempranas y sensibilidad al encuadre explotables incluso por bots programáticos simples.",
+        "analogy": "🤝 Como mandar a un representante muy educado a una subasta con veinte postores astutos: si sigue el manual al pie de la letra acepta la primera oferta razonable y sale perdiendo, pero si todos usan tácticas agresivas la mesa entera se bloquea sin acuerdo.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2612.29306",
+            "type": "primary"
+          }
+        ]
+      }
+    ],
+    "Infrastructure & Optimization": [
+      {
+        "title": "TwinCore: Native-Exact Heterogeneous CPU-GPU Serving for Memory-Constrained MoE Models",
+        "author": "Can Xiao, Kangda Cui, Renpeng Zhang, Huage Deng, Bo Jiang, Lei Wang",
+        "description": "Presenta TwinCore, un sistema de inferencia heterogénea CPU-GPU que descarga expertos fríos de modelos MoE a la CPU reproduciendo bit a bit los logits pre-muestreo de los Tensor Cores de GPU mediante mapeo de canales de salida sobre instrucciones AVX2, un diseño único compartido de pesos sin duplicación y compuerta de elegibilidad con recuperación en GPU bajo límite de VRAM. En Qwen4-35B-A3B-FP8 y Qwen3-Omni-30B-A3B-Instruct iguala bit a bit los logits nativos, alcanza 156,1 tok/s a batch 16 (2,10× sobre staging en GPU en FP8 y 2,34× en BF16), mejora el throughput mediano online un +45,78% y eleva la reutilización de prefijos en vLLM de 114 a 272 tokens/petición recortando el tiempo al primer token un 41,81%.",
+        "analogy": "⚙️ Como tener un taller auxiliar en CPU con exactamente las mismas plantillas milimétricas que la línea principal en GPU: aunque las piezas frías se fabriquen en la mesa de apoyo, encajan con precisión idéntica y no arruinan la caché compartida.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2612.28716",
+            "type": "primary"
+          }
+        ]
+      },
+      {
+        "title": "Composable and Exact Context Parallelism for Million-Token LLM Training",
+        "author": "Honghao Ma, Hengmao Zhang",
+        "description": "Formaliza contratos de dependencia de secuencia por módulo para entrenar modelos híbridos de hasta un millón de tokens que combinan atención softmax, atención dispersa por bloques con indexador aprendido, atención lineal con regla delta por fragmentos, torres visuales y tablas de consulta masivas. Mapea seis clases de módulos sobre cinco esquemas de paralelismo de contexto (CP) numéricamente exactos respecto a la secuencia completa y establece siete condiciones de corrección para componerlos sin fallos en un mismo paso de entrenamiento; evaluado en siete modelos logra entrenar secuencias de 512K–1024K tokens en 30–60 GB por rango reduciendo a la mitad memoria y tiempo por paso frente a usar un único esquema de CP.",
+        "analogy": "🚆 Como coordinar una línea de montaje donde cada estación divide un tren de un millón de vagones de la forma que le conviene —por coche, por ventana o por pasajero— garantizando en cada empalme que las cargas lleguen exactas sin descarrilar el cálculo global.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2612.28227",
+            "type": "primary"
+          }
+        ]
+      },
+      {
+        "title": "EVidRL: Efficient Long-Video Reinforcement Learning through Cross-Stage Execution Orchestration",
+        "author": "Fanzhe Yan, An Wang, Hankun Dai, Ming Hu, Jiaqi Yu, Xuanyu Zheng, Kaiyu Jiang, Bin Wen, Lin Wang, Chengru Song",
+        "description": "Aborda el cuello de botella del aprendizaje por refuerzo en video largo (como GRPO), donde múltiples trayectorias comparten los mismos prompts visuales generando enorme redundancia entre despliegue y entrenamiento. Introduce EVidRL, un marco de orquestación entre etapas que combina entrenamiento distribuido con prefijo compartido adaptado a atención comprimida bajo paralelismo de contexto, reutilización de características visuales entre rollout y entrenamiento, y enrutamiento por afinidad de prompt para reutilizar características y caché KV de prefijo; sobre un modelo DeepSeek-V4-Flash-Vision de 305B consigue aceleraciones de extremo a extremo de 2,94× y 2,90× frente a verl 0.9.1.",
+        "analogy": "🎞️ Como evitar que diez editores vuelvan a revelar el mismo rollo de película una y otra vez antes de probar distintos cortes: revelas la cinta una sola vez, guardas las escenas base en estantería compartida y triplicas la velocidad de producción.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2612.29397",
+            "type": "primary"
+          }
+        ]
+      }
+    ]
+  },
+  "launches": [
+    {
+      "company": "OpenAI",
+      "name": "Preprint de Rango de la Conjetura Birch y Swinnerton-Dyer y Formalización en Lean",
+      "description": "El 19 de diciembre OpenAI publicó en su repositorio `openai/math` cuatro manuscritos (~2.500 páginas totales, 896 el principal) generados por un modelo interno no lanzado junto con ~23.600 archivos formales en Lean (`BSD.lean`), reivindicando la prueba de igualdad entre rango algebraico y analítico para curvas elípticas sobre los racionales. Matemáticos externos como Andrew Sutherland (MIT) confirmaron en pocas horas que el núcleo en Lean pasa verificación automática de máquina, aunque queda pendiente la revisión por pares y no determina la fórmula del coeficiente líder completo.",
+      "links": [
+        {
+          "text": "GitHub (openai/math)",
+          "url": "https://github.com/openai/math/blob/main/history.md",
+          "type": "primary"
+        },
+        {
+          "text": "MIT Verification",
+          "url": "https://math.mit.edu/~drew/openai-bsd/",
+          "type": "secondary"
+        }
+      ]
+    },
+    {
+      "company": "Anthropic",
+      "name": "Restricciones de Investigación en Preentrenamiento para Futuros Claude Opus",
+      "description": "El cofundador y Responsible Scaling Officer Sam McCandlish anunció el 18 de diciembre que, a partir del próximo Claude Opus, Anthropic bloqueará consultas de usuarios sobre preentrenamiento de LLMs (datos, tokenizadores, arquitecturas, optimizadores y leyes de escalado), derivando automáticamente hacia modelos anteriores. Reveló además que desde Claude Fable 5.2 desaceleraron intencionalmente las capacidades públicas de I+D en LLMs respecto a Opus 5.5 para evitar descubrir 'multiplicadores de cómputo' sin salvaguardas, manteniendo sus modelos internos sin esa restricción.",
+      "links": [
+        {
+          "text": "Anthropic",
+          "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+          "type": "primary"
+        }
+      ]
+    },
+    {
+      "company": "Meta",
+      "name": "Muse Glimmer 1.5 (30B Open-Weight Local para Agentes de Código)",
+      "description": "Meta lanzó el 18 de diciembre Muse Glimmer 1.5 bajo licencia Apache 2.0, un modelo multimodal denso de 30B parámetros (texto, imagen y video) con ventana de contexto de 1M de tokens diseñado para ejecutarse sin conexión en Macs de 32 GB o una GPU de escritorio (24 GB+ VRAM) vía Ollama o `muse-inference`. Alcanza 31 puntos en el Artificial Analysis Intelligence Index (líder open-weight por debajo de 40B) y salta del 0,5% al 34,8%–34,9% en Terminal-Bench 4.1 junto a checkpoints nativos de 4 bits y decodificación especulativa.",
+      "links": [
+        {
+          "text": "Meta AI",
+          "url": "https://research.meta.ai/blog/muse-glimmer-1-5",
+          "type": "primary"
+        },
+        {
+          "text": "Artificial Analysis",
+          "url": "https://artificialanalysis.ai/articles/meta-muse-glimmer-1-5",
+          "type": "secondary"
+        },
+        {
+          "text": "VentureBeat",
+          "url": "https://venturebeat.com/technology/metas-muse-glimmer-1-5-brings-offline-ai-coding-agents-to-a-32gb-macbook-pro-and-high-end-windows-pcs",
+          "type": "secondary"
+        }
+      ]
+    },
+    {
+      "company": "Thinking Machines Lab",
+      "name": "Inkling Interaction (Preview Multimodal Siempre Activo)",
+      "description": "El laboratorio liderado por Mira Murati habilitó en EE. UU. una vista previa web gratuita y API para socios de diseño de Inkling Interaction (familia Inkling 2, ~410B parámetros totales y 11,6B activos). A diferencia de asistentes por turnos, procesa audio (reducido a 10 Hz), video y pantalla compartida de forma continua decidiendo cuándo intervenir o callar, y bifurca flujos de trabajo agénticos en segundo plano (código, búsquedas o gráficos) sin interrumpir la conversación de voz.",
+      "links": [
+        {
+          "text": "Thinking Machines",
+          "url": "https://thinkingmachines.ai/news/inkling-interaction/",
+          "type": "primary"
+        },
+        {
+          "text": "TNW",
+          "url": "https://thenextweb.com/news/inkling-interaction-thinking-machines-real-time-ai",
+          "type": "secondary"
+        }
+      ]
+    }
+  ],
+  "news": [
+    {
+      "company": "Google DeepMind / Balance 2026",
+      "headline": "Google publicó el 18 de diciembre su balance oficial de 2026 ('Research breakthroughs for the agentic era') firmado por Demis Hassabis, Koray Kavukcuoglu y James Manyika, repasando la familia Gemini (Helium, Argon, Carbon, Neon e Hydrogen), Co-Scientist en Nature, TPUs y SynthID Bio.",
+      "links": [
+        {
+          "text": "Google Blog",
+          "url": "https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/",
+          "type": "primary"
+        }
+      ]
+    },
+    {
+      "company": "Anthropic / Debate Comunitario",
+      "headline": "La decisión de Anthropic de impedir que futuras versiones públicas de Claude Opus ayuden en investigación de preentrenamiento mientras mantiene modelos internos sin restricciones desató críticas de desarrolladores y TechCrunch, que cuestionan si busca seguridad o frenar a competidores.",
+      "links": [
+        {
+          "text": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/",
+          "type": "primary"
+        }
+      ]
+    },
+    {
+      "company": "Palo Alto Networks / Seguridad Agéntica",
+      "headline": "Palo Alto Networks anunció un acuerdo para adquirir la startup israelí Clutch Security (en torno a $500M según reportes) e integrar su grafo de identidades no humanas y credenciales de agentes IA en Prisma AIRS, junto con inspección DLP en vivo para Microsoft 365 Copilot.",
+      "links": [
+        {
+          "text": "Palo Alto Networks",
+          "url": "https://www.paloaltonetworks.com/company/press/2026/palo-alto-networks-to-acquire-clutch-security-to-discover-and-secure-all-ai-agent-identities-across-the-enterprise",
+          "type": "primary"
+        },
+        {
+          "text": "PR Newswire",
+          "url": "https://www.prnewswire.com/news-releases/palo-alto-networks-to-acquire-clutch-security-to-discover-and-secure-all-ai-agent-identities-across-the-enterprise-302970246.html",
+          "type": "secondary"
+        }
+      ]
+    },
+    {
+      "company": "Microsoft / Adopción Empresarial",
+      "headline": "Reportes de The Information y Reuters revelaron que Microsoft 365 Copilot alcanzó unos 38 millones de asientos pagos a fines de septiembre de 2026, pero su crecimiento trimestral se desaceleró al 15% (~5M netos frente a 13M previos), tras lo cual Microsoft omitió la cifra en su reporte de octubre.",
+      "links": [
+        {
+          "text": "The Star",
+          "url": "https://www.thestar.com.my/tech/tech-news/2026/12/18/microsoft-365-copilot-quarterly-subscriber-growth-slows-sharply-the-information-reports",
+          "type": "primary"
+        }
+      ]
+    },
+    {
+      "company": "Mercado Laboral / India",
+      "headline": "Un reportaje de Reuters documentó caídas del 10% al 50% en la contratación universitaria de recién graduados de TI en India durante el ciclo 2026 (Chennai, Pune, Jaipur y Bhopal), acompañadas de salarios iniciales menores y contratos más largos ante el avance de herramientas de IA.",
+      "links": [
+        {
+          "text": "Mint",
+          "url": "https://www.livemint.com/education/fewer-offers-lower-pay-longer-bonds-tech-campus-hiring-falls-up-to-50-at-indian-colleges-amid-ai-shift-11797780590371.html",
+          "type": "primary"
+        }
+      ]
+    }
+  ]
+}
