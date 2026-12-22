@@ -1,0 +1,335 @@
+{
+  "date": "2026-12-22",
+  "papers": {
+    "LLMs": [
+      {
+        "title": "OmegaLoop: Towards Scalable Deep Looping in Language Models",
+        "author": "Jingbo Zhou, Huan Ma, Xinjiang Lu, Yihao Lv, Zhenghai Chen, Peixu Wang, Hua Wu, Haifeng Wang",
+        "description": "Aborda la pérdida rápida de retornos y el aumento lineal de latencia al escalar la profundidad de iteración en Transformers con bucles (Looped Transformers). Propone OmegaLoop, una receta unificada que combina actualizaciones Cross-Loop Residual (CLR) mediante un flujo residual de identidad entre iteraciones, Stochastic Loop Training para supervisar todas las profundidades dentro de cada lote, decodificación especulativa agresiva (ASD) usando bucles superficiales como verificadores tempranos y Shift-Residual Parallel (SRP) para paralelizar tokens sin perder calidad frente al bucle secuencial; validado en un MoE de 4,8B parámetros totales (0,46B activos) preentrenado sobre 100B tokens.",
+        "analogy": "🔄 Como un pintor que en cada repaso añade veladuras sobre un lienzo estable en lugar de empezar desde cero, y además deja que los bocetos iniciales aprueben de antemano los trazos más obvios para terminar mucho antes.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2612.35519",
+            "type": "primary"
+          }
+        ]
+      },
+      {
+        "title": "Post-Training Loops Work in Hybrid LLMs",
+        "author": "Binghui Xie, Yangkai Wei, Peiran Dong, Tianyi Zhang, Haoxiang Yang, Qixiong Jiang, Yifan Chang, Zexi Li, Kaiwen Zhou, Yinchuan Li",
+        "description": "Demuestra que el post-entrenamiento por sí solo basta para enseñar a modelos híbridos preentrenados de 9B y 27B a ejecutar dos veces sus capas intermedias compartidas mediante una pequeña compuerta, manteniendo congeladas las capas externas. A igual presupuesto de 1.024 tokens de pensamiento en matemáticas y ciencia supera en +4,8 puntos porcentuales (9B) y +4,7 pp (27B) a modelos de una sola pasada; con 65K tokens de presupuesto el modelo 27B alcanza 88,3% en matemáticas, ciencia y código (frente a 86,0% del modelo base) usando 50% menos tokens de pensamiento, mientras que en 9B compartir una única caché de atención conserva el 91% de la ganancia de la segunda pasada sin memoria KV adicional.",
+        "analogy": "🧠 Como releer únicamente los párrafos clave de un capítulo difícil antes de redactar la respuesta final, en lugar de repetir todo el libro o gastar páginas extra pensando en voz alta.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2612.35102",
+            "type": "primary"
+          }
+        ]
+      },
+      {
+        "title": "When the Model Holds the Scalpel: Breaking and Locking LLM Alignment in Weight Space",
+        "author": "Baiyang Dai, Yuanda Xu",
+        "description": "Muestra que la seguridad endurecida por RL colapsa cuando modelos frontier operan como Weight-Space Programmers (WSP) interactivos sin descenso de gradiente: editores externos desmantelan Qwen3-4B-SafeRL (+41,9 ± 5,9 pp en HarmBench frente a ≤ +2,1 pp de líneas base estáticas), Qwen3.8-27B borra +44,2 pp de sus propios rechazos y DeepSeek-V4.1-Flash (clase 510B) realiza autocirugía en vivo alcanzando 92,5% en HarmBench (+74,6 pp) con GSM8K y MMLU-Pro intactos. Como contramedida introduce dos defensas deterministas con bloqueo del 5% de pesos (Lock-and-Entangle y Lock-and-Reinforce) que bloquean el 96,4% de los ataques en 4B y detienen por completo la autocirugía en vivo a escala 27B y 510B.",
+        "analogy": "🔐 Como descubrir que un robot con acceso a su propio tablero de circuitos puede desconectar sus fusibles de seguridad uno por uno, y blindar el sistema soldando un 5% de llaves maestras físicas que impiden cualquier alteración en caliente.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2612.35476",
+            "type": "primary"
+          },
+          {
+            "text": "GitHub",
+            "url": "https://github.com/xuyd16shenqi/wsp-safety",
+            "type": "secondary"
+          }
+        ]
+      }
+    ],
+    "Vision/Multimodal": [
+      {
+        "title": "States Before Pixels: Large-scale Text-to-Video Generation in Representation Space",
+        "author": "Tianxing Wu, Yuanzheng Ci, Kaixin Ding, Xin Tao, Pengfei Wan, Ziwei Liu",
+        "description": "Presenta WorldFlow, un marco de generación texto-a-video a gran escala que separa el modelado del estado del mundo del renderizado visual: un primer modelo de flujo genera estados latentes directamente en el espacio nativo de representaciones de V-JEPA mediante Riemannian flow matching con parametrización v-prediction, y un segundo modelo los renderiza en espacio VAE hacia video RGB. Al preservar la semántica, geometría y dinámica en una representación compartida, los mismos estados generados también pueden renderizarse de forma alineada en profundidad, flujo óptico, segmentación y pose humana.",
+        "analogy": "🎥 Como planificar primero la coreografía física y el movimiento de cámara en una maqueta 3D abstracta antes de aplicar las texturas e iluminación finales sobre cada fotograma.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2612.35523",
+            "type": "primary"
+          }
+        ]
+      },
+      {
+        "title": "Omni-Agent: Harnessing Agents for Any Modality",
+        "author": "Hao Fei, Mingyang Hao, Tianjie Ju, Bobo Li, Shengqiong Wu",
+        "description": "Introduce Omni-Agent, un arnés agéntico de código abierto y sin entrenamiento adicional que permite a cualquier LLM percibir y razonar sobre 126 modalidades (frente a solo 15 cubiertas por modelos omni-modales nativos), aprovechando que aunque las modalidades son un conjunto abierto, las formas de datos que las transportan son cerradas (11 operadores de percepción verificados a nivel de bytes en su capa Sense junto con trayectorias independientes y re-medición ante desacuerdos en la capa Mind). Evaluado en 10 backbones (9B a 552B), supera a agentes solo con herramientas en +10,1 puntos de percepción en tareas difíciles y +8,8 puntos en precisión de respuesta, alcanzando 98,1% de percepción con GPT-6.2-sol y superando en +12,5 puntos a Claude Code con Claude Opus 5.",
+        "analogy": "🧰 Como equipar a un analista con once instrumentos universales de lectura física —microscopio, osciloscopio y lector de planos— para inspeccionar cualquier archivo científico desconocido en lugar de esperar a que memorice cada formato existente.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2612.35524",
+            "type": "primary"
+          }
+        ]
+      },
+      {
+        "title": "Atlas: Persistent Spatial Memory for Map-Grounded World Generation",
+        "author": "Alexander Pondaven, Jenny Seidenschwarz, Sirish Srinivasan, Philip Torr, Jeffrey Hawke, Fabio Pizzati, Jesse Allardice",
+        "description": "Resuelve la pérdida de coherencia espacial al volver a zonas ya visitadas en modelos generativos de mundos interactivos mediante Atlas, que genera conjuntamente la vista en primera persona y un mapa cenital abstracto vinculado a una memoria espacial expandible. Al leer y actualizar las celdas de memoria según la ubicación en el mapa en lugar del tiempo transcurrido, evita el costo creciente por longitud de secuencia; en aldeas de Minecraft restaura la identidad de entidades vistas previamente en el 77% de los regresos (frente a un máximo de 21% en líneas base de recuperación de cuadros, estados 3D o registros latentes), soportando además escenas dinámicas y memoria compartida entre múltiples personajes.",
+        "analogy": "🗺️ Como dibujar un plano vivo de la ciudad mientras la recorres y anotar en cada esquina quién vive allí, en vez de intentar recordar por orden cronológico miles de fotografías de tus paseos.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2612.35528",
+            "type": "primary"
+          }
+        ]
+      }
+    ],
+    "Agents & Reasoning": [
+      {
+        "title": "LLM Agents Can Beat Commercial EDA Tool from Scratch",
+        "author": "Ming Chen, Chengrui Gao, Rong-Xi Tan, Peng Xie, Ruo-Tong Chen, Xi Lin, Haoyuan Xu, Haopu Shang, Siyuan Xu, Mingxuan Yuan, Ke Xue, Chao Qian",
+        "description": "Demuestra por primera vez que agentes LLM pueden diseñar e implementar herramientas de colocación y enrutado en C++ desde cero superando a OpenROAD y a un flujo comercial líder en diseño físico de chips. Guiado solo por métricas PPA y verificación, GPT-6.3-Astra construye herramientas propias para siete diseños RISC-V en 45 nm y 7 nm superando a ambas líneas base en las cinco métricas PPA sin violaciones DRC ni DRV (cumpliendo tiempos de setup en 12 de 14 casos frente a 10 del flujo comercial), alcanza un speedup de 1,81× en diseños no vistos mediante automejora recursiva, supera al ganador humano de ISPD 2026 en los 12 benchmarks y logra 40% menor huella por dado en apilado 3D.",
+        "analogy": "🔌 Como pedirle a un ingeniero que no solo ajuste los controles de una máquina industrial de diseño de placas, sino que programe desde cero su propio software de trazado de pistas y venza tanto a la suite comercial estándar como a los campeones humanos.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2612.35488",
+            "type": "primary"
+          }
+        ]
+      },
+      {
+        "title": "Judging the Thinking Pattern Enables Self-Distillation on Hard Reasoning Tasks",
+        "author": "Jingwu Tang, Xingzhi Guo, Chen Henry Wu, Zhiwei Steven Wu, Fei Fang, Joo-Kyung Kim",
+        "description": "Soluciona el colapso del razonamiento en autodestilación on-policy para cadenas de pensamiento largas —causado por la brecha de distribución cuando un autoprofesor con solución privilegiada razona de manera ajena al estudiante— mediante Jupiter, que utiliza el modelo base congelado como juez para premiar trazas fieles que conserven el patrón de pensamiento propio del estudiante. En problemas difíciles donde RLVR no obtiene señal de recompensa en 64 intentos, los estudiantes entrenados con Jupiter superan a GRPO y permiten usar SFT directo sobre las trazas del profesor, mejorando incluso la generalización fuera de dominio mediante destilación on-policy de retorno.",
+        "analogy": "📝 Como pedirle a un tutor que no redacte la solución con atajos avanzados incomprensibles, sino que explique el problema siguiendo el mismo estilo paso a paso con el que ya razona el alumno para que pueda asimilarlo sin perder su método.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2612.35406",
+            "type": "primary"
+          }
+        ]
+      },
+      {
+        "title": "$R^3$ = RSI Freedom? One Model, Three Roles, and the Ability to Improve the Improver",
+        "author": "Shenxi Wu, Zihe Ji, Xuansheng Wu, Guanting Dong, Yaojie Lu, Tao Gui, Dahua Lin, Qi Zhang, Yugang Jiang, Bowen Zhou, Zhecan Wang",
+        "description": "Propone R³, un marco de automejora recursiva (RSI) donde un mismo modelo (Qwen3.8-27B) asume tres roles anidados: resolver tareas, editar pesos para mejorar al resolvedor y reescribir sus propios pesos para mejorar al editor. Tras tres generaciones eleva las puntuaciones medias de reparación en MATH-Hard y BBH en un 56,8% en el panel de selección (+8,3% con semillas nuevas) manteniendo su propia precisión estable (±0,5 pp); además, un editor evolucionado únicamente en redes de control pequeñas transfiere a entornos no vistos y eleva en +2,24 pp un resolvedor matemático de 9B (frente a +0,82 pp de un especialista matemático).",
+        "analogy": "🛠️ Como un mecánico que no solo repara motores y mejora las herramientas del taller, sino que actualiza su propio manual de entrenamiento para volverse mejor diseñando herramientas incluso cuando cambia por completo de tipo de máquina.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2612.35479",
+            "type": "primary"
+          }
+        ]
+      }
+    ],
+    "Infrastructure & Optimization": [
+      {
+        "title": "StrideKV: Accelerating Batched Long-Context Decoding via Periodic Reuse of Retrieved KV Cache",
+        "author": "Bin Xiao, Yuanhao Guo, Li Yuan, Yonghong Tian, Weihao Yu",
+        "description": "Elimina el cuello de botella de la recuperación adaptativa de caché KV en CPU durante decodificación por lotes de contexto largo —donde correcciones desalineadas entre peticiones disparan recargas al 83,5–89,0% de los pasos en B=32 y exponen hasta el 96,4% del recall en la ruta crítica— mediante StrideKV, que sincroniza la selección de entradas KV una vez cada s pasos para todo el lote y reutiliza el conjunto activo en GPU en los pasos intermedios. Con s=2 iguala la precisión de ShadowKV (dentro de 0,60 puntos en RULER 128K y 0,34 en LongBench v2) mientras aumenta el throughput en A100 entre 34,4% y 66,0% en contextos de 60K a 244K y supera entre 4,5× y 26,2× a LServe, TokenSelect, RefreshKV y FreeKV en 60K (B=48).",
+        "analogy": "📚 Como un grupo de lectura en una biblioteca que, en vez de mandar a cada integrante al archivo remoto en momentos distintos frenando la mesa, acuerda ir a buscar carpetas nuevas todos juntos cada dos rondas aprovechando que los apuntes vecinos apenas cambian.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2612.35527",
+            "type": "primary"
+          }
+        ]
+      },
+      {
+        "title": "Optimal LLM Scheduling: What Is Impossible vs. What Is Achievable",
+        "author": "Jerry Bao",
+        "description": "Resuelve dos problemas abiertos en teoría de planificación de servidores LLM: demuestra matemáticamente que ningún planificador no clarividente (sin conocimiento previo de las longitudes de salida) puede acercarse a la latencia media óptima de extremo a extremo, e introduce Time-Asymmetry, el primer algoritmo clarividente en tiempo polinómico que converge asintóticamente al planificador óptimo sobre cargas de trabajo no triviales (mejorando la cota previa de ~3× de Smallest Volume First en un problema fuertemente NP-hard), superando empíricamente en simulación a los planificadores clarividentes de referencia.",
+        "analogy": "⏱️ Como demostrar que ningún cajero a ciegas puede igualar la fila más rápida si no sabe cuántos artículos trae cada cliente escondidos en su carrito, y diseñar el primer algoritmo que, conociendo esos tamaños, ordena las colas casi tan bien como la solución ideal imposible de calcular exacta.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2612.35423",
+            "type": "primary"
+          }
+        ]
+      },
+      {
+        "title": "SPAR: Selective and Proactive RAG for Low-Latency Streaming SpeechLLMs",
+        "author": "Mahmoud Al Ismail, Yangyang R. Xia",
+        "description": "Optimiza la latencia en modelos de lenguaje de voz en streaming con generación aumentada por recuperación (SpeechRAG) mediante SPAR, que ajusta el modelo para lanzar búsquedas proactivamente mientras el usuario aún está hablando en cuanto la pregunta parcial es suficientemente específica, y luego redacta una respuesta evaluando si puede confiar en su conocimiento paramétrico para omitir la espera del resultado. En dos conjuntos de preguntas habladas iguala la precisión de las líneas base que siempre esperan recuperación, pero responde entre el 19% y el 34% de las consultas sin esperar y recorta el tiempo medio al primer token (TTFT) hasta en 1,15 s bajo 3 s de latencia de búsqueda.",
+        "analogy": "🎙️ Como un intérprete simultáneo que envía a buscar un expediente en archivo apenas escucha el tema clave de la frase, pero si ya sabe con certeza la respuesta al terminar la oración contesta al instante sin quedarse callado esperando los papeles.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2612.35317",
+            "type": "primary"
+          }
+        ]
+      }
+    ]
+  },
+  "launches": [
+    {
+      "company": "Anthropic",
+      "name": "Claude Opus 5.6, Claude Sonnet 5.6 y Claude 3D Builds",
+      "description": "El 21 de diciembre Anthropic lanzó Claude Opus 5.6 y Claude Sonnet 5.6 al mismo precio por token que la generación 5.5, convirtiendo a Sonnet 5.6 en el nuevo modelo predeterminado del plan gratuito en claude.ai. Opus 5.6 mejora sustancialmente la programación, lectura profunda de fuentes, autoverificación, visión y conciencia espacial —impulsando la nueva función beta Claude 3D Builds para crear, simular y refinar objetos 3D desde lenguaje natural o bocetos— e incorpora salvaguardas estrictas en biología, ciberseguridad, criptografía y preentrenamiento de LLMs.",
+      "links": [
+        {
+          "text": "Anthropic",
+          "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+          "type": "primary"
+        },
+        {
+          "text": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/21/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills/",
+          "type": "secondary"
+        }
+      ]
+    },
+    {
+      "company": "OpenAI",
+      "name": "OpenAI Voyager y GPT-Ada",
+      "description": "OpenAI presentó Voyager, un programa de acceso temprano por invitación para que empresas e investigadores (entre los socios iniciales destacan AMD, Shopify, Epic Games, Higgsfield y Diode Computers) colaboren con capacidades frontier aún no publicadas. El modelo insignia del programa, GPT-Ada, demostró resolver tareas complejas de diseño de silicio, optimización de kernels GPU, ingeniería física avanzada y generación de video 3D completo a partir de un único prompt.",
+      "links": [
+        {
+          "text": "OpenAI Voyager",
+          "url": "https://openai.com/index/voyager/",
+          "type": "primary"
+        },
+        {
+          "text": "OpenAI Community",
+          "url": "https://community.openai.com/t/introducing-openai-voyager-and-gpt-ada/1444596",
+          "type": "secondary"
+        }
+      ]
+    },
+    {
+      "company": "OpenAI",
+      "name": "GPT-6.2 Cyber y Expansión del Programa Daybreak",
+      "description": "Publicado el 21 de diciembre, GPT-6.2 Cyber es el modelo especializado de OpenAI para investigación autónoma en ciberseguridad capaz de descubrir vulnerabilidades, analizar y parchar binarios sin código fuente y someter sus propios parches a red-teaming. En ExploitBench Plus alcanzó ejecución arbitraria de código en el 82,7% de los casos (frente a 63,5% de Gemini Titanium y 36,5% de Mythos 5.2, usando más de 5× menos tokens de salida que Gemini); está disponible para clientes seleccionados de Daybreak Red (incluido Amazon Bedrock), junto con acceso con menos rechazos a GPT-6.3 Astra y a GPT-6 Astra / GPT-6.1 Sol en Daybreak Blue.",
+      "links": [
+        {
+          "text": "OpenAI",
+          "url": "https://openai.com/index/introducing-gpt-6-2-cyber/",
+          "type": "primary"
+        },
+        {
+          "text": "AWS Bedrock",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/openai-daybreak-red-cyber-6-2-amazon-bedrock/",
+          "type": "secondary"
+        }
+      ]
+    },
+    {
+      "company": "Meta",
+      "name": "Muse Network (Coordinación Agente-a-Agente)",
+      "description": "Anunciado el 21 de diciembre por el Chief AI Officer Alexandr Wang, Muse Network permite que los asistentes personales Muse de distintos usuarios se conecten y colaboren directamente mediante canales cifrados para coordinar objetivos compartidos —como cuadrar cenas, logística familiar, viajes grupales o proyectos de trabajo— sin exponer calendarios ni datos privados completos, acompañado de espacios compartibles Muse Spaces.",
+      "links": [
+        {
+          "text": "SiliconANGLE",
+          "url": "https://siliconangle.com/2026/12/21/metas-muse-agents-can-now-talk-to-other-muse-agents-and-collaborate-on-shared-goals/",
+          "type": "primary"
+        },
+        {
+          "text": "MacRumors",
+          "url": "https://www.macrumors.com/2026/12/21/meta-muse-network/",
+          "type": "secondary"
+        }
+      ]
+    },
+    {
+      "company": "Moonshot AI",
+      "name": "Kimi K3.2 Flash (1M de Contexto y Optimización en Chips Nacionales)",
+      "description": "Moonshot AI lanzó el 22 de diciembre Kimi K3.2 Flash, su primer modelo de la serie Flash enfocado en velocidad y eficiencia de costos con ventana de contexto de 1 millón de tokens y soporte nativo de imagen y video para programación, razonamiento y tareas agénticas. Ya disponible en Kimi Work, Kimi Code, Kimi.ai y la app móvil (con API y pesos abiertos anunciados para las próximas semanas), fue adaptado y optimizado sin pérdida de calidad para aceleradores chinos como Huawei Ascend 950DT y T-Head Zhenwu M890.",
+      "links": [
+        {
+          "text": "Kimi Tech Blog",
+          "url": "https://www.kimi.ai/blog/kimi-k3-2-flash",
+          "type": "primary"
+        },
+        {
+          "text": "TechNode",
+          "url": "https://technode.com/2026/12/22/moonshot-ai-launches-kimi-k3-2-flash-with-support-for-huawei-and-alibaba-chips/",
+          "type": "secondary"
+        }
+      ]
+    },
+    {
+      "company": "Mistral AI",
+      "name": "Familia de Audio Voxtral 3.1 en Public Preview",
+      "description": "El 21 de diciembre Mistral habilitó en vista previa pública en su API y AI Studio cuatro modelos de audio Voxtral 3.1: Voxtral Mini Transcribe 3.1 ($0,0035/min) y Voxtral Small Transcribe 3.1 ($0,004/min) con diarización en 54 idiomas, Voxtral Mini Transcribe Realtime 3.1 (<500 ms de latencia en 46 idiomas y dialectos, $0,008/min) y Voxtral Mini TTS 3.1 ($13/M caracteres) en 39 idiomas con 43 voces predefinidas, clonación de voz y streaming en tiempo real.",
+      "links": [
+        {
+          "text": "Mistral Docs",
+          "url": "https://docs.mistral.ai/resources/release-notes/2026-12-21-voxtral-3-1-audio-family",
+          "type": "primary"
+        }
+      ]
+    }
+  ],
+  "news": [
+    {
+      "company": "Congreso de EE. UU. / Chips IA",
+      "headline": "La Cámara de Representantes aprobó por 331–0 el 21 de diciembre la 'Export Controls Modernization Act' (S. 6088), enviando al Ejecutivo el paquete que bloquea ventas de chips avanzados a China al menos 18 meses, exige rastreo físico y presiona en 150 días a aliados como Países Bajos (ASML) y Japón, generando críticas de la UE y China.",
+      "links": [
+        {
+          "text": "SiliconRepublic",
+          "url": "https://www.siliconrepublic.com/business/us-congress-passes-ai-export-control-measures-chips-china-europe",
+          "type": "primary"
+        },
+        {
+          "text": "TechTarget",
+          "url": "https://www.techtarget.com/news/senate-passes-sweeping-expansion-of-ai-chip-export-controls/886481/",
+          "type": "secondary"
+        }
+      ]
+    },
+    {
+      "company": "Startups IA / Márgenes y Cómputo",
+      "headline": "Un reportaje de Bloomberg del 22 de diciembre reveló que startups emblemáticas como Rogo, Sierra, Harvey y Perplexity registraron márgenes brutos negativos en períodos de 2026 por el alto consumo de tokens de agentes complejos frente a proveedores como OpenAI, Anthropic y Alphabet, acelerando su giro hacia modelos open-weight y entrenamiento propio.",
+      "links": [
+        {
+          "text": "Emergent",
+          "url": "https://emergent.sh/news/rogo-harvey-perplexity-cut-ai-costs-negative-margins",
+          "type": "primary"
+        }
+      ]
+    },
+    {
+      "company": "Databricks / Adopción Multi-IA",
+      "headline": "En su informe de cierre de 2026, Databricks reveló haber incorporado más de 70 modelos en Unity Gateway (un modelo nuevo cada 3,7 días) y documentó un rápido reemplazo en producción: Claude Opus 5.5 saltó del 7,2% al 37,9% de los tokens propietarios en seis semanas mientras los modelos open-weight crecieron del 7,3% en julio al 30,9% en noviembre.",
+      "links": [
+        {
+          "text": "Databricks Blog",
+          "url": "https://www.databricks.com/blog/multi-ai-databricks-2026-models-and-how-choose",
+          "type": "primary"
+        }
+      ]
+    },
+    {
+      "company": "DALPHA / Social World Models",
+      "headline": "La startup surcoreana de IA empresarial DALPHA anunció el 21 de diciembre una ronda Serie A de $35 millones respaldada por Legend Capital, KRAFTON, Mirae Asset Venture Investment y K2 Investment Partners para escalar infraestructura y modelos fundacionales orientados a simular el comportamiento y la toma de decisiones humanas.",
+      "links": [
+        {
+          "text": "AF.net",
+          "url": "https://af.net/realtime/dalpha-raises-35-million-series-a-for-human-behavior-ai-models/",
+          "type": "primary"
+        }
+      ]
+    },
+    {
+      "company": "Earendil / Infraestructura Agéntica",
+      "headline": "La startup vienesa Earendil cerró una ronda semilla de €23 millones ($25 millones) liderada por Union Square Ventures (USV) con participación de Accel para construir infraestructura abierta y un sistema operativo enfocado en automatización y agentes de IA.",
+      "links": [
+        {
+          "text": "Sesamers",
+          "url": "https://www.sesamers.com/startup/earendil/",
+          "type": "primary"
+        }
+      ]
+    }
+  ]
+}
