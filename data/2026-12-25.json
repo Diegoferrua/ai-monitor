@@ -1,0 +1,411 @@
+{
+  "date": "2026-12-25",
+  "papers": {
+    "LLMs": [
+      {
+        "title": "Looped Weight-Space Programming: LLM-Written Transformers for Long Algorithmic Reasoning",
+        "author": "Abdelrahman Elsayed, Ahmed Heakl, Abdelrahman Shaker, Fahad Khan, Salman Khan",
+        "description": "Propone la programación en espacio de pesos con bucles: en lugar de pedir al LLM que ejecute un algoritmo paso a paso en texto o entrenarlo por descenso de gradiente, el LLM redacta un único paso determinista directamente en los pesos de un bloque Transformer que se repite en bucle tantas veces como requiera la entrada. En Maze-Hard, un Transformer escrito con apenas 20.000 pesos resuelve el 100% de los laberintos de prueba frente al 0% logrado por descenso de gradiente (incluso con un modelo 16× más ancho) y generaliza hasta cuadrículas de 100.000 × 100.000; la misma receta alcanza el 100% en otros ocho benchmarks gastando solo entre $1 y $37 en tokens.",
+        "analogy": "⚙️ Como pedirle a un relojero que fabrique un único engranaje perfecto en lugar de recitar la hora segundo a segundo: una vez montado el mecanismo, puedes darle cuerda infinitas veces para resolver laberintos gigantes sin equivocarte.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2612.41432",
+            "type": "primary"
+          },
+          {
+            "text": "GitHub",
+            "url": "https://github.com/mbzuai-oryx/LoopedWSP",
+            "type": "secondary"
+          }
+        ]
+      },
+      {
+        "title": "CDLM-Solver: Continuous Diffusion Language Models Can Generate One Thousand Tokens in 16 Steps",
+        "author": "Mingzhi Zhang, Weijian Luo, Tianyang Hu, Jun S. Liu",
+        "description": "Presenta CDLM-Solver, un muestreador sin reentrenamiento para modelos de lenguaje por difusión continua (CDLMs) que evita combinaciones incompatibles entre tokens plausibles por separado extrapolando los cambios en las predicciones para reforzar la retroalimentación entre posiciones y concentrando las evaluaciones en una franja estrecha de niveles de ruido. En LangFlow-OpenWebText genera pasajes de 1.024 tokens en apenas 16 evaluaciones de red (NFEs), corriendo 45× más rápido que el muestreo nativo de 1.024 pasos mientras reduce a menos de la mitad la perplejidad generativa, con preferencia en evaluaciones ciegas sobre OpenWebText, LM1B y FLM.",
+        "analogy": "🧩 Como resolver un rompecabezas de mil piezas haciendo que cada pieza recién acomodada empuje de inmediato a sus vecinas hacia el encaje correcto, terminando el cuadro entero en 16 movimientos coordinados en vez de 1.024 ajustes aislados.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2612.41338",
+            "type": "primary"
+          }
+        ]
+      },
+      {
+        "title": "Good Readers Can Be Poor Writers: KV Cache Reuse in Looped Language Models",
+        "author": "Mengqi Li, Xiao Li",
+        "description": "Analiza la reutilización de caché KV en Transformers con bucles que reusan sus capas durante R pasadas por token, demostrando en Ouro y ARLoop congelados que un buen lector puede ser mal escritor: en Ouro-1.4B (1.280 ítems de MMLU-Pro), la política de media caché 1133 supera a 1222 por 4,4 puntos sobre la caché nativa pero cae 8,0 puntos por debajo al construir su propia caché. Al trazar dependencias de lectura deriva 2R−3 clases de prefijo para políticas de dos ranuras; integrado en vLLM, el prefijo indexado por clase evita corrupción silenciosa y reduce a la mitad el tiempo de servicio a 8K (1,04× en respuestas de 256 tokens), mientras la reutilización terminal de solo lectura (RTR-RO) acelera el prefill 2,97× y baja la memoria de 72 a 24 GiB en 12 pasadas.",
+        "analogy": "📝 Como compartir un pizarrón entre varios turnos de repaso: quien solo lee bien las notas ajenas puede dejar apuntes confusos si escribe, por lo que separar quién redacta el borrador maestro y cómo se archiva evita arruinar todo el cálculo.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2612.41143",
+            "type": "primary"
+          },
+          {
+            "text": "GitHub",
+            "url": "https://github.com/ElementQi/looped-kv",
+            "type": "secondary"
+          }
+        ]
+      }
+    ],
+    "Vision/Multimodal": [
+      {
+        "title": "One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction",
+        "author": "Yiran Guan, Cheng Wang, Yuhan Liu, Pei Fu, Zhenbo Luo, Jian Luan, Dingkang Liang, Xiang Bai",
+        "description": "Presenta Uspace, un modelo multimodal nativo que unifica en una única pasada causal el razonamiento espacial en streaming y la reconstrucción 3D sin depender de módulos geométricos externos: cabezales de predicción decodifican profundidad densa por fotograma y pose de cámara directamente desde los estados ocultos del MLLM, junto a StreamLink para enlazar temporalmente los fotogramas antes de entrar al LLM. Uspace-4B iguala a CUT3R en pose sobre Co3Dv2 y lo supera en profundidad de video en KITTI, alcanza 74,2 en VSI-Bench (el mejor entre los MLLMs espaciales comparados), logra 96,1% de precisión temporal de respuesta en Stream3D-Bench y procesa cada fotograma en ~33 ms en una sola GPU.",
+        "analogy": "🧭 Como un explorador que, mientras camina mirando una transmisión en vivo, dibuja el mapa tridimensional de la habitación en su propia memoria de trabajo y al mismo tiempo sabe en qué segundo exacto responder una pregunta sobre la escena.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2612.41456",
+            "type": "primary"
+          },
+          {
+            "text": "Project",
+            "url": "https://h-embodvis.github.io/Uspace/",
+            "type": "secondary"
+          },
+          {
+            "text": "GitHub",
+            "url": "https://github.com/H-EmbodVis/Uspace",
+            "type": "secondary"
+          }
+        ]
+      },
+      {
+        "title": "PixRenderer: VAE-Free Streaming Generative Reference Rendering",
+        "author": "Guian Fang, Dongyue Lu, Shengju Qian, Hanlin Chen, Dixuan Lin, Junchao Huang, Lutao Jiang, Yuchao Gu, Xin Wang, Mike Zheng Shou",
+        "description": "Propone PixRenderer, un renderizador generativo de referencia en streaming de 5B de parámetros completamente libre de VAE 3D en inferencia, eliminando el cuello de botella de latencia y el teñido cromático de las referencias. Combina condicionamiento estructural en contexto con colores aleatorizados (reutilizando la estructura codificada en 4 pasos destilados con fuerza de adherencia ajustable) y un decodificador acoplado a características internas que proyecta directamente a píxeles mediante convoluciones 2D con fusión temporal. A igual calidad que un homólogo con VAE 3D, corre 2× más rápido en una GPU con casi la mitad de memoria pico, responde 2,3× antes y alcanza tiempo real a 25,65 FPS en dos GPUs de estación de trabajo.",
+        "analogy": "🎬 Como proyectar un filme fotorrealista directo desde el estudio de efectos sin pasar cada rollo por un laboratorio de revelado lento que además altera los colores del boceto original.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2612.41443",
+            "type": "primary"
+          },
+          {
+            "text": "Project",
+            "url": "https://enderfga.cn/PixRenderer",
+            "type": "secondary"
+          },
+          {
+            "text": "GitHub",
+            "url": "https://github.com/Enderfga/PixRenderer",
+            "type": "secondary"
+          }
+        ]
+      },
+      {
+        "title": "HyLin: Modality-Aware Hybrid Attention for Efficient Long-Context Vision-Language Models",
+        "author": "Xuerui Qiu, FangZhi Zhong, Shaowei Gu, Jianing Liu, JiaKui Hu, Jiabo Tong, Anjie Hu, Yitong Duan, Bo XU, Guoqi Li",
+        "description": "Aceptado en ICLR 2027, introduce la arquitectura HyLin centrada en el módulo de atención híbrida enrutada por modalidad (HLWA): al detectar que los tokens visuales son difusos y comprimibles mientras que los de texto exigen recuperación exacta, dirige las consultas visuales hacia un flujo de Linear Attention de estado constante y aplica softmax causal sobre el prefijo textual (conservando un 25% de capas críticas con atención completa). HyLin-7B iguala de cerca a su profesor denso logrando aceleraciones de 2,1× en prefill y 3,6× en decodificación con 3,4× menos memoria a 64K tokens, y su variante bidireccional acelera HunyuanVideo-13B en 1,94× con calidad competitiva en VBench.",
+        "analogy": "📸 Como leer una revista ilustrada mirando las fotografías con visión panorámica rápida para captar el contexto general, pero leyendo el texto palabra por palabra con lupa para no perder ningún detalle clave.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2612.41283",
+            "type": "primary"
+          }
+        ]
+      }
+    ],
+    "Agents & Reasoning": [
+      {
+        "title": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
+        "author": "Yuxuan Zhang, Haoxiang Cao, Weicheng Gu, Weichu Xie, Hao Zhang, Yiwen Xie, Zhishang Xiang, Junwen Miao, Dingjie Song, Zining Huang, Liya Zhu, Jiarong Liang, Cong Wei, Rui-Jie Zhu, Ruoxi Ning, Haohang Huang, Xuan Lu, Wenlong Deng, Jingzhe Ding, Yifu Luo, Zehao Jin, Zelin Zhao, Hao Yu, Shukai Liu, Siwei Wu, Zhiheng Lyu, Jiajun Shi, Yu Wang, Yueyang Wang, Yuxuan Wu, Jingyuan Zhang, Han Zhou, Penghui Du, Xingwei Qu, Haodong Duan, Ziyang Wu, Cheng Luo, Jun Feng, Yuyu Zhang, Mohan Zhang, Xiaoyu Shen, Yaxin Du, Chengyi Yang, Zhiling Yan, Yuwen Li, Haotian Luo, Xian Wu, Jiajun Wu, Shaoyong Li, Yipeng Zhu, Zhengkang Guo, Tuney Zheng, Jian Yang, Yuhao Wu, Chenghua Lin, Ge Zhang, Dongfu Jiang, Ping Nie, Rui Meng, Wenhu Chen, Shen Yan, Kelsey R. Allen",
+        "description": "Introduce RSIBench, un banco de pruebas de 100 tareas (Terminal, Aprendizaje de Entornos, Ingeniería de Software y Ciencia) para evaluar si siete modelos con pesos congelados pueden mejorar recursivamente su propio harness de código abierto (Pi) usando trayectorias previas y generalizar a tareas ocultas. Claude Opus 5 logra una mejora neta (RSI lift) de +8,33 puntos porcentuales en el conjunto de prueba reservado, mientras que GPT-5.5 apenas sube +0,55 pp en promedio (mejorando en entrenamiento de Ciencia pero perdiendo 8,33 pp en tareas no vistas), evidenciando el riesgo de sobreajuste en bucles de automejora sin evaluación fuera de muestra.",
+        "analogy": "🔧 Como poner a un mecánico a rediseñar su propia caja de herramientas después de cada carrera: un verdadero avance se demuestra cuando el nuevo juego de llaves también funciona mejor en pistas desconocidas, no solo en el circuito donde practicó.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2612.41450",
+            "type": "primary"
+          },
+          {
+            "text": "Project",
+            "url": "https://rsigym.org/",
+            "type": "secondary"
+          }
+        ]
+      },
+      {
+        "title": "RSI-Galaxy: Evolve, Scale and Internalize Harness for General Agents",
+        "author": "Yingxin Li, Mingqiao Liu, Kaiyu Jiang, Yiyang Fan, Muxi Diao, Lele Yang, Chunyang Li, Xikai Liu, Xiaohui Chen, Bin Wen, Tingting Gao",
+        "description": "Propone RSI-Galaxy, un marco en tres etapas (Evolucionar, Escalar e Internalizar) que fija la mecánica invariante en un bucle principal y optimiza por tarea cinco módulos —Prompt, Plan, Tool, Memory y Compact— sobre más de 1.000 servicios MCP y 10.000 tareas verificables. En inferencia sobre DeepSeek-V4.1-Flash-1017 eleva AutomationBench (+6,33 pp), MCPMark Verified (+5,51 pp) y SkillsBench (+4,79 pp), y repite mejoras en Codex (+4,48 pp promedio); a escala de recolección eleva la cobertura del pool de 52,4% a 79,5% reduciendo turnos medianos 1,67× (40→24), e internalizado en Qwen3.6-27B supera a Static Pass@4 (64,93 vs. 56,55 promedio).",
+        "analogy": "🧠 Como entrenar primero a un aprendiz rodeado de manuales, listas de control y recordatorios adaptables hasta que domina miles de herramientas, y luego lograr que interiorice esos hábitos para trabajar igual de bien sin andamios externos.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2612.41368",
+            "type": "primary"
+          }
+        ]
+      },
+      {
+        "title": "Ramulus: A Multi-Agent System for Sustained Research, from First Idea to Closure",
+        "author": "Guanlin Mo, Kangke Cheng, Hu Ding",
+        "description": "Presenta Ramulus, un sistema multiagente diseñado para sostener líneas de investigación científica de largo aliento manteniendo el avance en un árbol persistente de afirmaciones gestionado por software externo, evitando el olvido o degradación al terminar cada sesión. Ramulus resolvió el factor de estiramiento en el peor caso de triangulaciones planas de Delaunay —un problema abierto por casi cuatro décadas acotado entre 1,5932 y 1,5949—, demostrando de dos maneras distintas (con pasos numéricos verificados mediante aritmética de intervalos) que el valor exacto es 1,5934986…, además de formular y ejecutar nuevas líneas de estudio sobre límites certificados en índices de recuperación densa.",
+        "analogy": "📜 Como sustituir a un investigador brillante pero amnésico por un laboratorio con un cuaderno de actas estructurado en árbol: cada relevo retoma exactamente el lema pendiente hasta cerrar un problema abierto durante cuarenta años.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2612.41435",
+            "type": "primary"
+          },
+          {
+            "text": "GitHub",
+            "url": "https://github.com/MoGuanlin/Ramulus",
+            "type": "secondary"
+          }
+        ]
+      }
+    ],
+    "Infrastructure & Optimization": [
+      {
+        "title": "TorchSpec: A Framework for Disaggregated Speculative Decode Training",
+        "author": "Yubo Wang, Yinghui Liu, Qingyang Wu, Doğaç Eldenk, Yineng Zhang",
+        "description": "Introduce TorchSpec, un marco para entrenar modelos borradores de decodificación especulativa (como EAGLE-3, DFlash2 y DSpark) desagregando la inferencia del modelo objetivo y el entrenamiento del borrador en pools independientes de GPUs conectados por un almacén en streaming de memoria acotada, más un modo offline replay para múltiples épocas. Elimina la escritura en disco de decenas de terabytes de estados ocultos y permitió entrenar los borradores públicos de Kimi-K3 hasta 64K de contexto (2,18B tokens en 1,1K horas-GPU para DSpark), logrando con DFlash2 una aceleración de throughput de 2,1× con concurrencia 1 y 1,16× con concurrencia 32.",
+        "analogy": "🏭 Como conectar la imprenta principal directamente mediante una cinta transportadora con la línea de encuadernación rápida, evitando almacenar toneladas de pliegos intermedios en un depósito antes de empezar a entrenar al asistente.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2612.40677",
+            "type": "primary"
+          }
+        ]
+      },
+      {
+        "title": "Rivus: Out of HBM? Serving Infinite Remote CPU KV Cache at Local GPU Speed",
+        "author": "Zhuoran Zhu, Hao Lin, Yida Wang, Yiming Zhou, Quanlu Zhang, Xiuhong Li, Zhenhua Li, Kangdi Chen, Jinming Ma, Chenghao Zhou, Xu Fu, Jialing Zhang, Ke Hong, Chao Yu, Boxun Li, Guohao Dai, Yu Wang",
+        "description": "Presenta Rivus, un sistema distribuido de caché KV que sirve memoria remota en CPU prácticamente a velocidad de GPU local eliminando la fragmentación RDMA de PagedAttention, solapando transferencias por capa con el cómputo de prefill y planificando transferencias al ancho de banda mínimo necesario. Incluso con el 100% de la caché KV en CPU remota, alcanza entre 95,4% y 99,7% del rendimiento en HBM local (prefijos de 16K–128K); evaluado en GLM-5.3, DeepSeek-V4-Pro y Llama 4 Maverick, reduce el TTFT hasta 19,9× y eleva el throughput hasta 3,13× frente a Mooncake, LMCache y FlexKV.",
+        "analogy": "🚚 Como sincronizar un almacén en las afueras con semáforos y entregas en bloques continuos justo mientras la cocina prepara el plato anterior, logrando que los ingredientes lleguen al mostrador tan rápido como si estuvieran en la heladera local.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2612.40458",
+            "type": "primary"
+          }
+        ]
+      },
+      {
+        "title": "TokenBox: Reusing Vision Tokens for Fast and Efficient VLM Serving",
+        "author": "Jinyeong Lim, Yunheon Lee, Hwijoon Lim, Sungjae Chung, Dongsu Han, Jaehong Kim",
+        "description": "Aborda el servicio concurrente de modelos visión-lenguaje (VLMs) sobre video donde múltiples agentes y usuarios consultan los mismos fotogramas: en lugar de guardar solo cachés KV pesadas e incompatibles entre prompts, TokenBox almacena conjuntamente tokens visuales compactos y cachés KV en vLLM, repartiendo la capacidad según la carga y decidiendo por petición qué KV recuperar y qué recomputar desde tokens visuales reutilizables. Evaluado en cuatro cargas de video, reduce el TTFT medio hasta en un 45,6%, sostiene hasta 1,9× más goodput que la mejor línea base y logra la misma tasa de aciertos con hasta 7× menos almacenamiento.",
+        "analogy": "🎞️ Como guardar las diapositivas ya reveladas en lugar de archivar una transcripción completa distinta para cada pregunta: ocupan siete veces menos espacio y permiten responder al instante consultas nuevas sobre el mismo video.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2612.40534",
+            "type": "primary"
+          }
+        ]
+      }
+    ]
+  },
+  "launches": [
+    {
+      "company": "Google Research",
+      "name": "Elucidación Molecular Agéntica desde Espectros RMN (Gemini 4 Argon)",
+      "description": "Publicado el 23 de diciembre, Google Research presentó un sistema científico agéntico construido con Antigravity Teamwork y Gemini 4 Argon que combina herramientas estrictas de química, aprendizaje 3D y simulación física de espectros RMN 1D/2D (0,101–0,168 ppm de error MAE en ¹H) para determinar estructuras moleculares sin acceso a bases externas. En una prueba difícil de 20 compuestos logró 95,0% (19/20) de acierto Top-1 y 100,0% (20/20) Top-3 (Tanimoto medio de 0,98), superando ampliamente a un agente único con verificador (65,0%) y al equipo agéntico sin verificador físico (35,0%).",
+      "links": [
+        {
+          "text": "Google Research",
+          "url": "https://www.research.google/blog/transforming-raw-nmr-spectra-into-precise-molecular-structures/",
+          "type": "primary"
+        },
+        {
+          "text": "arXiv",
+          "url": "https://arxiv.org/abs/2612.28288",
+          "type": "secondary"
+        }
+      ]
+    },
+    {
+      "company": "OpenAI",
+      "name": "Animating Worlds con GPT-Ada en OpenAI Voyager",
+      "description": "Compartido el 23 de diciembre, OpenAI publicó un adelanto técnico de cómo artistas y desarrolladores utilizan GPT-Ada dentro del programa Voyager para construir y animar películas 3D y videojuegos jugables completamente editables mediante código y herramientas profesionales. En los estudios mostrados, GPT-Ada genera mallas, materiales, iluminación, movimientos de cámara y simulaciones físicas —como telas en movimiento o corrientes submarinas sobre 9 millones de celdas—, permitiendo editar cada componente por separado sin perder control creativo.",
+      "links": [
+        {
+          "text": "OpenAI",
+          "url": "https://openai.com/index/animating-worlds",
+          "type": "primary"
+        }
+      ]
+    },
+    {
+      "company": "OpenAI",
+      "name": "Actualización de Métricas de Aceleración Científica (ECI — Jagged Frontier)",
+      "description": "Actualizado el 23 de diciembre, OpenAI amplió su informe 'Research acceleration: The jagged frontier' incorporando siete modelos internos no publicados previamente en su índice agregado de capacidades (ECI), revelando que el ritmo de avance pasó de ~9 puntos en 2025 a 22 puntos en 2026. A fines de noviembre los investigadores promediaron 2,83× más experimentos registrados frente a 2025, mientras que entre el 18 de octubre y el 24 de noviembre el gasto diario mediano valuado a precios de lista bajó 44% pese a un alza de 3% en tokens por mayor eficiencia de modelos.",
+      "links": [
+        {
+          "text": "OpenAI",
+          "url": "https://openai.com/index/research-acceleration-jagged-frontier/",
+          "type": "primary"
+        }
+      ]
+    },
+    {
+      "company": "Tencent",
+      "name": "Hy4.1 Flash y Hy4.1 Flash-INT4 (MoE Open-Weight de 220B/12B y 1M de Contexto)",
+      "description": "Lanzado y liberado en open-weight el 24 de diciembre en Hugging Face, ModelScope y GitHub, Tencent Hy4.1 Flash es un modelo multimodal Mixture-of-Experts de 220B parámetros totales (155,5B de backbone + 63,5B en tablas Engram de bigramas/trigramas + 0,43B ViT + 0,85B del borrador especulativo DFly2.1) con ~12B activos por token y ventana de 1M de tokens. Combina atención híbrida 1:3 Sparse/SWA sobre MLA y LatentMoE (16 de 512 expertos enrutados), alcanzando 74,9% en OSWorld 2.1 (+6,8 puntos sobre Hy4 flash) y mejoras notables en ofimática y desarrollo frontend al mismo precio que Hy4 flash.",
+      "links": [
+        {
+          "text": "Hugging Face",
+          "url": "https://huggingface.co/tencent/Hy4.1-flash",
+          "type": "primary"
+        },
+        {
+          "text": "GitHub",
+          "url": "https://github.com/Tencent-Hunyuan/Hy4.1-flash",
+          "type": "secondary"
+        }
+      ]
+    },
+    {
+      "company": "Ant Group (inclusionAI)",
+      "name": "Agent-Venus-125BA6B y Agent-Venus-35BA3B",
+      "description": "Publicado en código abierto entre el 23 y 24 de diciembre por el Venus Team de Ant Group, Agent-Venus es una familia multimodal MoE especializada en uso de herramientas, terminal, navegador y control de escritorio dentro del alcance estricto del usuario. Agent-Venus-125BA6B (6B activos, sobre Qwen3.8-Flash-Next) lideró 17 de 20 benchmarks con una media de 68,2 (vs. 64,7 de DeepSeek-V4.1-Flash-1017) y alcanzó 85,6 en seguridad conductual, mientras Agent-Venus-35BA3B (3B activos, sobre Qwen4-35B-A3B bajo Apache 2.0) superó a su modelo base en 19 pruebas y redujo 81,4% los tokens en VisBrowse.",
+      "links": [
+        {
+          "text": "Project",
+          "url": "https://www.inclusion-ai.org/Agent-Venus/",
+          "type": "primary"
+        },
+        {
+          "text": "Hugging Face",
+          "url": "https://huggingface.co/inclusionAI/Agent-Venus-125BA6B",
+          "type": "secondary"
+        },
+        {
+          "text": "GitHub",
+          "url": "https://github.com/inclusionAI/Agent-Venus/",
+          "type": "secondary"
+        }
+      ]
+    }
+  ],
+  "news": [
+    {
+      "company": "EE. UU. / Chips IA",
+      "headline": "El presidente Donald Trump confirmó el 24 de diciembre a NBC News que firmará sin veto la ley bipartidista 'Export Controls Modernization Act of 2026' (aprobada 331–0 en la Cámara y por unanimidad en el Senado), restringiendo las ventas de chips avanzados a China, cuadruplicando topes de multas civiles ($300K a $1,2M o hasta 4× el valor de transacción) y duplicando de 5 a 10 años el plazo para perseguir infracciones.",
+      "links": [
+        {
+          "text": "CASRAI",
+          "url": "https://casrai.org/news/trump-will-sign-export-controls-modernization-act-2026",
+          "type": "primary"
+        },
+        {
+          "text": "Forbes Middle East",
+          "url": "https://www.forbesmiddleeast.com/innovation/artificial-intelligence-machine-learning/trump-reportedly-will-sign-ai-chip-control-bill-despite-reservationsas-congress-plans-much-more-action",
+          "type": "secondary"
+        }
+      ]
+    },
+    {
+      "company": "Meta / Países Bajos",
+      "headline": "Un tribunal neerlandés ordenó el 24 de diciembre a Meta suspender de inmediato la venta de sus gafas inteligentes en los Países Bajos bajo apercibimiento de multas de €100.000 diarios, citando riesgos graves de grabación encubierta y prohibiéndole entrenar modelos de IA con capturas de residentes en el país.",
+      "links": [
+        {
+          "text": "Reuters",
+          "url": "https://www.reuters.com/world/dutch-court-orders-meta-halt-sales-smart-glasses-netherlands-2026-12-24/",
+          "type": "primary"
+        },
+        {
+          "text": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/24/dutch-court-bans-sale-of-meta-pervert-glasses-citing-public-privacy-risks/",
+          "type": "secondary"
+        }
+      ]
+    },
+    {
+      "company": "Vaticano / Gobernanza IA",
+      "headline": "En su homilía de Navidad y mensaje 'Urbi et Orbi' del 25 de diciembre ante 25.000 fieles, el papa León XIV pidió un 'despertar de las conciencias' y alertó sobre los desafíos 'cada vez más complejos y urgentes' de la inteligencia artificial y una cultura que antepone la eficiencia y el lucro a la dignidad humana.",
+      "links": [
+        {
+          "text": "CNN",
+          "url": "https://www.cnn.com/2026/12/25/world/pope-leo-christmas-message-ai-intl",
+          "type": "primary"
+        },
+        {
+          "text": "CityNews / AP",
+          "url": "https://toronto.citynews.ca/2026/12/25/pope-leo-xiv-highlights-challenges-of-ai-in-christmas-appeal-for-human-dignity/",
+          "type": "secondary"
+        }
+      ]
+    },
+    {
+      "company": "Ciberseguridad / ARTEX",
+      "headline": "Un informe de SOCRadar reveló que operadores independientes usaron agentes autónomos basados en el marco open-source ARTEX (con 23.755 hosts rastreados en 103 países el 21 de diciembre) para sondear o atacar 51 agencias gubernamentales de EE. UU., comprometer a tres proveedores de defensa y robar 12 GB de datos vinculados a 14 dominios oficiales.",
+      "links": [
+        {
+          "text": "CyberScoop",
+          "url": "https://cyberscoop.com/exposed-servers-artex-ai-agents-target-us-government-defense-suppliers/",
+          "type": "primary"
+        }
+      ]
+    },
+    {
+      "company": "Meta / Demanda Entrepreneur",
+      "headline": "Documentos sin censura publicados el 24 de diciembre en la demanda de la revista Entrepreneur contra Meta revelaron mensajes internos donde empleados reconocían que sus respuestas de IA 'desintermedian sitios web' y restan tráfico a editores ('nos beneficiamos de su contenido sin compartir los beneficios'), alegando un entrenamiento de Llama 4 con 715.000 páginas y apenas 0,24% de respuestas con citas externas en una prueba interna.",
+      "links": [
+        {
+          "text": "The Verge",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1062683/meta-entrepreneur-lawsuit-unredacted-quotes",
+          "type": "primary"
+        }
+      ]
+    },
+    {
+      "company": "ByteDance / Seed",
+      "headline": "Reportes de prensa del 24 de diciembre confirmaron la salida de Wu Yonghui —exinvestigador de Google DeepMind— de la jefatura de investigación de IA en ByteDance para regresar a EE. UU. por motivos personales, semanas después de que el CEO Liang Rubo asumiera el control directo de la división Seed el 8 de diciembre.",
+      "links": [
+        {
+          "text": "The Information",
+          "url": "https://www.theinformation.com/articles/bytedances-former-ai-head-leave-company",
+          "type": "primary"
+        },
+        {
+          "text": "SCMP",
+          "url": "https://www.scmp.com/tech/big-tech/article/3379354/bytedances-former-ai-chief-wu-yonghui-has-left-company-now-us-source",
+          "type": "secondary"
+        }
+      ]
+    },
+    {
+      "company": "Ciencia / Integridad Editorial",
+      "headline": "Un estudio de Cornell y UC Berkeley publicado en Nature estimó que más de 100.000 citas bibliográficas inventadas ingresaron a la literatura científica en 2025 y halló que ~46% de 134 referencias falsas confirmadas en preprints de biología sobrevivieron a la revisión por pares hasta la publicación final.",
+      "links": [
+        {
+          "text": "Nature",
+          "url": "https://www.nature.com/articles/s41586-026-11457-9",
+          "type": "primary"
+        },
+        {
+          "text": "Christine Jump",
+          "url": "https://christinejump.com/ai-news-insights-2026-12-24-am/",
+          "type": "secondary"
+        }
+      ]
+    },
+    {
+      "company": "PNAS Nexus / Persuasión IA",
+      "headline": "Un experimento publicado en PNAS Nexus con 1.730 ciudadanos estadounidenses demostró que una conversación de apenas cinco minutos con GPT-4o convenció al 29% de los participantes de abandonar creencias falsas, alcanzando su mayor eficacia persuasiva cuando los usuarios creían dialogar con un experto humano.",
+      "links": [
+        {
+          "text": "PNAS Nexus",
+          "url": "https://academic.oup.com/pnasnexus/article/doi/10.1093/pnasnexus/pgag399/9261422",
+          "type": "primary"
+        },
+        {
+          "text": "ScienceDaily",
+          "url": "https://www.sciencedaily.com/releases/2026/12/261223070758.htm",
+          "type": "secondary"
+        }
+      ]
+    }
+  ]
+}
