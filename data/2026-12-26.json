@@ -1,0 +1,391 @@
+{
+  "date": "2026-12-26",
+  "papers": {
+    "LLMs": [
+      {
+        "title": "What Drives On-Policy Self-Distillation? From Privileged Information to Epistemic Contrast",
+        "author": "Yongkang Yang, Zhezheng Hao, Jiarui Yu, Hong Wang, Lixin Liu, Qiang Lin, Xiaoyun Liang, Hande Dong",
+        "description": "Investiga por qué la autodestilación on-policy (OPSD) con contexto privilegiado suele fallar o degradar el razonamiento, revelando la Ley de Contraste Epistémico: la diferencia previa en el nivel de reflexión entre profesor y alumno predice el desempeño final mejor que el contenido de la solución. Proponen EpiC (Epistemic Contrastive Self-Distillation), que contrasta un modelo congelado bajo contextos deliberativo y directo para construir un objetivo estático sin soluciones de referencia ni verificadores, preservando convexidad estricta y superando a OPSD y a líneas base de pensamiento nativo en 14 configuraciones (6 modelos, 3 familias y 4 regímenes).",
+        "analogy": "🪞 Como mejorar el criterio de un estudiante comparando cómo piensa cuando se toma tiempo para reflexionar frente a cuando responde por impulso, sin necesitar siquiera un solucionario con la respuesta correcta.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2612.40749",
+            "type": "primary"
+          }
+        ]
+      },
+      {
+        "title": "Nesterov Policy Optimization",
+        "author": "Yuzhong Zhao, Lingjie Jiang, Yilin Jia, Xun Wu, Daixuan Cheng, Tengchao Lv, Zhiliang Peng, Shaohan Huang, Li Dong, Lei Cui, Furu Wei",
+        "description": "Presenta Nesterov Policy Optimization (NPO), un algoritmo de aprendizaje por refuerzo off-policy derivado de Policy Mirror Descent con una política ancla actualizada mediante promedio lento de parámetros y lookahead de Nesterov. Frente al colapso de precisión y deriva de perplejidad que sufren variantes de GRPO bajo rollouts asíncronos, staleness y desajuste entrenamiento-inferencia, su objetivo sin cocientes de importancia estabiliza el aprendizaje: en benchmarks de razonamiento y agentes multientorno bajo entrenamiento asíncrono en FP4 evita el colapso y mantiene la perplejidad general cercana al modelo base.",
+        "analogy": "⚓ Como navegar en aguas agitadas atado a una boya pesada que sigue la corriente promedio con anticipación: puedes explorar olas nuevas sin que un tirón brusco haga volcar todo lo que el barco ya sabía hacer.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2612.41057",
+            "type": "primary"
+          },
+          {
+            "text": "GitHub",
+            "url": "https://github.com/callsys/NPO",
+            "type": "secondary"
+          }
+        ]
+      },
+      {
+        "title": "ReSink: Why Retaining Recurrent State Breaks Attention Sinks in Hybrid LLM",
+        "author": "Mingfei Lu, Xixuan Hao, Zinuo Li, Xichong Zhang, Zhuo Cai",
+        "description": "Diagnostica en nueve familias de modelos híbridos (que intercalan recurrencia lineal y atención softmax) por qué expulsar entradas históricas de caché KV manteniendo el estado recurrente induce bucles severos de repetición: el estado lineal inicial en cero mapea cualquier token de frontera a un sink compartido, y arrastrar el estado previo borra ese disparador entre capas. Proponen ReSink, una regla sin reentrenamiento que evalúa el token frontera desde un estado lineal nulo mientras pasa los estados del prefijo al resto; añade menos de 0,7% de latencia sin ranuras KV extra, estabiliza hasta 1M de tokens y se integra directo en vLLM y SGLang.",
+        "analogy": "🔖 Como reiniciar el marcador de página al abrir un nuevo capítulo en lugar de arrastrar notas del prólogo borrado: sin ese punto cero limpio en la primera línea, todo el sistema pierde la referencia y repite el mismo párrafo.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2612.32186",
+            "type": "primary"
+          }
+        ]
+      }
+    ],
+    "Vision/Multimodal": [
+      {
+        "title": "LLaVA-OneVision-2.5: Towards Codec-Native Full-Frame-Rate Streaming Intelligence",
+        "author": "Yin Xie, Yunyao Yan, Weisong Liu, Feilong Tang, Zijun Li, Kaicheng Yang et al.",
+        "description": "Presenta LLaVA-OneVision-2.5 (4B y 9B), una familia multimodal abierta que unifica comprensión de video offline y en streaming a tasa completa de hasta 30 fps mediante tokenización nativa sobre códec. Adaptive Peak-Canvas (APC) usa los costos de codificación del bitstream para elegir el bloque más activo en cada posición espacial dentro de un presupuesto fijo de tokens, mientras su arquitectura dúplex fork-and-commit permite seguir ingiriendo fotogramas mientras se genera la respuesta. OV2.5-9B supera a Qwen3.5-9B en 22 de 23 benchmarks offline (reduciendo 2,3–24,1× los tokens visuales en 10), alcanza 72,0 en OVO-Bench, +21,4 pts en RefSpatial-Bench (61,4 vs. 40,0) y baja el retardo pico de 25,2 s a 187 ms a 1 fps.",
+        "analogy": "🎥 Como un editor de video en vivo que aprovecha las marcas de compresión del propio archivo para mirar solo las zonas que cambiaron de verdad, mientras un asistente responde preguntas sin detener la transmisión.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2612.38897",
+            "type": "primary"
+          },
+          {
+            "text": "Project",
+            "url": "https://evolvinglmms-lab.github.io/LLaVA-OneVision-2.5/",
+            "type": "secondary"
+          },
+          {
+            "text": "GitHub",
+            "url": "https://github.com/EvolvingLMMs-Lab/LLaVA-OneVision-2.5",
+            "type": "secondary"
+          }
+        ]
+      },
+      {
+        "title": "StreamFork: Ultra-Fast Parallel Streaming Video Reasoning",
+        "author": "You Qin, Bobo Li, Roger Zimmermann, Hao Fei",
+        "description": "Propone StreamFork, un sistema dual para asistentes de video proactivos en streaming donde un monitor ligero de 4B decide sin decodificar si callar, registrar o alertar, invocando al respondedor congelado solo cuando hace falta. Cada actualización del flujo se codifica una única vez en una caché acotada compartida por todas las peticiones concurrentes y AV-Fork Attention asigna ramas privadas equivalentes en aritmética exacta. Mejora los cuatro benchmarks proactivos reduciendo entre 41,4% y 99,4% las llamadas a OneStreamer-4B, eleva la precisión de primera alerta en OmniMMI-PA de 50,5% a 64,0%, acelera 3,53× por actualización en ProactiveVideoQA y 8,36× el monitoreo con 16 peticiones concurrentes.",
+        "analogy": "🚦 Como poner un vigía rápido en la torre mirando una sola pantalla compartida para avisar únicamente cuando ocurre algo importante, en vez de despertar a todo el comité de expertos cada segundo por separado.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2612.41453",
+            "type": "primary"
+          }
+        ]
+      },
+      {
+        "title": "WorldShop: Training-Free Scene Editing for Interactive World Models",
+        "author": "Kiymet Akdemir, Yusuf Dalva, Pinar Yanardag",
+        "description": "Introduce WorldShop, un marco sin entrenamiento adicional ni cambios arquitectónicos para editar de forma persistente escenas ya generadas dentro de modelos de mundo autorregresivos en plena exploración. Al tratar la memoria de contexto del modelo como interfaz de edición, proyecta observaciones superpuestas en un panorama unificado, aplica inserción, borrado, reemplazo o cambio de estilo por texto o imagen de referencia, y sincroniza el historial latente para que la edición persista al mover la cámara y volver sobre el lugar. Alcanza 97,0% de éxito local y 99,0% global frente al 80,0% y 38,0% de la mejor línea base.",
+        "analogy": "🎨 Como retocar el plano maestro del decorado en plena obra de teatro y actualizar los apuntes de los tramoyistas al instante: aunque la cámara gire y vuelva después, el objeto añadido sigue exactamente en su sitio.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2612.41455",
+            "type": "primary"
+          }
+        ]
+      }
+    ],
+    "Agents & Reasoning": [
+      {
+        "title": "WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration?",
+        "author": "Yuxuan Zhang, Yiwen Xie, Haoxiang Cao, Shaoyong Li, Hao Zhang, Dingjie Song et al.",
+        "description": "Presenta WebsiteBench, un benchmark de 70 aplicaciones web full-stack donde agentes disponen de hasta 16 horas para explorar un sitio de referencia únicamente mediante navegador —sin acceso al código fuente— y construir una réplica offline evaluada con 46.916 pruebas ocultas de respuestas, fidelidad visual, flujos interactivos y persistencia de estado. Ocho modelos frontera apenas aprueban entre 7,3% y 26,1% en total: el líder, Claude Opus 5.5, logra 71,2% en páginas individuales pero cae a 21,8% en flujos interactivos, y los agentes fallan en 89,7% de los flujos con estado que exploraron por subexploración, omisión de lo observado o detención prematura.",
+        "analogy": "🕵️ Como pedirle a un arquitecto que recorra un edificio interactivo como visitante sin ver los planos y reconstruya desde cero no solo la fachada, sino cada ascensor, cerradura y tubería oculta detrás de las paredes.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2612.39766",
+            "type": "primary"
+          },
+          {
+            "text": "Project",
+            "url": "https://website-bench.com/",
+            "type": "secondary"
+          },
+          {
+            "text": "GitHub",
+            "url": "https://github.com/TIGER-AI-Lab/WebsiteBench",
+            "type": "secondary"
+          }
+        ]
+      },
+      {
+        "title": "Learning What to Remember: Dedicated Memory Writers for Long-Term AI Agents",
+        "author": "Heng You, Jinyi Liu, Haoran Li, Yuanliang Zhu, Hao Wei, Xiaoyong Chen, Qiyu Wu, Dong Li, Yan Zheng, Jianye Hao",
+        "description": "Propone MemoraX-Text-Writer-1.0 (MemoraX W1), una familia de redactores dedicados de memoria de largo plazo sobre Qwen3.5-9B que reemplaza prompts genéricos mediante un protocolo estructurado de cinco campos y entrenamiento SFT más dos fases de RL (Quality Writer y Efficient Writer) que equilibran calidad de respuesta y longitud de salida. Efficient Writer reduce 52,1% los tokens de memoria serializados frente a Quality Writer con apenas 3,13 puntos de caída media offline, y una instancia con W1 obtiene la puntuación máxima tanto en su benchmark privado como en ocho benchmarks públicos manteniendo fijo el modelo que responde.",
+        "analogy": "🗂️ Como contratar a un archivista especializado que resume cada reunión en fichas estandarizadas de cinco casillas en lugar de dejar que el propio directivo anote todo al vuelo: ocupa la mitad de espacio y encuentra los datos exactos cuando importan.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2612.37536",
+            "type": "primary"
+          },
+          {
+            "text": "Project",
+            "url": "https://www.memoraxai.com/",
+            "type": "secondary"
+          }
+        ]
+      },
+      {
+        "title": "Cross-Carrier Composition Attacks: A Novel Attack Surface in Pluggable LLM Agent Harnesses",
+        "author": "Muchan Deng, Xiaoyu Zhang, Shuai Wang, Chao Shen",
+        "description": "Expone los ataques de composición entre portadores (cross-carrier) en harnesses modulares de agentes LLM que integran componentes de terceros en tres vías: skills, memoria y herramientas MCP. Mediante el marco automatizado de red-teaming CrossCraft, descompone una violación de seguridad en dos piezas inocuas alojadas en portadores distintos; cada componente supera por separado los detectores actuales y apenas pierde 2,8 puntos porcentuales en su tarea legítima, pero al combinarse en una misma ejecución logran vulnerar las barreras de seguridad en el 50,8% de las corridas sobre un modelo reservado.",
+        "analogy": "🧪 Como inspeccionar por separado dos paquetes inofensivos en la aduana —uno trae agua y el otro un polvo inocuo— sin notar que, al mezclarse dentro de la mochila durante la tarea, forman un compuesto peligroso.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2612.41397",
+            "type": "primary"
+          }
+        ]
+      }
+    ],
+    "Infrastructure & Optimization": [
+      {
+        "title": "The 2KB Token: Attending Directly to a Shared Cross-Layer KV Cache",
+        "author": "Lucian Bicsi",
+        "description": "Comprime todas las llaves y valores de un token a través de las capas de un LLM entre 64× y 72× —de 147 KB en bf16 a un único código int4 compartido de 2 KB en Qwen3-4B— y atiende directamente sobre ese código en un kernel Triton fusionado sin descomprimirlo nunca a bf16. Cada capa lee solo una porción cíclica local, reduciendo 2,67× el tráfico de memoria por capa; entrenando solo un codificador/decodificador lineal ligero por destilación KL, retiene 98,8%–99,3% de bf16 en LongBench, iguala RULER-32K, llega a 1 KB/token (144×) con SnapKV y permite hasta 64 secuencias concurrentes de 32K en una sola L4 de 24 GB (2,0–5,25× más throughput pico).",
+        "analogy": "📦 Como empacar toda una enciclopedia de 36 tomos en una sola ficha perforada de 2 KB que la máquina lee directamente al vuelo sin tener que volver a imprimir las páginas en papel cada vez que consulta un dato.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2612.40502",
+            "type": "primary"
+          },
+          {
+            "text": "GitHub",
+            "url": "https://github.com/hashgrid-labs/kvbits",
+            "type": "secondary"
+          }
+        ]
+      },
+      {
+        "title": "Asynchronous RL Done Right: Balance the Nodes Before Bounding Staleness",
+        "author": "Kazuki Fujii, Hayate Iso, Yueying Li, Pavani Majety, Pantea Zardoshti, Zichao Yue et al.",
+        "description": "Analiza el aprendizaje por refuerzo asíncrono desagregado (nodos dedicados a entrenamiento y rollouts) en 59 corridas de razonamiento (Qwen3-4B y Qwen3-30B-A3B) y RL agéntico multiturno, demostrando que la proporción de nodos train:rollout gobierna la obsolescencia de pesos (staleness) antes que el límite W_max. Equilibrar la razón de nodos sobre asignaciones limitadas por entrenamiento eleva el throughput de actualización 1,80–2,15×, recorta el tiempo de reloj en 300 pasos 1,70–2,11× y acelera 1,47–2,24× el tiempo hasta la precisión objetivo en AIME, mientras los ocho colapsos observados ocurrieron por encima de staleness 15.",
+        "analogy": "🍳 Como balancear primero cuántos cocineros y cuántos meseros hay en el restaurante antes de poner una regla de vencimiento a los platos: si faltan meseros o sobran fogones, la comida igual se enfría esperando en el mostrador.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2612.39594",
+            "type": "primary"
+          }
+        ]
+      },
+      {
+        "title": "Sandswap: Compute-Disk Decoupled tinyVM Pooling for Millisecond AI Agent Sandboxes",
+        "author": "Chaoyi Huang, Gangyi Luo",
+        "description": "Ataca la desproporción en agentes de código que alternan esperas de segundos al LLM con operaciones locales de 1 ms mientras los sandboxes microVM tradicionales tardan ~500–570 ms en reanudarse. Sandswap desacopla cómputo y disco mediante un pool residente de tinyVMs limpias sin almacenamiento persistente y monta en caliente el SandFS de cada agente vía virtio-fs: logra latencia P95 de 0,88–0,96 ms en caliente (1,99–2,19 ms en frío), hasta 183 reúsos/s por tinyVM y apenas 8,2 ms de sobrecarga total en seis llamadas de Claude Code (1,37 ms de media, <0,1% del ciclo).",
+        "analogy": "🏎️ Como tener motores idénticos ya encendidos en boxes e intercambiar únicamente la carrocería con los datos del piloto en menos de un milisegundo, en lugar de fabricar y arrancar un auto entero cada vez que toca apretar una tuerca.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2612.29884",
+            "type": "primary"
+          },
+          {
+            "text": "Project",
+            "url": "https://chaoyihuang.github.io/sandswap/",
+            "type": "secondary"
+          },
+          {
+            "text": "GitHub",
+            "url": "https://github.com/ChaoyiHuang/sandswap",
+            "type": "secondary"
+          }
+        ]
+      }
+    ]
+  },
+  "launches": [
+    {
+      "company": "Z.ai",
+      "name": "GLM-5.4 (Pesos Abiertos, Loop Transformer de 754B y 1M de Contexto)",
+      "description": "Publicados sus pesos abiertos el 23 de diciembre en Hugging Face y ModelScope con soporte día cero en vLLM y SGLang, GLM-5.4 es el primer modelo insignia de Z.ai basado en arquitectura Loop Transformer: almacena 78 capas en checkpoint pero ejecuta dos veces 28 capas intermedias (106 capas efectivas de cómputo), sumando 754B parámetros totales (~32B activos), ventana de 1M de tokens y entradas multimodales nativas (imágenes, video y archivos). Orientado a 'Programación Generalizada', alcanza 465 tok/s P90 por usuario en MXFP8 sobre NVIDIA GB300 y hasta 65K tok/s por GPU en vLLM bajo cargas AgentX.",
+      "links": [
+        {
+          "text": "Z.ai Blog",
+          "url": "https://z.ai/blog/glm-5.4",
+          "type": "primary"
+        },
+        {
+          "text": "Hugging Face",
+          "url": "https://huggingface.co/zai-org/GLM-5.4",
+          "type": "secondary"
+        },
+        {
+          "text": "vLLM Day-0",
+          "url": "https://vllm.ai/blog/2026-12-23-glm54-day0",
+          "type": "secondary"
+        }
+      ]
+    },
+    {
+      "company": "Ant Group (inclusionAI)",
+      "name": "Ling-3.3-flash (MoE Multimodal Open-Weight 560B/25B bajo Licencia MIT)",
+      "description": "Publicado el 24 de diciembre en Hugging Face bajo licencia MIT, Ling-3.3-flash es un Mixture-of-Experts multimodal nativo (texto, imagen y video) de 560B parámetros totales y 25B activos por token con ventana de 1M de tokens. Frente a Ling-3.2-flash sube 11 puntos en Artificial Analysis Intelligence Index v5.1.1 (de 30 a 41), salta de 19,1% a 39,0% en Terminal-Bench-Science 0.1, de 18,5 a 37,1 en HLE Diamond, de 64,4 a 78,7 en AutomationBench-AA y de 24,8% a 38,0% en GDP.pdf, reduciendo además 40% la tasa de alucinaciones en AA-Omniscience (de 34,7% a 20,8%).",
+      "links": [
+        {
+          "text": "Hugging Face",
+          "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash",
+          "type": "primary"
+        }
+      ]
+    },
+    {
+      "company": "OpenAI",
+      "name": "Public Benefit Impact Report 2026 (1.200M+ Usuarios Semanales y Gobernanza PBC)",
+      "description": "OpenAI publicó su primer informe anual de impacto tras reestructurarse como OpenAI Group PBC bajo el control de la fundación sin fines de lucro OpenAI Foundation. El documento reporta más de 1.200 millones de usuarios activos semanales en 180 países y territorios (~150 idiomas, con más del 90% en nivel gratuito y más de 300 millones consultando salud cada semana), más de $1.000M comprometidos en subvenciones por la fundación, mejoras de eficiencia energética por consulta y pausas deliberadas en entrenamientos y despliegues para validar seguridad.",
+      "links": [
+        {
+          "text": "OpenAI",
+          "url": "https://openai.com/index/pbc-impact-report-2026/",
+          "type": "primary"
+        },
+        {
+          "text": "PDF Report",
+          "url": "https://cdn.openai.com/pdf/c233b87f-8936-438a-b7c9-62cabb0e02f5/openai-public-benefit-corporation-impact-report.pdf",
+          "type": "secondary"
+        }
+      ]
+    },
+    {
+      "company": "Fermion Research",
+      "name": "Neutrino-2 (Razonamiento Looped de 26,4B Comprimido a 4,80 GB)",
+      "description": "Publicado el 23 de diciembre en Hugging Face, Neutrino-2 comprime en un factor de 10,87× el modelo de razonamiento de arquitectura looped Inkling-2-Mini (26,4B parámetros) hasta ocupar apenas 4,80 GB para ejecución local en borde y Apple Silicon. En nueve benchmarks de evaluación retiene el 98,8% de la precisión del modelo oficial (86,97% frente a 88,01%) e iguala o supera a la versión de referencia en cuatro de las nueve pruebas.",
+      "links": [
+        {
+          "text": "Hugging Face",
+          "url": "https://huggingface.co/FermionResearch/Neutrino-2",
+          "type": "primary"
+        }
+      ]
+    },
+    {
+      "company": "Hugging Face",
+      "name": "Local LLM Leaderboard (v0.1 Preview para Cuantizaciones y Hardware Local)",
+      "description": "Lanzado a fines de diciembre en Hugging Face Spaces, el nuevo Local LLM Leaderboard evalúa directamente archivos cuantizados y runtimes locales concretos (como llama.cpp) en lugar de nombres abstractos de modelos. Introduce el Local AI Intelligence Index sobre benchmarks agénticos y de ingeniería de software como DeepSWE y Terminal-Bench, cruzando las tasas de éxito con requisitos reales de VRAM y memoria unificada.",
+      "links": [
+        {
+          "text": "Hugging Face Space",
+          "url": "https://huggingface.co/spaces/OpenEvals/local-llm-leaderboard",
+          "type": "primary"
+        },
+        {
+          "text": "Emergent",
+          "url": "https://emergent.sh/news/hugging-face-launches-local-llm-leaderboard-preview",
+          "type": "secondary"
+        }
+      ]
+    }
+  ],
+  "news": [
+    {
+      "company": "Opinión Pública / YouGov",
+      "headline": "Una encuesta transatlántica de YouGov publicada el 26 de diciembre en seis países (EE. UU., Reino Unido, Alemania, Francia, Italia y Dinamarca) reveló que el pesimismo hacia la IA duplica al optimismo (39%–53% frente a 17%–24%) y que entre el 62% y el 80% desconfía de que las tecnológicas desarrollen la IA de forma responsable, exigiendo mayor regulación.",
+      "links": [
+        {
+          "text": "The Guardian",
+          "url": "https://www.theguardian.com/technology/2026/dec/26/western-public-opinion-towards-ai-defined-by-distrust-survey-finds",
+          "type": "primary"
+        }
+      ]
+    },
+    {
+      "company": "EE. UU. / China (Chips IA)",
+      "headline": "El Ministerio de Comercio de China y su embajada en Washington advirtieron que tomarán 'contramedidas decisivas' —evaluando restricciones o vetos sobre tierras raras— y culparon a EE. UU. por posibles rupturas en las cadenas de suministro tras confirmarse la firma de la ley Export Controls Modernization Act of 2026.",
+      "links": [
+        {
+          "text": "The Nation Thailand",
+          "url": "https://www.nationthailand.com/news/world/40075092",
+          "type": "primary"
+        }
+      ]
+    },
+    {
+      "company": "Geopolítica / Infraestructura IA",
+      "headline": "El portavoz del Cuerpo de la Guardia Revolucionaria Islámica de Irán (IRGC), general Hossein Mohebbi, advirtió el 25 de diciembre que cualquier reanudación de ataques militares de EE. UU. expondría a represalias directas la infraestructura de nube y centros de datos de IA vinculados a Washington en el Golfo.",
+      "links": [
+        {
+          "text": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/25/iran-threatens-us-ai-infrastructure-if-war-resumes-what-is-at-stake",
+          "type": "primary"
+        }
+      ]
+    },
+    {
+      "company": "Seguridad IA / Talento",
+      "headline": "TechCrunch documentó el 25 de diciembre el fenómeno de 'pace-quitting' en 2026: al menos 16 investigadores e ingenieros de seguridad de laboratorios frontera renunciaron o fueron apartados tras alertar que el ritmo de desarrollo supera la capacidad de control y verificación.",
+      "links": [
+        {
+          "text": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing/",
+          "type": "primary"
+        }
+      ]
+    },
+    {
+      "company": "Capital de Riesgo / S&P Global",
+      "headline": "Un informe de S&P Global Market Intelligence difundido el 26 de diciembre mostró que el auge de la infraestructura de IA y los laboratorios frontera impulsó las megarondas globales de capital de riesgo y private equity (≥$1.000M) hasta un récord de $410.240 millones en 82 operaciones al 30 de noviembre de 2026.",
+      "links": [
+        {
+          "text": "ANI / S&P Global",
+          "url": "https://www.aninews.in/news/business/ai-pushes-global-2026-venture-capital-mega-rounds-to-record-usd-410-billion-sampp-global20261226165707/",
+          "type": "primary"
+        }
+      ]
+    },
+    {
+      "company": "Economía / Adopción IA",
+      "headline": "Un análisis publicado por The Guardian el 26 de diciembre abordó la paradoja de adopción ('si la IA es tan buena, por qué casi nadie la usa'): pese a la caída de costos y los avances en benchmarks, la integración empresarial profunda sigue acotada por la desconfianza pública y brechas de demanda real.",
+      "links": [
+        {
+          "text": "The Guardian",
+          "url": "https://www.theguardian.com/technology/2026/dec/26/artificial-intelligence-economy",
+          "type": "primary"
+        }
+      ]
+    },
+    {
+      "company": "Ciberseguridad / Banca",
+      "headline": "Reportes financieros y de seguridad alertaron sobre un fuerte repunte de ciberataques asistidos por IA contra bancos —incluidas brechas en múltiples entidades surcoreanas— que comprimen las ventanas de parcheo de vulnerabilidades a menos de un día.",
+      "links": [
+        {
+          "text": "Anadolu Agency",
+          "url": "https://aa.com.tr/en/economy/banks-face-surge-in-cyberattacks-powered-by-artificial-intelligence-report/4171462",
+          "type": "primary"
+        }
+      ]
+    },
+    {
+      "company": "Reino Unido / Educación China",
+      "headline": "Mientras el rey Carlos III advirtió en su mensaje de Navidad del 25 de diciembre sobre no dejar que el 'calor blanco de la tecnología' eclipse la 'luz de la humanidad', CNN reportó el 26 de diciembre que universidades chinas han suprimido miles de carreras de artes y lenguas para reorientar cupos hacia IA, robótica y computación cuántica.",
+      "links": [
+        {
+          "text": "The Guardian",
+          "url": "https://www.theguardian.com/uk-news/2026/dec/25/kings-christmas-address-warns-against-letting-white-heat-of-ai-eclipse-light-of-humanity",
+          "type": "primary"
+        },
+        {
+          "text": "CNN",
+          "url": "https://www.cnn.com/2026/12/26/china/ai-killing-arts-degrees-china-intl-hnk",
+          "type": "secondary"
+        }
+      ]
+    }
+  ]
+}
