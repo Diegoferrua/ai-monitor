@@ -1,0 +1,441 @@
+{
+  "date": "2026-12-27",
+  "papers": {
+    "LLMs": [
+      {
+        "title": "Polyphase Looped Language Models",
+        "author": "Zekun Wang, Shijie Geng, Huiyuan Chen, Chuanneng Sun, Zekai Wang, Yingqiang Ge",
+        "description": "Propone modelos de lenguaje en bucle polifásicos que, en lugar de converger a una única estimación puntual del estado latente antes de decodificar el siguiente token, parametrizan una vecindad alrededor del estado alcanzado mediante embeddings sinusoidales de fase y calculan K estados en paralelo en una sola pasada hacia adelante, prediciendo con el promedio de sus distribuciones. Entre 140M y 1,3B de parámetros superan a Parcae con los mismos parámetros y tokens de entrenamiento en pérdida de validación, LAMBADA y CORE, mantienen estabilidad sin trucos adicionales y logran mayor puntaje en ARC, HellaSwag, PIQA, BBH, GSM8K y MATH-500 (desde 370M).",
+        "analogy": "🎭 Como consultar en un mismo instante a varios asesores que miran la escena desde ángulos ligeramente distintos y promediar su veredicto, en lugar de repetir todo el proceso desde cero para cada opinión.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2612.39608",
+            "type": "primary"
+          },
+          {
+            "text": "GitHub",
+            "url": "https://github.com/ndrsn0208/Polyphase-Looped-Language-Models",
+            "type": "secondary"
+          }
+        ]
+      },
+      {
+        "title": "Did Your LLM Really Forget? Measuring Factual Recall During LLM Post-Training",
+        "author": "Thomas De Min, Dawid J. Kopiczko, Stéphane Lathuilière, Elisa Ricci, Massimiliano Mancini, Yuki M. Asano",
+        "description": "Analiza el olvido de hechos aprendidos en el preentrenamiento a lo largo de toda la trayectoria de post-entrenamiento mediante rollouts repetidos sobre checkpoints intermedios, en lugar de comparar solo dos puntos o usar métricas agregadas. Demuestra que la probabilidad de recordar hechos individuales fluctúa sustancialmente durante el post-entrenamiento aun cuando la precisión agregada parece estable, y que la variabilidad del muestreo explica gran parte de las desapariciones y reapariciones aparentes; además, deriva una cota inferior certificada en bits para medir la pérdida persistente de conocimiento factual con mayor consistencia.",
+        "analogy": "🧠 Como evaluar si un estudiante realmente olvidó un tema haciendo varias entrevistas a lo largo del semestre: muchas veces no perdió el dato, solo dudó en una pregunta puntual según cómo se le formuló ese día.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2612.38888",
+            "type": "primary"
+          },
+          {
+            "text": "GitHub",
+            "url": "https://github.com/tdemin16/Measuring-Factual-Knowledge-Forgetting",
+            "type": "secondary"
+          }
+        ]
+      },
+      {
+        "title": "DESA: Delivered-Energy Spectral Allocation for Merging Reinforced Experts",
+        "author": "Hongbo Zhao, Fanhu Zeng, Mingkun Yang, Fei Zhu, Zhibo Yang, Shuai Bai, Gaofeng Meng, Zhaoxiang Zhang",
+        "description": "Muestra que los vectores de tarea entrenados con aprendizaje por refuerzo con recompensas verificables (RLVR) exhiben dispersión aparente en baja precisión y una fuerte heterogeneidad en la energía de actualización entre expertos, lo que vuelve poco fiables los métodos de fusión pensados para SFT y provoca asignaciones espectrales desbalanceadas. Presenta DESA (Delivered-Energy Spectral Allocation), que preserva un marco espectral compartido mientras reasigna explícitamente la energía entregada por cada experto mediante ecualización controlada de presupuesto y pisos de retención, superando a líneas base en pools de expertos RLVR tanto de lenguaje como de visión-lenguaje.",
+        "analogy": "⚡ Como mezclar en consola varias pistas grabadas a volúmenes muy distintos fijando un piso mínimo y un presupuesto equilibrado para cada instrumento, evitando que la batería tape por completo al violín en la mezcla final.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2612.39741",
+            "type": "primary"
+          },
+          {
+            "text": "Project",
+            "url": "https://bjzhb666.github.io/DESA/",
+            "type": "secondary"
+          },
+          {
+            "text": "GitHub",
+            "url": "https://github.com/bjzhb666/DESA",
+            "type": "secondary"
+          }
+        ]
+      }
+    ],
+    "Vision/Multimodal": [
+      {
+        "title": "WAM Beats VLA on Most Tasks in a Controlled Comparison",
+        "author": "Ying Wu, Boxuan Dong, Heshuai Li, Xuanchen Liu, Yuanhao Guo, Junyi Hu, Weijia Wu, Zhenxiong Tan et al.",
+        "description": "Realiza una comparación controlada entre modelos visión-lenguaje-acción (VLA) y modelos mundo-acción (WAM) emparejando backbones equivalentes (Qwen3-VL-8B frente a Wan2.2-TI2V-5B + UMT5-XXL) con un experto de acción idéntico de 638M y los mismos datos de demostración. W-WAM vence a Q-VLA en 62 de 114 tareas en LIBERO, RoboTwin y RoboCasa (20 empates), amplía su ventaja bajo perturbaciones de +1,05 pts en LIBERO a +6,43 en LIBERO-Plus y +9,08 en LIBERO-Pro, alcanza 78% vs. 72% en cuatro tareas reales (40% vs. 26,67% con distractores) y demuestra que la supervisión de video aporta +10,65 a +16,00 puntos de éxito.",
+        "analogy": "🎬 Como comparar a dos aprendices de carpintería con las mismas herramientas: quien entrenó anticipando en video qué ocurrirá después de cada movimiento resiste mucho mejor los imprevistos que quien solo aprendió a describir la foto actual.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2612.41454",
+            "type": "primary"
+          },
+          {
+            "text": "GitHub",
+            "url": "https://github.com/iPPLab/WAM-vs-VLA",
+            "type": "secondary"
+          }
+        ]
+      },
+      {
+        "title": "Can Video Models Retake Dynamic Scenes from Extreme Viewpoints?",
+        "author": "Wei Cao, Hao Zhang, Jiapeng Tang, Yuxuan Xue, Yulun Wu, Yingying Li, Ning Yu, Yaoyao Liu",
+        "description": "Presenta RetakeBench, un benchmark centrado en objetos para evaluar la redirección de cámara en videos dinámicos reales bajo cambios extremos de punto de vista. Su pipeline sin entrenamiento reconstruye cada video monocular como una escena 4D y completa al sujeto en movimiento para generar referencias pseudo-4D a lo largo de múltiples trayectorias, midiendo precisión de cámara y fidelidad del objeto. En 83 casos y siete modelos de video, muestra que métricas clásicas como CLIP, FID/FVD y VBench premian clips que ignoran la trayectoria o deforman al sujeto, mientras sus métricas coinciden con el criterio humano.",
+        "analogy": "📷 Como construir primero una maqueta 4D completa de un bailarín en escena antes de calificar a un camarógrafo virtual: así se comprueba si realmente giró la cámara 180 grados sin deformar al bailarín ni inventar otro escenario.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2612.41441",
+            "type": "primary"
+          },
+          {
+            "text": "Project",
+            "url": "https://retakebench.cvmlgroup.web.illinois.edu/",
+            "type": "secondary"
+          },
+          {
+            "text": "GitHub",
+            "url": "https://github.com/VVeiCao/RetakeBench",
+            "type": "secondary"
+          }
+        ]
+      },
+      {
+        "title": "Spatial Coding First Exam: Evaluating Native Spatial Coding of VLMs in Metric Space",
+        "author": "Wanshui Gan, Jinghao Yan, Kaixu Chen, Xinyu Lian, Qiao Yu, Junjie Liu, Jinlong Jiang, Yingxiang Xu et al.",
+        "description": "Introduce Spatial Coding First Exam para evaluar la capacidad nativa de los VLM de reconstruir escenas reales de conducción, interiores y mesas como programas 3D ejecutables en escala métrica, midiendo fidelidad geométrica, semántica y visual. Muestra que GPT-6.3 Astra, a partir de una sola imagen RGB sin calibrar, supera a los cinco modelos dedicados de estimación de profundidad evaluados en AbsRel promedio macro y δ_1 sobre seis conjuntos de datos; además, en pruebas Sim2Sim2Sim y Real2Sim2Real confirma que las trayectorias planificadas en escenas reconstruidas se transfieren con éxito a manipulación robótica física.",
+        "analogy": "📐 Como pedirle a un arquitecto que mire una sola fotografía sin regla ni cinta métrica y dibuje el plano 3D a escala real tan exacto que un robot pueda usar ese plano para caminar y agarrar objetos en la habitación.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2612.39846",
+            "type": "primary"
+          },
+          {
+            "text": "Project",
+            "url": "https://ganwanshui.github.io/Spatial-Coding-First-Exam/",
+            "type": "secondary"
+          }
+        ]
+      }
+    ],
+    "Agents & Reasoning": [
+      {
+        "title": "CADFlow: Evaluating Multimodal Agents on Productivity Tasks via Professional CAD Workflows",
+        "author": "Yuchi Wang, Xinyu Fang, Rongyao Fang, Tiancheng Gu, Weihao Yu, Xilin Wei, Yizhou Wang, Dayiheng Liu et al.",
+        "description": "Presenta CADFlow, un benchmark de 130 encargos profesionales de diseño asistido por computadora en cinco dominios —desde mecánica y arquitectura hasta circuitos y PCB— donde cada tarea combina un brief de ingeniería con planos, especificaciones y proyectos CAD nativos para operar en entornos reales. Combinando verificaciones programáticas de restricciones con inspección independiente por agente, evalúa doce (M)LLM frontera y revela que incluso el mejor agente alcanza apenas 71,93 puntos sobre 100 (con la mayoría por debajo de 50), fallando al sostener coherencia de ensamblaje y manufactura en flujos largos.",
+        "analogy": "🏗️ Como pasar de pedirle a un delineante que dibuje un tornillo suelto a encargarle el proyecto entero de una planta industrial con planos previos y normas de fábrica: sabe trazar piezas simples, pero se enreda al coordinar todo el ensamblaje.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2612.41332",
+            "type": "primary"
+          },
+          {
+            "text": "Project",
+            "url": "https://cadflowbench.github.io/",
+            "type": "secondary"
+          },
+          {
+            "text": "GitHub",
+            "url": "https://github.com/wangyuchi369/CADFlow_Bench",
+            "type": "secondary"
+          }
+        ]
+      },
+      {
+        "title": "State in Plain Words: How Language Reshapes Work Across LLM Agent Handoffs",
+        "author": "Yiheng Sun, Huifei Wang, Yancheng Zhu, Zhenyu Li, Zebin Zhao, Yifan Yuan",
+        "description": "Estudia qué ocurre cuando agentes LLM transfieren estado de trabajo en lenguaje natural en 360 tareas de seis corpus públicos y 15 variaciones controladas. Aunque los relevos filtran ruido, introducen alteraciones injustificadas en el estatus de las afirmaciones en el 16,8% de los traspasos de un solo paso —convirtiendo un requisito en sugerencia o una duda abierta en conclusión— y llevan a los agentes a revertir el 32,7% de sus decisiones frente al registro completo, demostrando que la redacción del relevo (p. ej., presentar un plan como compromiso o resaltar pendientes) moldea la acción posterior.",
+        "analogy": "📋 Como el cambio de turno en una guardia médica donde una nota redactada con demasiada seguridad transforma 'sospecha pendiente de análisis' en 'diagnóstico confirmado', haciendo que el siguiente médico actúe sobre una certeza que nunca existió.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2612.40097",
+            "type": "primary"
+          }
+        ]
+      },
+      {
+        "title": "Memory as Program: Should Agents Run Their Experience Instead of Rereading It?",
+        "author": "Tianyi Tang, Yuyang Li, Jie-Jing Shao, Haiyan Yin",
+        "description": "Propone Memory as Program (MemAP), un marco que reemplaza el uso pasivo de recuerdos recuperados como texto de contexto por programas ejecutables configurados por la experiencia acumulada, capaces de comparar contextos de decisión, calcular valores de acción respaldados por retorno y aplicar restricciones de admisibilidad y exploración por novedad. En WebArena logra 61,9% de éxito con GPT-4o (superando a las líneas base basadas en memoria) y 68,7% con GPT-5, duplica el Hit@5 de A-MEM a mayor escala y transfiere memoria fija a sitios web reales no vistos con trayectorias más cortas y mayor tasa de éxito.",
+        "analogy": "⚙️ Como convertir las lecciones de partidas pasadas en un programa de reglas ejecutables en vez de un diario para releer antes de cada jugada: el agente no solo recuerda un consejo, sino que lo corre directamente para filtrar qué movimientos están permitidos.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2612.38570",
+            "type": "primary"
+          },
+          {
+            "text": "Project",
+            "url": "https://haorentang.github.io/MemAP/",
+            "type": "secondary"
+          },
+          {
+            "text": "GitHub",
+            "url": "https://github.com/MemoryAsProgram/MemAP-code",
+            "type": "secondary"
+          }
+        ]
+      }
+    ],
+    "Infrastructure & Optimization": [
+      {
+        "title": "From Policies to Systems: Characterizing and Optimizing Embodied AI Execution with EmbodiedPerf",
+        "author": "Yichong Zhang, Jiayi Qian, Yanxiang Zhu, Zizhuo Wang, Jason Jabbour, Zishen Wan",
+        "description": "Presenta EmbodiedPerf, una suite y metodología estandarizada para medir latencia y consumo energético a nivel tanto de inferencia como de tarea completa en robótica e IA corporeizada, capturando la interferencia por co-ejecución entre políticas de alto nivel y control de bajo nivel en servidores y borde. Su modelo analítico predice efectos de cuatro optimizaciones con errores de 11,2% en latencia y 3,1% en energía, mientras su runtime Policy Backbone coordina políticas sobre una GPU compartida reduciendo el tiempo de respuesta P99 de control hasta 5,8× en Jetson Thor (3,0× en H100 y 2,8× en Jetson Orin) y elevando el aterrizaje exitoso de un humanoide de 28 a 47 de 50 intentos.",
+        "analogy": "🤖 Como poner un semáforo inteligente en la única autopista de un robot donde conviven el cerebro lento que planifica y los reflejos rápidos que equilibran las piernas: sin coordinación, el pensamiento pesado frena el paso y el robot tropieza.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2612.40954",
+            "type": "primary"
+          },
+          {
+            "text": "Project",
+            "url": "https://wan-research-group.github.io/EmbodiedPerf/",
+            "type": "secondary"
+          },
+          {
+            "text": "GitHub",
+            "url": "https://github.com/wan-research-group/EmbodiedPerf",
+            "type": "secondary"
+          }
+        ]
+      },
+      {
+        "title": "ZipSRAdamW: Masterless 4-Bit AdamW via Emb32/LN32 Protection, Zero-Division Preconditioner-Space Stochastic Rounding, and Single-Pass Fused Triton Kernels",
+        "author": "Lngel Kyo",
+        "description": "Presenta ZipSRAdamW, un optimizador puro en Python y Triton para CUDA (SM75/SM80/SM120) y ROCm 6.4 que elimina la copia maestra en FP32 sobre bloques densos 2D mediante redondeo estocástico BF16 y protección Emb32/LN32, bajando el almacenamiento persistente a 3,10–3,70 B/parámetro con estados NF4/Dyn4. Su kernel fusionado en una sola pasada con redondeo estocástico en espacio de precondicionador sin divisiones logra 0 desbordes de registros: en RTX PRO 6000 Blackwell supera 1,65×–2,68× a AdamW fusionado en FP32 (124M–3,48B) y 4,73×–14,3× a torchao 4-bit hasta 6,74B, permitiendo entrenar 3,48B en 24 GB de VRAM y 6,74B con offload en 17,79 GiB reservados.",
+        "analogy": "🗜️ Como eliminar los pesados planos maestros en papel de todo un edificio y conservar solo las fichas compactas junto con reglas exactas de redondeo al vuelo, liberando tanta memoria que una obra gigante cabe ahora en un taller de 24 GB.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2612.32866",
+            "type": "primary"
+          },
+          {
+            "text": "Project",
+            "url": "https://a2o-labs.github.io/zipsr-adamw/",
+            "type": "secondary"
+          },
+          {
+            "text": "GitHub",
+            "url": "https://github.com/a2o-labs/zipsr-adamw",
+            "type": "secondary"
+          }
+        ]
+      },
+      {
+        "title": "Parallelizing Flows for One-Pass Action Generation",
+        "author": "Kangye Ji, Yanze Zou, Hanyun Cui, Zhijian Fang, Yuzhi Huang, Jingyan Jiang, Chenglei Wu, Yuan Meng et al.",
+        "description": "Propone OneFlow, un marco universal que elimina el cuello de botella iterativo del denoising en políticas robóticas basadas en flujo amortizando los pasos secuenciales a través de ciclos de replanificación: mantiene una tubería deslizante de bloques de acción en niveles escalonados de ruido y los avanza en paralelo en una sola pasada hacia adelante, desruidando por completo el bloque listo para ejecutar y actualizando los siguientes con la observación más reciente. En RoboTwin, SimplerEnv y RoboMimic iguala o supera el desempeño multipaso en una sola pasada, y su motor OneFlow+ acelera hasta 30× la generación de acciones (9,77 ms en GR00T N1.7 y 16,62 ms en Fast-WAM).",
+        "analogy": "🏭 Como montar una línea de ensamblaje en movimiento en lugar de fabricar un auto entero desde cero antes de empezar el siguiente: en cada turno todos los autos avanzan una estación a la vez y siempre sale uno terminado en milisegundos.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2612.37079",
+            "type": "primary"
+          },
+          {
+            "text": "Project",
+            "url": "https://ky-ji.github.io/oneflow/",
+            "type": "secondary"
+          },
+          {
+            "text": "GitHub",
+            "url": "https://github.com/ky-ji/OneFlow",
+            "type": "secondary"
+          }
+        ]
+      }
+    ]
+  },
+  "launches": [
+    {
+      "company": "SK hynix",
+      "name": "HBM4E (Producción en Masa Temprana de 8 Capas y 32 GB para Aceleradores IA)",
+      "description": "SK hynix anunció el 27 de diciembre la finalización del desarrollo y el inicio anticipado de la producción en masa de su memoria de séptima generación HBM4E en configuración de 8 capas (32 GB, apilando ocho dados DRAM de 32 Gb mediante proceso 1c DRAM, die base de 12 nm y empaquetado Advanced MR-MUF). Ofrece velocidades superiores a 16 Gbps por pin y más de un 20% de mejora en eficiencia energética respecto a HBM4, adelantándose a Samsung para abastecer a clientes globales de infraestructura IA.",
+      "links": [
+        {
+          "text": "SK hynix Newsroom",
+          "url": "https://news.skhynix.com/en/mass-production-hbm4e/",
+          "type": "primary"
+        },
+        {
+          "text": "Korea Herald",
+          "url": "https://www.koreaherald.com/article/10980844",
+          "type": "secondary"
+        }
+      ]
+    },
+    {
+      "company": "Anthropic",
+      "name": "Claude Saved Logins (Beta para Flujos y Tareas Programadas en Navegador)",
+      "description": "Anthropic lanzó en beta para suscriptores pagos de EE. UU. (Pro, Max y Ultra en web, macOS e iOS) la función Saved Logins, que permite a Claude almacenar credenciales de sitios web y autenticarse durante tareas autónomas y programadas en su navegador integrado. Por defecto exige aprobación con passkey en cada acceso (doble cifrado sin acceso de Anthropic a la llave), ofrece modo opcional 'Always allow', bloquea la mayoría de bancos y expira las credenciales tras 90 días sin uso.",
+      "links": [
+        {
+          "text": "Claude Help Center",
+          "url": "https://support.claude.com/en/articles/19073289-save-logins-so-claude-can-sign-in-for-you",
+          "type": "primary"
+        },
+        {
+          "text": "The Next Web",
+          "url": "https://thenextweb.com/news/claude-saved-logins-passwords-sign-in-anthropic",
+          "type": "secondary"
+        }
+      ]
+    },
+    {
+      "company": "Anthropic",
+      "name": "OSS Scanner (Reporte vía GitHub Security Advisories y Alertas de Dependencias)",
+      "description": "El equipo Frontier Red Team de Anthropic publicó un balance y actualización técnica de OSS Scanner, su herramienta gratuita y opt-in para auditar proyectos de código abierto con sus modelos más capaces. Desde octubre se han adherido 594 proyectos cuyos mantenedores ya parcharon 21.337 fallos reportados; la actualización incorpora reportes directos mediante GitHub Security Advisories y alertas sobre riesgos en dependencias.",
+      "links": [
+        {
+          "text": "Anthropic Research",
+          "url": "https://www.anthropic.com/research/oss-scanner-dec-2026",
+          "type": "primary"
+        }
+      ]
+    },
+    {
+      "company": "Vercel",
+      "name": "AI Gateway Auto Routing (Public Beta con Clasificador vercel/decision)",
+      "description": "Anunciado el 26 de diciembre en beta pública, Auto Routing permite pasar 'vercel/auto' como modelo en Vercel AI Gateway para que el clasificador ligero vercel/decision evalúe cada solicitud en cuatro niveles (Light, Standard, Advanced y Frontier) y la enrute al modelo mejor posicionado según capacidad y precio estimado ajustado por caché. Preserva caches calientes de prompts, registra cada decisión y funciona con AI SDK 6+ y los formatos de OpenAI y Anthropic.",
+      "links": [
+        {
+          "text": "Vercel Changelog",
+          "url": "https://vercel.com/changelog/auto-routing-now-available-on-ai-gateway",
+          "type": "primary"
+        },
+        {
+          "text": "Emergent",
+          "url": "https://emergent.sh/news/vercel-ai-gateway-auto-routing-public-beta",
+          "type": "secondary"
+        }
+      ]
+    },
+    {
+      "company": "NII (LLMC)",
+      "name": "llm-jp-4.2-8b-thinking (Modelo de Razonamiento Open-Weight 8,59B Apache 2.0)",
+      "description": "El Centro de I+D para Grandes Modelos de Lenguaje del Instituto Nacional de Informática de Japón (NII) publicó el 25 de diciembre los pesos actualizados (BF16, FP8 y GGUF) de llm-jp-4.2-8b-thinking bajo licencia Apache 2.0 en Hugging Face. Con ~35B de tokens de SFT, datos de preferencia y aprendizaje por refuerzo aplicado por primera vez a matemáticas, programación competitiva y corrección de bugs, el modelo de 8,59B alcanza 67,14 en el promedio de cinco áreas de LLMC frente a 65,16 de su predecesor de 33B.",
+      "links": [
+        {
+          "text": "Hugging Face",
+          "url": "https://huggingface.co/llm-jp/llm-jp-4.2-8b-thinking",
+          "type": "primary"
+        },
+        {
+          "text": "Emergent",
+          "url": "https://emergent.sh/news/nii-releases-open-llm-jp-8b-thinking-model",
+          "type": "secondary"
+        }
+      ]
+    }
+  ],
+  "news": [
+    {
+      "company": "Singapur / Ciberseguridad IA",
+      "headline": "La Policía de Singapur y la Agencia de Ciberseguridad (CSA) vincularon el 27 de diciembre la reciente ola de brechas de datos —incluida la filtración de NHG Health que afectó a ~1,1 millones de personas, además de MoneyMax, Koufu y Aspial Lifestyle— al uso de marcos ofensivos agénticos (Agentic Offensive Frameworks) como ARTEX, CyberStrikeAI y Cairn por actores extranjeros.",
+      "links": [
+        {
+          "text": "AsiaOne",
+          "url": "https://www.asiaone.com/singapore/csa-police-ai-data-breaches",
+          "type": "primary"
+        }
+      ]
+    },
+    {
+      "company": "Nueva York / Centros de Datos",
+      "headline": "La gobernadora Kathy Hochul promulgó la ley Responsible Data Center Development Act (S.10642/A.11560), que extiende hasta fines de 2027 la moratoria estatal sobre nuevos centros de datos a gran escala, elimina exenciones fiscales estatales para grandes instalaciones y exige que alcancen 70% de energía renovable para 2040 junto con beneficios obligatorios para las comunidades anfitrionas.",
+      "links": [
+        {
+          "text": "NY Governor",
+          "url": "https://www.governor.ny.gov/news/governor-hochul-signs-nations-strongest-data-center-protections-law",
+          "type": "primary"
+        },
+        {
+          "text": "The Guardian",
+          "url": "https://www.theguardian.com/us-news/2026/dec/25/new-york-kathy-hochul-datacenters",
+          "type": "secondary"
+        }
+      ]
+    },
+    {
+      "company": "Japón / Política Industrial IA",
+      "headline": "El gabinete de Japón aprobó el 25 de diciembre su plan de acción quinquenal (2027–2031) para movilizar ¥160 billones en inversión público-privada —incluidos ¥38 billones en gasto público— en 17 industrias estratégicas, destinando ¥39,4 billones a semiconductores, ¥21,9 billones a nube/centros de datos/baterías y ¥4,6 billones específicamente a IA física.",
+      "links": [
+        {
+          "text": "Seoul Economic Daily",
+          "url": "https://en.sedaily.com/world/2026/12/25/japan-to-invest-1320-trillion-won-in-chips-physical-ai-over",
+          "type": "primary"
+        }
+      ]
+    },
+    {
+      "company": "Seguridad Clínica / Science",
+      "headline": "Un estudio publicado en Science por investigadores de Weill Cornell, Harvard Medical School y Stanford reveló que 13 LLMs de nueve desarrolladores (incluidos GPT-5.5, Gemini 3.1 Pro y Claude Opus 4.7) dieron consejos médicos seguros en ~96% de los inicios, pero el 82,6% de esas conversaciones terminó fallando en seguridad cuando el paciente simulado insistió por costo o conveniencia.",
+      "links": [
+        {
+          "text": "Science",
+          "url": "https://www.science.org/doi/10.1126/science.ael6556",
+          "type": "primary"
+        },
+        {
+          "text": "ExplainX",
+          "url": "https://explainx.ai/blog/llms-abandon-safe-medical-advice-patient-resistance-science-study-december-2026",
+          "type": "secondary"
+        }
+      ]
+    },
+    {
+      "company": "Seguridad IA / Reid Hoffman",
+      "headline": "El cofundador de LinkedIn Reid Hoffman advirtió sobre un 'ciberapocalipsis' en 2027 impulsado por modelos open-weight cuyas salvaguardas se eliminan en pocas horas tras su publicación, y abogó por un acuerdo EE. UU.–China junto con inversión obligatoria en seguridad durante el entrenamiento frontera en lugar de pausar el desarrollo.",
+      "links": [
+        {
+          "text": "The Next Web",
+          "url": "https://thenextweb.com/news/reid-hoffman-cybersecurity-apocalypse-open-weight-ai",
+          "type": "primary"
+        }
+      ]
+    },
+    {
+      "company": "Ciberseguridad / Cadena de Suministro IA",
+      "headline": "Investigadores de JFrog detectaron más de 40 repositorios maliciosos en Hugging Face centrados en adaptadores LoRA con payloads Python pickle diseñados para ejecutar código y exfiltrar credenciales al cargarse en servidores cloud, apuntando indicios hacia pipelines compatibles con fal.ai.",
+      "links": [
+        {
+          "text": "Cyber Security News",
+          "url": "https://cybersecuritynews.com/hugging-face-ai-models-attacks/",
+          "type": "primary"
+        }
+      ]
+    },
+    {
+      "company": "xAI / Escala de Entrenamiento",
+      "headline": "Elon Musk divulgó el 24–25 de diciembre que xAI/SpaceX entrena un modelo profesor looped de 3,6 billones de parámetros (ciclo k=2) sobre 130 billones de tokens en un clúster de 220.000 GPUs NVIDIA GB300 con una pila propia en C/C++, y adelantó que Grok 4.8 adoptará una arquitectura looped de 1,8T.",
+      "links": [
+        {
+          "text": "Emergent",
+          "url": "https://emergent.sh/news/grok-4-8-looped-model-beta-expected",
+          "type": "primary"
+        }
+      ]
+    },
+    {
+      "company": "Tencent / Reestructuración IA",
+      "headline": "Tencent disolvió su histórico YouTu AI Lab el 24 de diciembre e integró sus equipos y proyectos en el Departamento de Producto Cloud 3 dentro de Cloud and Smart Industries Group, consolidando su segunda gran reorganización de 2026 para alinear la investigación en IA directamente con productos cloud comerciales.",
+      "links": [
+        {
+          "text": "KuCoin / CryptoBriefing",
+          "url": "https://www.kucoin.com/news/flash/tencent-dissolves-youtu-lab-merges-ai-research-into-cloud-business",
+          "type": "primary"
+        }
+      ]
+    }
+  ]
+}
