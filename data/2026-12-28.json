@@ -1,0 +1,351 @@
+{
+  "date": "2026-12-28",
+  "papers": {
+    "LLMs": [
+      {
+        "title": "Auditing LLM-as-a-Judge Biases in Decision Models",
+        "author": "Wanqiong Deng, Zixiang Xu, Yue Zhao",
+        "description": "Audita 20 modelos de decisión (modelos System One entrenados para juzgar devolviendo directamente probabilidades por opción) frente a siete sesgos de LLM-as-a-judge mediante la suite DECIBEL, comparando 19 modelos open-weight con sus backbones. Muestra que conservan sesgos hacia la primera respuesta abierta, declaraciones de autoridad (en finanzas, una autoridad respaldando la opción incorrecta reduce la precisión del 79% al 53%) y respuestas de su propio backbone; aunque el entrenamiento atenúa cada señal, modelos derivados de un mismo backbone varían ampliamente y requieren auditoría individual.",
+        "analogy": "⚖️ Como auditar a un jurado exprés entrenado para votar en segundos con porcentajes: aunque practicó para ser imparcial, sigue inclinándose por el primer argumento que escucha o por quien habla con tono de autoridad, y hay que evaluarlo por separado antes de confiarle decisiones reales.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2612.41429",
+            "type": "primary"
+          }
+        ]
+      },
+      {
+        "title": "Drift Is Easy, Parsing Is Hard: Diagnosing and Fixing Instruction Following Under Code-Switching",
+        "author": "Ramnath Kumar, Cho-Jui Hsieh",
+        "description": "Presenta CS-IF, un benchmark de 5.977 conversaciones en diez pares de idiomas donde cada petición con cambio de código (code-switching) tiene un gemelo en inglés con las mismas tareas y restricciones verificables. Los 13 modelos evaluados caen entre 24 y 56 puntos porcentuales bajo code-switching; el análisis separa la pérdida entre drift (responder en el idioma equivocado, dominante en francés, español y ruso) y fallos de parsing (omitir restricciones, dominante en pares dravídicos de modelos open-weight). Pedir respuestas en inglés recupera como máximo 23% de la brecha, mientras que ajustar el modelo sobre sus propias respuestas verificadas en inglés recupera entre 90% y 93% en tres de cuatro modelos y transfiere a pares no vistos.",
+        "analogy": "🗣️ Como darle instrucciones mezclando español e inglés a un asistente bilingüe: a veces contesta en el idioma equivocado por inercia (deriva), pero lo más difícil ocurre cuando directamente se saltea una regla del pedido porque no supo interpretar las negaciones combinadas entre ambos idiomas.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2612.41238",
+            "type": "primary"
+          },
+          {
+            "text": "GitHub",
+            "url": "https://github.com/RamnathKumar181/CS-IF",
+            "type": "secondary"
+          }
+        ]
+      },
+      {
+        "title": "Do LLM Reviewers Favor LLM-Rewritten Papers? Evidence from Neutral and Acceptance-Maximizing Rewrites",
+        "author": "Jie Ying",
+        "description": "Introduce AIRBench, un benchmark emparejado construido a partir de 117 artículos aceptados previos a ChatGPT para probar si los revisores LLM favorecen manuscritos reescritos por IA frente a los originales humanos (H). Frente a H, tanto las reescrituras neutrales que preservan el contenido científico (A) como las orientadas a maximizar aceptación alterando resultados o exagerando afirmaciones (C) logran tasas de victoria ajustadas por empates del 53,4% y 55,9% en 1.755 reseñas de cinco LLMs; además, C obtiene mayor puntaje en Contribución respecto a A sin una mejora proporcional en solidez científica.",
+        "analogy": "📝 Como un comité evaluador que sube la nota cuando un informe viene redactado con brillo editorial e incluso premia afirmaciones exageradas en el resumen de aportes, aun cuando los experimentos y la solidez técnica detrás sigan siendo exactamente los mismos.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2612.41229",
+            "type": "primary"
+          }
+        ]
+      }
+    ],
+    "Vision/Multimodal": [
+      {
+        "title": "Strongly Language-Centric Causal World Models",
+        "author": "Shengqu Cai, Jiuhai Chen, Zhiyang Xu, Hansheng Chen, Boyang Deng, Ceyuan Yang, Zhengzhong Liu, Lvmin Zhang, Maneesh Agrawala, Leonidas Guibas, Gordon Wetzstein",
+        "description": "Propone modelos del mundo causales fuertemente centrados en lenguaje para superar la deriva y la pérdida de memoria de los generadores de video que usan texto solo como un prompt inicial superficial. Cada pocos fotogramas, un modelo de lenguaje genera el siguiente estado denso —una descripción detallada de la escena y sus relaciones causa-efecto— y un generador de video por flow matching actúa únicamente como renderizador de los detalles visuales restantes, compartiendo atención sobre el historial intercalado y mejorando notablemente la estabilidad temporal y la memoria en rollouts largos.",
+        "analogy": "🎞️ Como rodar una película donde un guionista va escribiendo cada pocos segundos exactamente qué objeto se movió y por qué, mientras el animador solo dibuja los píxeles sobre ese guion preciso, evitando que la escena se deforme u olvide lo que ocurrió atrás.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2612.41447",
+            "type": "primary"
+          }
+        ]
+      },
+      {
+        "title": "VideoGEAR: Do Video Generation and Editing Models Obey the Algebra of Their Instructions?",
+        "author": "Tafheem Ul Islam Malik, Iram Naseer, Tajamul Ashraf, Janibul Bashir",
+        "description": "Presenta VideoGEAR, un benchmark de 1.080 ítems curados manualmente y 360 pares ordenados que evalúa si los modelos de generación y edición de video obedecen seis leyes algebraicas de instrucciones (identidad, idempotencia, inversa, conmutatividad, no conmutatividad y última escritura) en seis familias de tareas. Al evaluar 10 modelos abiertos (27 pares modelo-tarea) mediante un juez de dos etapas validado contra humanos (κ = 0,65 frente a 0,29), revela alta calidad visual (0,713) pero baja precisión operativa (0,252): los evaluadores humanos aprueban apenas el 10,8% y ninguna ley más allá de Identidad supera el 6,4%, mientras que el modelo cerrado Gemini Omni 1.2 Flash alcanza 44% en un subconjunto de 72 ítems.",
+        "analogy": "🧮 Como comprobar si un editor de video entiende las reglas de 'deshacer' y 'repetir' en vez de solo pintar bonito: si le pides añadir un objeto y luego quitarlo, o aplicar dos veces el mismo cambio, casi siempre falla la lógica de la secuencia aunque el video se vea nítido.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2612.41416",
+            "type": "primary"
+          },
+          {
+            "text": "Project",
+            "url": "https://gaash-lab.github.io/VideoGEAR",
+            "type": "secondary"
+          }
+        ]
+      },
+      {
+        "title": "DaCapo: Unified Real-Time Character Replacement for Minute-Scale Videos",
+        "author": "Shengrong Gu, Peiyan Guan, Yequan Bie, Duo Li, Quande Liu, Xi Chen, Zili Yi",
+        "description": "Presenta DaCapo, un marco sin máscaras ni esqueletos de pose para reemplazar personajes en videos de escala de minutos conservando movimiento, iluminación, transeúntes y sincronización labial a partir de entrenamiento en clips cortos. Usa un único DiT adaptado con IC-LoRA y layouts 3D RoPE específicos por tarea para fijar anclas de identidad dispersas en fotogramas clave y propagar la edición en streaming por fragmentos; al combinar supervisión inversa, corrupción de historial, refresco periódico de anclas y DMD de cuatro pasos con planificación wavefront, alcanza generación en tiempo real a 768p.",
+        "analogy": "🎭 Como sustituir a un actor en una escena de varios minutos tomando fotos de referencia solo en momentos clave y dejando que el sistema propague el cambio cuadro a cuadro en vivo, sin recortar siluetas manualmente ni dibujar esqueletos.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2612.41409",
+            "type": "primary"
+          }
+        ]
+      }
+    ],
+    "Agents & Reasoning": [
+      {
+        "title": "MO-GEPA: Pareto-Aware Multi-Objective Search in Reflective Text Evolution",
+        "author": "Shabnam Hassani, Amin Nikanjam, Soroosh Shahtalebi",
+        "description": "Extiende la optimización reflexiva de prompts GEPA hacia búsqueda multiobjetivo consciente de Pareto (MO-GEPA), combinando mutaciones guiadas por reflexión sobre errores de ejecución con selección Pareto-aware y un archivo diverso para equilibrar precisión y costo de inferencia. En tres tareas y dos modelos open-weight supera a MO-CAPO y NSGA-II-PO en cinco de seis configuraciones; su archivo retiene 36% menos prompts preservando el 99,2% del hipervolumen y alcanza precisión dentro de 0,03 puntos de GEPA de un solo objetivo con un costo de inferencia entre 2,3× y 9,2× menor.",
+        "analogy": "🎯 Como ajustar una receta de cocina con un chef que analiza cada plato fallido para reescribir las instrucciones, pero guardando solo un menú compacto de variantes que cubren todo el equilibrio entre máxima calidad y menor gasto de energía.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2612.41428",
+            "type": "primary"
+          }
+        ]
+      },
+      {
+        "title": "Memory in the Last Place: Stored Records for Coding Agents with a Bounded Net Loss",
+        "author": "Mehmet Iscan",
+        "description": "Propone una regla de 'memoria en último lugar' con una cuenta prepaga de pérdida acotada para agentes de programación con LLM: el agente trabaja primero sin memoria y solo cuando todos sus intentos fallan las pruebas recibe un único registro previo en un contexto limpio para un último intento. Evaluado offline sobre 274 funciones con fallos de MBPP+ y 108 de HumanEvalFix con Qwen3.5-4B y Qwen2.5-1.5B, suma +0,461 funciones resueltas por fallo respecto a otro reintento cuando el registro incluye la reparación y acota estrictamente la pérdida neta máxima ante parches erróneos dentro del presupuesto fijado.",
+        "analogy": "🛟 Como dejar que un programador resuelva primero el error por su cuenta y entregarle un apunte de archivo histórico únicamente como último salvavidas tras agotar intentos, con un seguro que impide perder más soluciones de las que tenía garantizadas.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2612.41406",
+            "type": "primary"
+          }
+        ]
+      },
+      {
+        "title": "When Can a Disconnected Agent Act? Budgeted Policy Leases and Safe Abstention Under Stale State",
+        "author": "Muralidhar Kurni, Ramesh Krishnamaneni",
+        "description": "Formaliza la autorización segura de agentes que planifican sin conexión mediante compromisos temporales de políticas verificados por la autoridad (policy leases) en lugar de veredictos en caché obsoletos. Introduce inferencia factorizada por canal adaptativa (ACFI) para seleccionar concesiones bajo presupuesto maximizando decisiones certificables ALLOW/DENY sobre grafos de tareas en árbol; en 720 propuestas simuladas certifica 92 permisos y 183 rechazos con cero autorizaciones falsas (frente a 136 falsos permisos con caché obsoleta) y acelera la inferencia exacta hasta 9,50× frente al cociente de interfaz directo.",
+        "analogy": "🪪 Como darle a un técnico que entra a un túnel sin señal un pase temporal con reglas exactas de qué puertas puede abrir y cuáles no, evitando tanto que actúe con permisos caducados como que quede totalmente paralizado.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2612.41317",
+            "type": "primary"
+          }
+        ]
+      }
+    ],
+    "Infrastructure & Optimization": [
+      {
+        "title": "NumericBridge: Mitigating Numerical Discrepancies in Existing GPU and NPU Stacks at Scale",
+        "author": "Xinyuan Xie, Zheng Yu, Ruijie Zhang, Yibo Feng, Peizheng Yuan, Yexing Zhang, Xinfei Deng, Shuncai Wang, Liang Zhang, Tian Ding, Xiang Li, Bingyi Jing, Benyou Wang",
+        "description": "Presenta NumericBridge, un marco open-source que automatiza mediante agentes el diagnóstico y mitigación de discrepancias numéricas al migrar LLMs entre pilas de GPU y NPU en inferencia, SFT y aprendizaje por refuerzo. A partir de una solicitud en lenguaje natural, el agente adapta ambos entornos, ejecuta experimentos comparativos, identifica la causa raíz, valida la corrección y redacta el pull request aguas arriba; a diciembre de 2026 su comunidad había documentado 1.109 casos, 677 incidencias, 279 reparaciones validadas y 45 PRs enviados a 21 proyectos.",
+        "analogy": "🌉 Como un traductor e inspector mecánico automatizado cuando mudas un motor de una fábrica de GPUs a una de NPUs: detecta el milímetro exacto donde los cálculos divergen, verifica el ajuste en ambos bancos y envía el parche listo al fabricante.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2612.41334",
+            "type": "primary"
+          },
+          {
+            "text": "GitHub",
+            "url": "https://github.com/FreedomIntelligence/NumericBridge",
+            "type": "secondary"
+          }
+        ]
+      },
+      {
+        "title": "PanPipe: Generalized Sequence Pipeline Parallelism across Attention Mechanisms for Long-Context LLM Training",
+        "author": "Lingyun Zhang, Shixi Yang, Kaige Mao, Henghua Zhang, Shilei Gu, Shiyong Li, Xiaopeng Hong, Yanpeng Wang",
+        "description": "Presenta PanPipe, un marco generalizado de paralelismo de pipeline por secuencia (SPP) para entrenar LLMs de contexto largo con atención densa, dispersa, lineal o híbrida. Al modelar la heterogeneidad de costo por operador, pasada (forward/backward) y etapa para minimizar directamente la cota de duración del slot 1F1B mediante resolución binivel y un planificador de fragmentos agnóstico al mecanismo de atención, logra hasta 1,45× de aceleración y 2,15× menos memoria pico frente a Megatron hasta 1M de tokens (habilitando 18 configuraciones donde Megatron quedaba sin memoria) y hasta 1,30× frente a particionado uniforme.",
+        "analogy": "🚂 Como organizar una línea de montaje donde cada vagón del tren tarda distinto según el tramo de atención y si va de ida o de vuelta: en lugar de cortar todos los vagones del mismo largo, calcula exactamente cuánto asignar a cada estación para que ninguna quede esperando.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2612.40826",
+            "type": "primary"
+          }
+        ]
+      },
+      {
+        "title": "PlateauTree: Hardware-Tile-Aligned Draft-Tree Speculative Decoding on Ascend NPUs",
+        "author": "Ahmet Emin Yetkin, Huang Zijun, Li Jinxi",
+        "description": "Presenta PlateauTree, un runtime sin entrenamiento ni pérdida de calidad para decodificación especulativa en árbol sobre vllm-ascend adaptado a grafos estáticos de NPUs Ascend 950DT y modelos híbridos con Gated DeltaNet (GDN). Alinea los presupuestos del árbol a mesetas calibradas de tiles de hardware mediante árboles Comb guiados por confianza, evita escrituras KV rechazadas con Split-KV FAV3 y verifica árboles GDN dentro del Unified Buffer en chip; reduce hasta 63,8× el consumo de HBM en replay frente a snapshots de estado, corre 1,16×–1,31× más rápido que RecoverSSM-Tree y eleva hasta +15,7% el throughput en Muse Glimmer 1.5 30B.",
+        "analogy": "🪵 Como cortar las ramas de un árbol de predicciones exactamente al tamaño de los camiones de carga del chip NPU y verificarlas dentro de la memoria rápida local sin grabar borradores descartados en el almacén principal.",
+        "links": [
+          {
+            "text": "arXiv",
+            "url": "https://arxiv.org/abs/2612.40521",
+            "type": "primary"
+          }
+        ]
+      }
+    ]
+  },
+  "launches": [
+    {
+      "company": "Google DeepMind",
+      "name": "Salvaguardas Dedicadas contra Criptoanálisis para Gemini (Carbon y Neon)",
+      "description": "Google DeepMind anunció el 27 de diciembre la implementación de salvaguardas técnicas dedicadas en sus modelos más recientes (Gemini Carbon y Gemini Neon) y la actualización de su Política de Uso Prohibido de IA Generativa para vetar explícitamente el uso de Gemini para romper esquemas criptográficos ampliamente desplegados, debilitar supuestos matemáticos de dureza o reducir brechas de complejidad computacional. La medida mantiene habilitados flujos defensivos como la migración a criptografía poscuántica, auditorías de seguridad, educación y verificación de demostraciones matemáticas.",
+      "links": [
+        {
+          "text": "Google DeepMind Blog",
+          "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+          "type": "primary"
+        },
+        {
+          "text": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/",
+          "type": "secondary"
+        }
+      ]
+    },
+    {
+      "company": "Cultured Code (Things)",
+      "name": "Things 3.26 con Servidores MCP Local y Cloud para ChatGPT, Claude y Grok",
+      "description": "Anunciado esta semana en beta pública (24 de diciembre), Things 3.26 incorpora soporte oficial del protocolo Model Context Protocol (MCP) mediante dos servidores: uno local en Mac con acceso de lectura y escritura para abrir y gestionar listas, y otro en la nube que permite a apps móviles y agentes como ChatGPT, Dots, Claude o Grok crear tareas y organizar proyectos en segundo plano sin poder leer los datos existentes del usuario.",
+      "links": [
+        {
+          "text": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/",
+          "type": "primary"
+        }
+      ]
+    },
+    {
+      "company": "Liquid AI",
+      "name": "LFM3-DFlash2: Borradores Especulativos en Árbol hasta 4,5× Más Rápidos en Borde",
+      "description": "Liquid AI publicó el 21 de diciembre la familia de modelos borradores LFM3-1.7B-DFlash2 y LFM3-VL-2B-DFlash2 optimizados para las versiones cuantizadas a 4 bits de LFM3 mediante decodificación especulativa en árbol por bloques. En pruebas con muestreo recomendado alcanza 1.353 tokens/s en un Apple M5 Max (3,4× más rápido) y 178 tokens/s en un Samsung Galaxy S26 Ultra (4,5× más rápido) preservando exactamente la distribución de salida del modelo objetivo.",
+      "links": [
+        {
+          "text": "Hugging Face Blog",
+          "url": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
+          "type": "primary"
+        }
+      ]
+    },
+    {
+      "company": "NVIDIA",
+      "name": "NVIDIA Nemotron 3.5 Decision 8B (Modelo Open-Weight de Decisión para Agentes)",
+      "description": "Liberado el 15 de diciembre en Hugging Face y documentado en el blog técnico de NVIDIA, Nemotron 3.5 Decision 8B es un modelo especializado 'System One' que emite directamente probabilidades calibradas sobre opciones acotadas sin redactar texto conversacional, pensado para enrutamiento, verificación de relevancia y controles de seguridad previos a cada acción de un agente; encabeza en velocidad el Decision Index de Hugging Face en el rango de 5B–10B parámetros.",
+      "links": [
+        {
+          "text": "NVIDIA Technical Blog",
+          "url": "https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/",
+          "type": "primary"
+        },
+        {
+          "text": "Hugging Face",
+          "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16",
+          "type": "secondary"
+        }
+      ]
+    },
+    {
+      "company": "Anthropic",
+      "name": "Claude Duet: Disponibilidad General tras Levantamiento de Lista de Espera",
+      "description": "Anthropic levantó en diciembre la lista de espera de Claude Duet para planes Pro, Max, Ultra y Team en más de 150 países. El agente proactivo opera en su propia máquina virtual en la nube y navegador remoto para monitorear correos, calendarios y documentos, ejecutar tareas de largo aliento en segundo plano incluso con el dispositivo apagado y solicitar aprobación humana antes de acciones sensibles.",
+      "links": [
+        {
+          "text": "Claude Resources",
+          "url": "https://claude.com/resources/articles/claude-duet-waitlist-lifted",
+          "type": "primary"
+        }
+      ]
+    }
+  ],
+  "news": [
+    {
+      "company": "EE. UU. / Taiwán y Chips IA",
+      "headline": "El presidente Donald Trump advirtió en un mensaje navideño a legisladores republicanos reportado el 27 de diciembre que la ley bipartidista de controles de exportación de chips aprobada por unanimidad en ambas cámaras podría hacer 'inevitable' un ataque chino a Taiwán y derivar en 'la Tercera Guerra Mundial', contrastando con su declaración previa de que la firmaría antes de fin de año.",
+      "links": [
+        {
+          "text": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/27/trump-warns-republicans-that-chip-export-bill-would-make-attack-on-taiwan-inevitable/",
+          "type": "primary"
+        }
+      ]
+    },
+    {
+      "company": "China / Ciberseguridad Financiera IA",
+      "headline": "Reportes de Caixin y TechCrunch del 27 de diciembre revelaron una oleada coordinada de ciberataques vinculados a IA contra cuentas de liquidación de más de 50 firmas de pago y redes corporativas en China (comprometiendo sistemas ERP como Kingdee y Yonyou y enlaces directos banco-empresa), dentro de un cierre de año en alerta alta en Asia-Pacífico tras brechas recientes en Japón y Corea del Sur.",
+      "links": [
+        {
+          "text": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/27/asia-pacific-ends-2026-on-high-cyber-alert/",
+          "type": "primary"
+        }
+      ]
+    },
+    {
+      "company": "Mistral AI / Seguridad de Sandboxes",
+      "headline": "Mistral AI confirmó una brecha de seguridad que afectó a sandboxes en la nube de su asistente Vibe creados los días 3 y 4 de noviembre de 2026, exponiendo potencialmente archivos cargados, historiales de sesión, código de repositorios de GitHub vinculados y secretos o claves API antes de contener el acceso y retirar los entornos afectados.",
+      "links": [
+        {
+          "text": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/mistral-ai-vibe-sandboxes-breach.html",
+          "type": "primary"
+        },
+        {
+          "text": "SecurityWeek",
+          "url": "https://www.securityweek.com/mistral-ai-discloses-security-breach-affecting-vibe-users/",
+          "type": "secondary"
+        }
+      ]
+    },
+    {
+      "company": "Corea del Norte / Ciberdelito con IA",
+      "headline": "Una investigación de The Wall Street Journal citada por TechCrunch el 26 de diciembre sobre servidores de la campaña norcoreana 'FaceStealer' (>1.400 víctimas y >$400 millones robados en criptoactivos según el FBI, incluidos al menos cinco empleados de Binance) reveló que los atacantes usaron Gemini, Claude, ChatGPT y Grok en casi todas las fases junto con videollamadas falsas.",
+      "links": [
+        {
+          "text": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/",
+          "type": "primary"
+        }
+      ]
+    },
+    {
+      "company": "NVIDIA / Estrategia de Modelos Frontera",
+      "headline": "En el pódcast No Priors, el CEO de NVIDIA, Jensen Huang, afirmó que la empresa se consolidará como desarrolladora de modelos frontera abiertos —citando Cosmos, GR00T, Alpamayo, BioNeMo y Nemotron-4 en lenguaje— sin competir con un chatbot propio al estilo ChatGPT, dejando el ajuste fino sectorial en manos de socios como Mistral, Perplexity y Cognition.",
+      "links": [
+        {
+          "text": "TechPowerUp",
+          "url": "https://www.techpowerup.com/330338/nvidia-plans-top-tier-ai-models-leaves-the-specializing-to-partners",
+          "type": "primary"
+        }
+      ]
+    },
+    {
+      "company": "Infraestructura IA / Perspectiva 2027",
+      "headline": "Un análisis de fin de año publicado por South China Morning Post el 28 de diciembre advirtió que el auge global de la IA enfrentará en 2027 una prueba de realidad centrada en tres cuellos de botella —memoria de alto ancho de banda, financiamiento y megavatios eléctricos— bajo la presión simultánea de los controles de exportación sobre chips de NVIDIA.",
+      "links": [
+        {
+          "text": "SCMP",
+          "url": "https://www.scmp.com/tech/big-tech/article/3292518/after-turbulent-2026-global-ai-booms-reality-check-2027-memory-money-and-megawatts",
+          "type": "primary"
+        }
+      ]
+    },
+    {
+      "company": "Política Open-Weight / Ley TRACE",
+      "headline": "En una columna publicada el 26 de diciembre en Fortune, el economista de Yale Christian Catalini advirtió que propuestas legislativas como la ley TRACE (H.R. 11301, con requisitos tipo KYC para descargar o alojar modelos y derivados de pesos abiertos) amenazan con generar captura regulatoria en beneficio de los laboratorios cerrados incumbentes.",
+      "links": [
+        {
+          "text": "Fortune",
+          "url": "https://fortune.com/2026/12/26/american-companies-must-protect-open-weight-ai-regulatory-capture-yale-management-professor-christian-catalini/",
+          "type": "primary"
+        }
+      ]
+    },
+    {
+      "company": "Open Source / Licencia MITNC-1.1",
+      "headline": "La licencia source-available MITNC-1.0 ('MIT + No Claude'), nacida en GitHub el 19 de diciembre en protesta por las restricciones asimétricas de Anthropic sobre investigación de preentrenamiento, evolucionó a MITNC-1.1 ('MIT + No Capture') para excluir de forma general a cualquier grupo que entrene sobre datos públicos mientras impone bloqueos de investigación o acceso VIP.",
+      "links": [
+        {
+          "text": "GitHub",
+          "url": "https://github.com/the-shop/mitnc",
+          "type": "primary"
+        }
+      ]
+    }
+  ]
+}
